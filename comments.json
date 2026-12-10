@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T17:45:45.254Z",
+ "updated": "2026-12-10T18:01:25.799Z",
  "source": "https://www.kamzasnehem.cz/bezky",
  "comments": [
   {
@@ -31,6 +31,7 @@
    ]
   },
   {
+   "src": "fb",
    "pid": "fb-jm-rolby-2026-12-10",
    "r": "jiz",
    "a": "Jizerská magistrála",
@@ -54,8 +55,7 @@
    "c": [
     15.22,
     50.81
-   ],
-   "src": "fb"
+   ]
   },
   {
    "pid": "jops-828",
@@ -116,6 +116,7 @@
    "src": "kzs"
   },
   {
+   "src": "fb",
    "pid": "fb-bozidar-2026-12-09",
    "r": "kru",
    "a": "Boží Dar – Myslivny",
@@ -131,8 +132,7 @@
    "c": [
     12.92,
     50.41
-   ],
-   "src": "fb"
+   ]
   },
   {
    "pid": "bs-21378",
@@ -178,6 +178,7 @@
    "src": "kzs"
   },
   {
+   "src": "fb",
    "pid": "fb-2360473008049958",
    "r": "jes",
    "a": "Rýmařov – Flemda aréna",
@@ -192,8 +193,7 @@
    "c": [
     17.27,
     49.93
-   ],
-   "src": "fb"
+   ]
   },
   {
    "pid": "bs-21375",
@@ -239,6 +239,7 @@
    "src": "kzs"
   },
   {
+   "src": "fb",
    "pid": "fb-jm-okruh-2026-12-07",
    "r": "jiz",
    "a": "Bedřichov – stadion",
@@ -253,10 +254,10 @@
    "c": [
     15.15,
     50.79
-   ],
-   "src": "fb"
+   ]
   },
   {
+   "src": "fb",
    "pid": "fb-lsklomnice-2026-12-07",
    "r": "krk",
    "a": "Lomnice nad Popelkou – areál V Popelkách",
@@ -271,8 +272,7 @@
    "c": [
     15.37,
     50.53
-   ],
-   "src": "fb"
+   ]
   },
   {
    "pid": "bs-21373",
@@ -332,6 +332,7 @@
    "src": "kzs"
   },
   {
+   "src": "fb",
    "pid": "fb-2357626401667952",
    "r": "jes",
    "a": "Červenohorské sedlo – Praděd",
@@ -347,10 +348,10 @@
    "c": [
     17.15,
     50.11
-   ],
-   "src": "fb"
+   ]
   },
   {
+   "src": "fb",
    "pid": "fb-vejsplachy-2026-12-06",
    "r": "krk",
    "a": "Vrchlabí – Vejsplachy",
@@ -366,8 +367,7 @@
    "c": [
     15.62,
     50.62
-   ],
-   "src": "fb"
+   ]
   },
   {
    "pid": "bs-21371",
@@ -764,6 +764,7 @@
    "src": "kzs"
   },
   {
+   "src": "fb",
    "pid": "fb-paprsek-2026-12-04",
    "r": "jes",
    "a": "Paprsek",
@@ -779,8 +780,7 @@
    "c": [
     17.02,
     50.19
-   ],
-   "src": "fb"
+   ]
   },
   {
    "pid": "105268",
@@ -797,6 +797,7 @@
    "src": "kzs"
   },
   {
+   "src": "fb",
    "pid": "fb-svratka-2026-12-04",
    "r": "vys",
    "a": "Svratka – Žďárské vrchy",
@@ -811,8 +812,7 @@
    "c": [
     16.03,
     49.71
-   ],
-   "src": "fb"
+   ]
   },
   {
    "pid": "bs-21367",
@@ -1026,6 +1026,7 @@
    ]
   },
   {
+   "src": "fb",
    "pid": "fb-2353314155432510",
    "r": "jes",
    "a": "Paprsek a Petříkov",
@@ -1040,10 +1041,10 @@
    "c": [
     17.02,
     50.19
-   ],
-   "src": "fb"
+   ]
   },
   {
+   "src": "fb",
    "pid": "fb-bezkydm-2026-12-01",
    "r": "jes",
    "a": "Dolní Morava – Králický Sněžník",
@@ -1059,10 +1060,10 @@
    "c": [
     16.8,
     50.13
-   ],
-   "src": "fb"
+   ]
   },
   {
+   "src": "fb",
    "pid": "fb-2353231198774139",
    "r": "jes",
    "a": "Ovčárna – Švýcárna",
@@ -1077,8 +1078,7 @@
    "c": [
     17.23,
     50.08
-   ],
-   "src": "fb"
+   ]
   },
   {
    "pid": "105200",
@@ -1094,6 +1094,7 @@
    ]
   },
   {
+   "src": "fb",
    "pid": "fb-jes-novaves-3011",
    "r": "jes",
    "a": "Nová Ves – Alfrédka",
@@ -1108,8 +1109,7 @@
    "c": [
     17.33,
     50.04
-   ],
-   "src": "fb"
+   ]
   },
   {
    "pid": "105144",
