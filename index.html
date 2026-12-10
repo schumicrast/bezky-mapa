@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Běžkařská 3D mapa</title>
+<meta name="claude:search" content="Interaktivní 3D mapa běžeckých tratí v českých horách s reliéfem terénu. Zvýrazňuje úseky, ke kterým běžkaři psali hlášení na fórech, a po kliknutí ukáže komentář. Umí naplánovat trasu z bodu A do bodu B po stopách s délkou, převýšením a výškovým profilem.">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+/*
+VOICE: horská služba v kapse – věcná, rychlá, čitelná v rukavicích.
+IDEA: zimní turistická mapa s tužkou zakreslenými hlášeními běžkařů.
+PICTURE: celoobrazovková 3D krajina, stopy modře, hlášení jako výrazné červené úseky.
+COLOUR and TYPE: sníh #f7f9fb, inkoust #13202b, stopa #1f6fd1, hlášení #d6372b, trasa #b0127f; Hanken Grotesk.
+LAYOUT: mapa přes celou plochu, vlevo panel (pod 700px vysouvací zespodu).
+*/
+:root{color-scheme:light dark;--bg:light-dark(#f7f9fb,#10171d);--card:light-dark(#ffffff,#18222b);--ink:light-dark(#13202b,#e8eef3);--mute:light-dark(#5b6873,#9aa8b4);--line:light-dark(#dde3e8,#2a3744);--trail:#1f6fd1;--hot:#d6372b;--warm:#e88a1a;--old:#8a97a3;--route:#b0127f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow:hidden}
+#map{position:absolute;inset:0 0 0 380px}
+#side{position:absolute;inset:0 auto 0 0;width:380px;background:var(--bg);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:2}
+header{padding:16px 18px 10px}
+h1{font-size:24px;line-height:1.1;margin:0 0 4px;font-weight:700}
+h2{font-size:16px;margin:0 0 8px}
+.sub{color:var(--mute);font-size:13px;margin:0}
+.tabs{display:flex;gap:4px;padding:0 18px;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:10px 4px;font:600 14px inherit;font-family:inherit;color:var(--mute);cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--hot)}
+.pane{flex:1;overflow:auto;padding:14px 18px 24px;display:none}
+.pane.on{display:block}
+.regions{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 12px;font:600 13px/1 inherit;font-family:inherit;cursor:pointer;min-height:36px}
+.chip.on{border-color:var(--trail);box-shadow:inset 0 0 0 1px var(--trail)}
+.chip small{color:var(--mute);font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font:600 14px inherit;font-family:inherit;padding:10px 14px;cursor:pointer;min-height:44px}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.on{background:var(--route);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--trail);outline-offset:2px}
+.cm{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--hot);border-radius:8px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.cm.a2{border-left-color:var(--warm)}.cm.a3{border-left-color:var(--old)}
+.cm .meta{font-size:12px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
+.cm p{margin:4px 0 0;font-size:14px}
+.cm .st{font-size:12px;color:var(--mute);margin-top:4px}
+.grp{font-size:13px;font-weight:700;margin:16px 0 6px;color:var(--mute)}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.stat div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.stat b{display:block;font-size:20px;white-space:nowrap}
+.stat span{font-size:12px;color:var(--mute)}
+.fig{position:relative;height:150px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.note{font-size:12px;color:var(--mute)}
+label{font-size:13px;font-weight:600;display:block;margin:12px 0 4px}
+input,select{width:100%;font:16px inherit;font-family:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:44px}
+#status{position:absolute;left:calc(380px + 12px);top:12px;z-index:3;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;box-shadow:0 2px 10px #0002;display:none;max-width:60vw}
+.legend{position:absolute;right:12px;bottom:34px;z-index:3;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.7}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.maplibregl-popup-content{background:var(--card);color:var(--ink);border-radius:10px;padding:12px 14px;max-width:320px;font:14px/1.45 "Hanken Grotesk",system-ui,sans-serif}
+.maplibregl-popup-tip{border-top-color:var(--card)!important;border-bottom-color:var(--card)!important}
+.pp h3{margin:0 0 4px;font-size:15px}.pp .meta{font-size:12px;color:var(--mute)}.pp p{margin:6px 0}.pp hr{border:0;border-top:1px solid var(--line);margin:8px 0}
+a{color:var(--trail)}
+.mk{width:26px;height:26px;border-radius:50%;background:var(--route);color:#fff;font:700 13px/26px system-ui;text-align:center;border:2px solid #fff;box-shadow:0 1px 4px #0006}
+#toggle{display:none}
+@media(max-width:700px){
+ #map{inset:0}
+ #side{inset:auto 0 0 0;width:auto;height:46vh;border-right:0;border-top:1px solid var(--line);border-radius:14px 14px 0 0;transition:height .25s}
+ #side.min{height:118px}
+ #status{left:12px}
+ #toggle{display:block;position:absolute;right:14px;top:12px;background:none;border:0;font-size:22px;color:var(--ink);min-height:44px;min-width:44px}
+ .legend{bottom:auto;top:12px}
+}
+@media(prefers-reduced-motion:reduce){#side{transition:none}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<aside id="side">
+ <button id="toggle" aria-label="Zvětšit nebo zmenšit panel">↕</button>
+ <header>
+  <h1>Běžky ve 3D</h1>
+  <p class="sub" id="sub">Stopy z OpenStreetMap, hlášení z KamZaSněhem.cz</p>
+ </header>
+ <div class="tabs" role="tablist">
+  <button role="tab" id="t-com" aria-selected="true">Hlášení</button>
+  <button role="tab" id="t-route" aria-selected="false">Trasa A→B</button>
+  <button role="tab" id="t-set" aria-selected="false">Mapa</button>
+ </div>
+ <section class="pane on" id="p-com">
+  <div class="regions" id="regions"></div>
+  <div id="clist"></div>
+ </section>
+ <section class="pane" id="p-route">
+  <p class="note">Klikni na „Plánovat“, pak do mapy na start A a cíl B. Trasa vede jen po běžeckých stopách v načtených horách.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+   <button class="btn" id="plan">Plánovat</button>
+   <button class="btn ghost" id="clear">Smazat trasu</button>
+  </div>
+  <div id="rout"></div>
+ </section>
+ <section class="pane" id="p-set">
+  <label for="base">Podkladová mapa</label>
+  <select id="base">
+   <option value="ofm">Vektorová (OpenFreeMap)</option>
+   <option value="otm">Turistická (OpenTopoMap)</option>
+   <option value="mapy">Mapy.com zimní (vlastní API klíč)</option>
+  </select>
+  <label for="key">API klíč Mapy.com</label>
+  <input id="key" placeholder="vlož klíč z developer.mapy.com" autocomplete="off">
+  <p class="note">Klíč zdarma získáš na <a href="https://developer.mapy.com/" target="_blank" rel="noopener">developer.mapy.com</a>. Zůstává jen v tomto prohlížeči.</p>
+  <label for="ex">Převýšení reliéfu</label>
+  <input id="ex" type="range" min="1" max="3" step="0.1" value="1.5">
+  <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+   <button class="btn ghost" id="here">Načíst stopy v tomto výřezu</button>
+  </div>
+  <h2 style="margin-top:20px">Odkud jsou data</h2>
+  <p class="note">Stopy: © přispěvatelé OpenStreetMap (piste:type=nordic), načítané živě přes Overpass API. Reliéf: Terrarium DEM (Mapzen/AWS). Hlášení: shrnutí příspěvků z <a href="https://www.kamzasnehem.cz/bezky" target="_blank" rel="noopener">KamZaSněhem.cz</a>, každé s odkazem na originál. Čas poslední úpravy rolbou zveřejňuje jen Mapy.cz (projekt Bílé stopy) a nemá veřejné API, proto je u každého úseku odkaz „Úprava na Mapy.cz“.</p>
+  <p class="note" id="dstamp"></p>
+ </section>
+</aside>
+<div id="map"></div>
+<div id="status" role="status"></div>
+<div class="legend">
+ <div><i style="background:var(--trail)"></i>běžecká stopa</div>
+ <div><i style="background:var(--hot)"></i>hlášení do 3 dnů</div>
+ <div><i style="background:var(--warm)"></i>hlášení do 14 dnů</div>
+ <div><i style="background:var(--old)"></i>starší hlášení</div>
+ <div><i style="background:var(--route)"></i>naplánovaná trasa</div>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+{
+/* ---------- DATA ---------- */
+const DATA_STAMP='2026-12-10T12:30:00+01:00';
+const REGIONS={
+ jiz:{n:'Jizerské hory',b:[50.72,15.0,50.9,15.45],c:[15.25,50.82],z:11.6},
+ krk:{n:'Krkonoše',b:[50.62,15.38,50.8,15.92],c:[15.6,50.73],z:11.2},
+ jes:{n:'Jeseníky',b:[50.0,16.9,50.25,17.35],c:[17.12,50.12],z:11},
+ kru:{n:'Krušné hory',b:[50.36,12.85,50.8,13.85],c:[13.73,50.71],z:11.6},
+ orl:{n:'Orlické hory',b:[50.02,16.25,50.38,16.72],c:[16.38,50.28],z:11.4},
+ sum:{n:'Šumava',b:[48.93,13.38,49.1,13.62],c:[13.5,49.02],z:11.4}
+};
+const KZS='https://www.kamzasnehem.cz/bezky/';
+/* r=region, a=oblast, u=odkaz, au=autor, d=vloženo, t=shrnutí, w=místa na trase (v pořadí), c=náhradní bod [lon,lat] */
+let COMMENTS=[
+ {r:'jiz',a:'Bedřichov a Jizerská magistrála',u:'jizerske-hory/bedrichov-jizerska-magistrala#post105427',au:'Honza 1949',d:'2026-12-09T18:43',t:'Smědava kolem 1 °C, sněží. Přes noc asi 3 cm nového sněhu, sníh pomalý, ale nelepí. Podklad pevný, ale nerovný tam, kde byla stará stopa.',w:['Smědava'],c:[15.263,50.840]},
+ {r:'jiz',a:'Jakuszyce a okolí',u:'jizerske-hory/jakuszyce',au:'Honza',d:'2026-12-08T20:00',t:'Okruh 1 km stadion/les je dobrý na bruslení. Směrem na Ciechu Równou se musí jít pěšky. Na sjezdu z Orle kameny, sjezd Orle–Polana opatrně sjízdný.',w:['Jakuszyce','Orle'],c:[15.42,50.815]},
+ {r:'jiz',a:'Bedřichov a Jizerská magistrála',u:'jizerske-hory/bedrichov-jizerska-magistrala',au:'Honza 1949',d:'2026-12-07T16:06',t:'Smědava −1 °C, slunečno, bezvětří. Na okruhu přes Paličník dobrá stopa, jen měkčí. Málo lyžařů, odpoledne stoupala mlha.',w:['Smědava','Paličník'],c:[15.263,50.840]},
+ {r:'jiz',a:'Bedřichov a Jizerská magistrála',u:'jizerske-hory/bedrichov-jizerska-magistrala',au:'Vítek',d:'2026-12-06T21:50',t:'Okruh Martinské údolí – Jizerka – Bunkr – Promenádní. Ujetá, místy zmrzlá stopa. Tam pod nulou klouzavé, cestou zpět lepší.',w:['Martinské údolí','Jizerka','Bunkr'],c:[15.33,50.82]},
+ {r:'jiz',a:'Bedřichov a Jizerská magistrála',u:'jizerske-hory/bedrichov-jizerska-magistrala',au:'Bílej dědek',d:'2026-12-06T21:24',t:'Dlouhý okruh přes Knížecí, Kasárenskou a Promenádní. Sjezd po Knížecí špatný (koleje od nákladních aut, led), Kasárenská flekatá, Promenádní dobrá. Knajpa a Protržená zavřené.',w:['Knajpa','Mořina'],c:[15.29,50.82]},
+ {r:'jiz',a:'Bedřichov a Jizerská magistrála',u:'jizerske-hory/bedrichov-jizerska-magistrala',au:'Honza 1949',d:'2026-12-06T15:43',t:'Inverze, Smědava −3 °C. Na trase Jezírko–Předěl je lepší pravá strana. Hřebenovka nahoru dobrá, na sjezd ne. Sjezd Paličník–Písčiny dobrý.',w:['Paličník','Písčiny'],c:[15.25,50.85]},
+ {r:'jiz',a:'Bedřichov a Jizerská magistrála',u:'jizerske-hory/bedrichov-jizerska-magistrala',au:'Bílej dědek',d:'2026-12-05T19:59',t:'Okruh Souš – Knajpa – Smědava za slunce. Dobrý sníh na Darské a pod Černým vrchem, místy ledová místa.',w:['Souš','Knajpa','Smědava'],c:[15.28,50.81]},
+ {r:'jiz',a:'Bedřichov a Jizerská magistrála',u:'jizerske-hory/bedrichov-jizerska-magistrala',au:'Oli',d:'2026-12-05T19:16',t:'Okruh přes Václavíkovu studánku, Jizerku, Promenádní a Jezdeckou. Promenádní výborná se dvěma stopami, po nočním mrazu pevné a rychlé. Málo lidí.',w:['Václavíkova studánka','Jizerka'],c:[15.31,50.83]},
+ {r:'jiz',a:'Bedřichov a Jizerská magistrála',u:'jizerske-hory/bedrichov-jizerska-magistrala',au:'PetrK',d:'2026-12-05T18:20',t:'Start ze Souše, Promenádní směr Bunkr dobrá. Nedoporučuje stoupání od Bunkru na vyhlídku (strže, velké kameny). Stopa u Knajpy ledová, doporučuje klistr nebo tvrdý vosk.',w:['Souš','Bunkr'],c:[15.30,50.81]},
+ {r:'jiz',a:'Bedřichov a Jizerská magistrála',u:'jizerske-hory/bedrichov-jizerska-magistrala',au:'bobj',d:'2026-12-04T17:57',t:'Mořina v 7:30, −3 °C. Promenádní tvrdá a ledová, sjezd na Smědavu špatně brzditelný, stopa pod Černým vrchem ledová. Mezi Vlašákem a Bunkrem nebezpečné balvany.',w:['Mořina','Smědava'],c:[15.27,50.83]},
+ {r:'jiz',a:'Bedřichov a Jizerská magistrála',u:'jizerske-hory/bedrichov-jizerska-magistrala',au:'Mandarinka',d:'2026-12-04T19:01',t:'Bruslení ze stadionu na Hřebínek, Točnu a Máří, pak to kvůli ledu vzdala. Nejlepší úsek byl mezi Novou loukou a Vládní.',w:['Nová louka','Vládní'],c:[15.17,50.81]},
+ {r:'jiz',a:'Bedřichov a Jizerská magistrála',u:'jizerske-hory/bedrichov-jizerska-magistrala',au:'LFC',d:'2026-12-04T23:38',t:'Stadion – U Buku – Rozcestí: odvodňovací žlaby zasypané, pod smrky led. Sjezd od Buku riskantní (štěrk, kameny). Vládní – Nová louka lepší.',w:['Bedřichov','Nová louka'],c:[15.14,50.79]},
+ {r:'jiz',a:'Bedřichov a Jizerská magistrála',u:'jizerske-hory/bedrichov-jizerska-magistrala',au:'Honza 1949',d:'2026-12-02T17:31',t:'Smědava −5 °C. Dobrá klasická stopa po Štolpišské na Čihadla a Rozmezí, cestou zpět Štolpišská hodně rozježděná. Potkal jen 5 lyžařů.',w:['Smědava','Čihadla','Rozmezí'],c:[15.25,50.86]},
+ {r:'krk',a:'Podkrkonoší – Jilemnice, Vrchlabí',u:'krkonose/podkrkonosi-jilemnice-vrchlabi',au:'Olga',d:'2026-12-07T18:48',t:'Vrchlabí Vejsplachy: první 2 km upravené, široké pro skate i klasiku, i večer při osvětlení perfektní. Rolby jedou naplno.',w:['Vejsplachy'],c:[15.60,50.63]},
+ {r:'krk',a:'Centrální Krkonoše – Mísečky, Benecko',u:'krkonose/misecky-spindleruv-mlyn',au:'Kolda',d:'2026-12-06T01:12',t:'Benecko → Mísečky: směs sněhu, ledu a kamínků, střed pro skate, kraje pro klasiku. Mísečky → Vrbatova bouda: sněhu dost, místy zmrzlé, žádná stopa. Sjezd šel.',w:['Benecko','Horní Mísečky','Vrbatova bouda'],c:[15.55,50.74]},
+ {r:'krk',a:'Západní Krkonoše – Harrachov, Rokytnice',u:'krkonose/harrachov-rokytnice',au:'Lukas B.',d:'2026-12-05T20:13',t:'Liščí díra – Studenov – Ručičky – Dvoračky – Kotelské sedlo – Vosecká a zpět. Rozdupané a zmrzlé, krásné výhledy na inverzi. Na sjezdech drhly staré skiny.',w:['Studenov','Ručičky','Dvoračky','Vosecká bouda'],c:[15.48,50.75]},
+ {r:'krk',a:'Centrální Krkonoše – Mísečky, Benecko',u:'krkonose/misecky-spindleruv-mlyn',au:'VJ',d:'2026-12-05T19:02',t:'Okruhy na Mísečkách projeté, místy koukají kameny, sníh tvrdý, někde ledový. Horní parkoviště plné, u dolního reguluje vjezd městská policie.',w:['Horní Mísečky'],c:[15.56,50.74]},
+ {r:'krk',a:'Centrální Krkonoše – Mísečky, Benecko',u:'krkonose/misecky-spindleruv-mlyn',au:'Ivka',d:'2026-12-04T21:36',t:'Horní Mísečky – Vrbatova bouda – Labská – pramen Labe. Nahoře velmi tvrdý, ledovatý a rozbitý sníh bez stopy. Sjezd z Vrbatovy do Míseček nešel ubrzdit, spíš pěší putování.',w:['Vrbatova bouda','Labská bouda','Pramen Labe'],c:[15.55,50.76]},
+ {r:'krk',a:'Centrální Krkonoše – Mísečky, Benecko',u:'krkonose/misecky-spindleruv-mlyn',au:'Pavel Klavík',d:'2026-12-01T11:02',t:'Horní Mísečky: stadion vyjetý, cesta ke střelnici upravená pro skate. Dolů a kolem Kozího hřbetu jen projetá stopa.',w:['Horní Mísečky'],c:[15.56,50.74]},
+ {r:'krk',a:'Východní Krkonoše – Špindl až Janské Lázně',u:'krkonose/pec-pod-snezkou-janske-lazne',au:'Ondras',d:'2026-11-28T12:55',t:'Z Hoffmannových bud na Černou horu ujeté a sjízdné. Nahoře malý okruh a svážnice pro skate, zpět přes Zrcadlovky přírodní trasa. Nahoře asi 25 cm sněhu.',w:['Hoffmannova bouda','Černá hora'],c:[15.80,50.66]},
+ {r:'krk',a:'Východní Krkonoše – Špindl až Janské Lázně',u:'krkonose/pec-pod-snezkou-janske-lazne',au:'RolbaRolda',d:'2026-11-28T00:22',t:'Rovinka mezi Tetřevími a Lesní boudou upravena rolbou. Úbočí Liščí hory ke Friesovým boudám ujel skútr, na dvou místech vyfoukané až na asfalt. Leží 5–10 cm sněhu.',w:['Tetřeví Boudy','Lesní bouda','Friesovy boudy'],c:[15.70,50.69]},
+ {r:'jes',a:'Rychlebské hory',u:'jeseniky/rychlebske-hory#post105426',au:'Anežka',d:'2026-12-09T18:20',t:'Petříkov – Císařská bouda – Rampa – Travná hora – Trkač – Paprsek – Palaš – Petříkov. Na začátku málo sněhu, na výstupu k Černému potoku kameny. Odpoledne hustě sněžilo, sjezd do Petříkova v pohodě.',w:['Petříkov','Císařská bouda','Paprsek'],c:[17.03,50.18]},
+ {r:'jes',a:'Hrubý Jeseník',u:'jeseniky/hruby-jesenik',au:'Jeník Kubeček',d:'2026-12-05T22:20',t:'Ovčárna–Praděd rychlá a tvrdá stopa. Sedlo pod Pradědem–Švýcárna strojová stopa s trávou a kamínky. Ovčárna–Jelení studánka málo sněhu, tvrdé sjezdy. Alfrédka–Mravencovka–Karlov pěkné svezení.',w:['Ovčárna','Praděd'],c:[17.22,50.08]},
+ {r:'jes',a:'Hrubý Jeseník',u:'jeseniky/hruby-jesenik',au:'syki',d:'2026-12-05T18:29',t:'Ovčárna – Švýcárna – Praděd šlo bruslit i klasikou. Pozor při sjezdu ze Sedla pod Pradědem na občas vyhrnutý kámen.',w:['Švýcárna','Praděd'],c:[17.21,50.09]},
+ {r:'jes',a:'Rychlebské hory',u:'jeseniky/rychlebske-hory',au:'Libor1968',d:'2026-12-04T17:25',t:'Na Paprsku inverze. Stopa mezi Palaší a Císařskou má místy led, střed je tvrdý. Dá se jet na starších lyžích.',w:['Paprsek','Císařská bouda'],c:[17.03,50.19]},
+ {r:'jes',a:'Hrubý Jeseník',u:'jeseniky/hruby-jesenik',au:'Jeník Kubeček',d:'2026-12-02T20:01',t:'Okruh Stará Ves – Mravencovka – Alfrédka – Zelené kameny – Žlutý potok. Na stopě jehličí a bukvice. Katr–Stříbrný potok kameny pod sněhem, Alfrédka–Zelené kameny tvrdá stopa, dál hodně kamínků.',w:['Mravencovka','Alfrédka'],c:[17.30,50.03]},
+ {r:'jes',a:'Hrubý Jeseník',u:'jeseniky/hruby-jesenik',au:'fwj',d:'2026-12-02T19:33',t:'Červenohorské sedlo – Praděd – Švýcárna – zpět, lepší než čekal. Sjezdy nejsou moc vydřené, ale pozor hlavně na strojovou stopu od Švýcárny.',w:['Červenohorské sedlo','Švýcárna'],c:[17.18,50.12]},
+ {r:'jes',a:'Rychlebské hory',u:'jeseniky/rychlebske-hory',au:'Zuzana N.',d:'2026-11-28T19:02',t:'Traverz z Ramzové nad Petříkovem na Rampu, stopa na Císařskou boudu vyšlapaná. Z rozcestí V Mokřinách na Palaš projeté autem, místy kameny.',w:['Ramzová','Císařská bouda'],c:[17.05,50.18]},
+ {r:'kru',a:'Východní Krušné hory',u:'krusne-hory/lesna-kliny-bournak-telnice',au:'fotbalik',d:'2026-12-04T17:38',t:'Inverze s výhledem až na Krkonoše. Ve stínu zbytky zledovatělého sněhu, louky holé. Začíná se znovu.',w:['Cínovec'],c:[13.79,50.73]},
+ {r:'kru',a:'Východní Krušné hory',u:'krusne-hory/lesna-kliny-bournak-telnice',au:'fotbalik',d:'2026-11-29T21:30',t:'Pláň nad Dolní Moldavou: +2 cm prašanu, nad kostelem závěje, silný vítr. Sjezdy do Moldavy pěšky. Na Cínovci u golfu utažený okruh, jinde nemá jízda smysl.',w:['Moldava','Cínovec'],c:[13.70,50.72]},
+ {r:'kru',a:'Východní Krušné hory',u:'krusne-hory/lesna-kliny-bournak-telnice',au:'David',d:'2026-11-28T07:14',t:'Úsek Vitiška – Cínovec: jet se dá podél kraje silnice, ale jen pro zkušené běžkaře.',w:['Vitiška','Cínovec'],c:[13.76,50.72]},
+ {r:'kru',a:'Západní Krušné hory',u:'krusne-hory/klinovec-bozi-dar',au:'standaa',d:'2026-02-22T12:50',t:'Minulá sezóna: Špičák – Abertamská silnice – Mrtvý rybník v dobrém stavu i po dešti.',w:['Božídarský Špičák','Mrtvý rybník'],c:[12.93,50.41]},
+ {r:'orl',a:'Hřeben Orlických hor',u:'orlicke-hory/destne-v-orlickych-horach',au:'Miro',d:'2026-12-04T15:29',t:'Úsek Šerlich – Velká Deštná v nepříznivém stavu: led, kameny, zmrzlé hluboké zářezy. Raději na pivo.',w:['Šerlich','Velká Deštná'],c:[16.37,50.31]},
+ {r:'orl',a:'Hřeben Orlických hor',u:'orlicke-hory/destne-v-orlickych-horach',au:'CHB',d:'2026-12-04T11:22',t:'Šerlich – Velká Deštná je zmrzlé oraniště, kouká kamení, asfalt i tráva, hluboké stopy od pěších. Za sjezdem z Velké Deštné do sedla Pod Homolí relativně dobré.',w:['Velká Deštná','Pod Homolí'],c:[16.39,50.30]},
+ {r:'orl',a:'Hřeben Orlických hor',u:'orlicke-hory/destne-v-orlickych-horach',au:'Míša',d:'2026-12-04T15:11',t:'Ze Šerlišského Mlýna směr Šerlich, Vrchmezí i Sedloňovský vrch všude špatně: kameny, led na slunci, stopy rozježděné auty.',w:['Šerlišský Mlýn','Vrchmezí'],c:[16.37,50.32]},
+ {r:'orl',a:'Hřeben Orlických hor',u:'orlicke-hory/destne-v-orlickych-horach',au:'DS',d:'2026-12-02T17:12',t:'Šerlich – Mezivrší (od Pod Homolí Bunkrovkou) výborné, místy kamínky, lepší B lyže. Stopa z Pěticestí do Zdobnice vypadá projetá.',w:['Pod Homolí','Mezivrší','Pěticestí'],c:[16.42,50.27]},
+ {r:'orl',a:'Okolí Suchého vrchu a Čenkovic',u:'orlicke-hory/cenkovice-suchy-vrch',au:'Španěl',d:'2026-12-02T08:30',t:'Bukovka v pohodě. Od parkoviště na Hvězdu oraniště od chodců přímo ve stopě.',w:['Suchý vrch','Bukovka'],c:[16.66,50.06]},
+ {r:'sum',a:'Modravsko a Srní',u:'sumava/modrava-srni',au:'Pomy',d:'2026-03-31T22:12',t:'Minulá sezóna: Filipova Huť – Lovčí skála – Černohorská nádrž – Březník a zpět. Sněhu dost, nelepil, ale hůlky většinou klapaly o asfalt.',w:['Filipova Huť','Lovčí skála','Březník'],c:[13.47,49.03]},
+ {r:'sum',a:'Modravsko a Srní',u:'sumava/modrava-srni',au:'O.F.',d:'2026-03-09T10:59',t:'Minulá sezóna: Modrava – Březník – Ptačí nádrž. Stopa na Březník pěkná, přenášení se nevyhnete. Nejhorší Na Ztraceném – Ptačí nádrž, led pod stromem nad nejprudším sjezdem.',w:['Modrava','Březník','Ptačí nádrž'],c:[13.47,49.00]},
+ {r:'sum',a:'Centrální Šumava – Zadov, Kvilda',u:'sumava/zadov-kvilda',au:'O.F.',d:'2026-03-08T09:59',t:'Minulá sezóna: Kvilda – Finsterau. Lyže až 100 m za Vlasatou, dál přenášení po silnici. Před odbočkou na Stráž bez sněhu.',w:['Kvilda','Bučina'],c:[13.58,49.01]},
+ {r:'sum',a:'Modravsko a Srní',u:'sumava/modrava-srni',au:'Tomáš Kocanda',d:'2026-03-01T08:12',t:'Minulá sezóna: Modrava – Javoří pila podél potoka neprůjezdná, první 2 km jen led, pak asfalt.',w:['Modrava','Javoří Pila'],c:[13.49,49.04]}
+];
+
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim();
+const R=6371008.8,rad=Math.PI/180;
+function dist(a,b){const dLat=(b[1]-a[1])*rad,dLon=(b[0]-a[0])*rad,la=a[1]*rad,lb=b[1]*rad;const h=Math.sin(dLat/2)**2+Math.cos(la)*Math.cos(lb)*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+const fmtKm=m=>(m/1000).toFixed(m<10000?1:0).replace('.',',')+' km';
+const now=Date.now();
+function ageDays(d){return (now-new Date(d).getTime())/864e5}
+function ageCls(d){const a=ageDays(d);return a<=3?1:a<=14?2:3}
+function fmtD(d){const x=new Date(d);return x.toLocaleDateString('cs-CZ',{day:'numeric',month:'numeric',year:x.getFullYear()!==new Date().getFullYear()?'numeric':undefined})+' '+x.toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'})}
+function ago(d){const a=ageDays(d);if(a<1)return 'dnes';if(a<2)return 'včera';if(a<30)return 'před '+Math.floor(a)+' dny';return 'minulá sezóna'}
+let stT;function status(t,ms){const s=$('status');s.textContent=t;s.style.display=t?'block':'none';clearTimeout(stT);if(ms)stT=setTimeout(()=>status(''),ms)}
+COMMENTS.forEach((c,i)=>c.id=i);
+$('dstamp').textContent='Hlášení stažena: '+fmtD(DATA_STAMP);
+
+/* ---------- map ---------- */
+const KEYS='bezky3d.';
+const ls={get(k){try{return localStorage.getItem(KEYS+k)}catch(e){return null}},set(k,v){try{localStorage.setItem(KEYS+k,v)}catch(e){}}};
+const DEM='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
+const map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[15.45,50.3],zoom:7,pitch:55,bearing:-10,maxPitch:80,attributionControl:{compact:true,customAttribution:'Stopy © OpenStreetMap · Hlášení: <a href="https://www.kamzasnehem.cz" target="_blank">KamZaSněhem.cz</a>'}});
+map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
+map.addControl(new maplibregl.ScaleControl({unit:'metric'}),'bottom-left');
+
+const empty={type:'FeatureCollection',features:[]};
+const G={idx:new Map(),lon:[],lat:[],adj:[],wayInfo:new Map()};
+const trailFeat=[];const gaz=[];const loaded={};
+let comFeat=[],comPts=[];
+
+function addLayers(){
+ if(map.getSource('dem'))return;
+ map.addSource('dem',{type:'raster-dem',tiles:[DEM],tileSize:256,encoding:'terrarium',maxzoom:14});
+ map.addSource('hs',{type:'raster-dem',tiles:[DEM],tileSize:256,encoding:'terrarium',maxzoom:14});
+ const first=map.getStyle().layers.find(l=>l.type==='symbol')?.id;
+ map.addSource('otm',{type:'raster',tiles:['https://a.tile.opentopomap.org/{z}/{x}/{y}.png','https://b.tile.opentopomap.org/{z}/{x}/{y}.png'],tileSize:256,maxzoom:17,attribution:'© OpenTopoMap (CC-BY-SA)'});
+ map.addLayer({id:'otm',type:'raster',source:'otm',layout:{visibility:'none'}},first);
+ map.addLayer({id:'hill',type:'hillshade',source:'hs',paint:{'hillshade-exaggeration':0.35,'hillshade-shadow-color':'#33475b'}},first);
+ map.setTerrain({source:'dem',exaggeration:+$('ex').value});
+ try{map.setSky({'sky-color':'#bcd6ee','horizon-color':'#eef3f8','fog-color':'#f4f7fa','sky-horizon-blend':0.6,'horizon-fog-blend':0.5,'fog-ground-blend':0.6})}catch(e){}
+ map.addSource('trails',{type:'geojson',data:empty});
+ map.addSource('com',{type:'geojson',data:empty});
+ map.addSource('compt',{type:'geojson',data:empty});
+ map.addSource('route',{type:'geojson',data:empty});
+ map.addLayer({id:'trails-case',type:'line',source:'trails',paint:{'line-color':'#fff','line-width':['interpolate',['linear'],['zoom'],9,1.5,14,6],'line-opacity':.8},layout:{'line-cap':'round','line-join':'round'}});
+ map.addLayer({id:'trails',type:'line',source:'trails',paint:{'line-color':'#1f6fd1','line-width':['interpolate',['linear'],['zoom'],9,0.8,14,3.5]},layout:{'line-cap':'round','line-join':'round'}});
+ const ccol=['match',['get','a'],1,'#d6372b',2,'#e88a1a','#8a97a3'];
+ map.addLayer({id:'com',type:'line',source:'com',paint:{'line-color':ccol,'line-width':['interpolate',['linear'],['zoom'],9,3,14,9],'line-opacity':.85},layout:{'line-cap':'round','line-join':'round'}});
+ map.addLayer({id:'compt',type:'circle',source:'compt',paint:{'circle-radius':['interpolate',['linear'],['zoom'],7,5,13,8],'circle-color':ccol,'circle-stroke-color':'#fff','circle-stroke-width':2}});
+ map.addLayer({id:'route',type:'line',source:'route',paint:{'line-color':'#b0127f','line-width':['interpolate',['linear'],['zoom'],9,3,14,7]},layout:{'line-cap':'round','line-join':'round'}});
+ applyBase();
+ for(const id of ['com','compt'])map.on('click',id,e=>{if(planning)return;e.preventDefault();const ids=[...new Set(e.features.map(f=>f.properties.cid))];showComments(ids,e.lngLat)});
+ map.on('click','trails',e=>{if(planning||e.defaultPrevented)return;const f=e.features[0];trailPopup(f.properties,e.lngLat)});
+ for(const id of ['com','compt','trails']){map.on('mouseenter',id,()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave',id,()=>map.getCanvas().style.cursor='')}
+ refreshCom();
+}
+map.on('load',addLayers);
+map.on('error',e=>{const m=String(e?.error?.message||'');if(/openfreemap|style/i.test(m))status('Podklad OpenFreeMap se nenačetl, přepni na Turistickou mapu v záložce Mapa.',6000)});
+
+function applyBase(){
+ const b=$('base').value,key=$('key').value.trim();
+ if(map.getLayer('mapy')){map.removeLayer('mapy');map.removeSource('mapy')}
+ map.setLayoutProperty('otm','visibility',b==='otm'?'visible':'none');
+ if(b==='mapy'){
+  if(!key){status('Pro zimní mapu Mapy.com vlož API klíč.',5000);return}
+  map.addSource('mapy',{type:'raster',tiles:['https://api.mapy.com/v1/maptiles/winter/256/{z}/{x}/{y}?apikey='+encodeURIComponent(key)],tileSize:256,maxzoom:19,attribution:'<a href="https://api.mapy.com/copyright" target="_blank">© Seznam.cz a.s. a další</a> · <a href="https://mapy.com" target="_blank">Mapy.com</a>'});
+  map.addLayer({id:'mapy',type:'raster',source:'mapy'},'hill');
+ }
+}
+$('base').value=ls.get('base')||'ofm';$('key').value=ls.get('key')||'';
+$('base').onchange=()=>{ls.set('base',$('base').value);if(map.getSource('dem'))applyBase()};
+$('key').onchange=()=>{ls.set('key',$('key').value.trim());if(map.getSource('dem'))applyBase()};
+$('ex').oninput=()=>{if(map.getSource('dem'))map.setTerrain({source:'dem',exaggeration:+$('ex').value})};
+
+/* ---------- Overpass ---------- */
+const OVP=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'];
+async function overpass(b){
+ const B=b.join(',');
+ const q=`[out:json][timeout:120];relation["piste:type"="nordic"](${B})->.r;(way["piste:type"="nordic"](${B});way(r.r);)->.w;.w out body geom;.r out body;(node["name"]["tourism"~"^(information|alpine_hut|wilderness_hut|viewpoint|hotel|chalet|guest_house)$"](${B});node["name"]["natural"~"^(peak|saddle|spring)$"](${B});node["name"]["place"~"^(village|hamlet|isolated_dwelling|locality|neighbourhood|suburb)$"](${B});node["name"]["amenity"~"^(restaurant|pub|shelter|parking)$"](${B});node["name"]["waterway"="dam"](${B});way["name"]["natural"="water"](${B});)->.n;.n out center;`;
+ let err;
+ for(const u of OVP){
+  try{
+   const r=await fetch(u,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'}});
+   if(!r.ok)throw new Error('HTTP '+r.status);
+   const reader=r.body.getReader();let got=0;const parts=[];
+   for(;;){const {done,value}=await reader.read();if(done)break;parts.push(value);got+=value.length;status('Stahuji stopy z OpenStreetMap… '+(got/1048576).toFixed(1)+' MB')}
+   const blob=new Blob(parts);return JSON.parse(await blob.text());
+  }catch(e){err=e}
+ }
+ throw err;
+}
+function nodeIdx(id,lon,lat){let i=G.idx.get(id);if(i===undefined){i=G.lon.length;G.idx.set(id,i);G.lon.push(lon);G.lat.push(lat);G.adj.push([])}return i}
+function ingest(js){
+ const relOf=new Map();
+ for(const e of js.elements)if(e.type==='relation')for(const m of e.members||[])if(m.type==='way'){const a=relOf.get(m.ref)||[];a.push(e.tags||{});relOf.set(m.ref,a)}
+ let n=0;
+ for(const e of js.elements){
+  if(e.type==='way'&&e.geometry&&!G.wayInfo.has(e.id)&&(e.tags?.['piste:type']==='nordic'||relOf.has(e.id))){
+   const t=e.tags||{},rels=relOf.get(e.id)||[];
+   const name=t['piste:name']||(t['piste:type']==='nordic'?t.name:'')||rels.map(r=>r.name||r['piste:name']).filter(Boolean).join(' / ')||'Běžecká stopa';
+   const groom=t['piste:grooming']||rels.map(r=>r['piste:grooming']).find(Boolean)||'';
+   const op=t['piste:operator']||t.operator||rels.map(r=>r.operator).find(Boolean)||'';
+   const coords=[];let prev=-1;
+   for(let k=0;k<e.nodes.length;k++){const g=e.geometry[k];if(!g){prev=-1;continue}const i=nodeIdx(e.nodes[k],g.lon,g.lat);coords.push([g.lon,g.lat]);
+    if(prev>=0&&prev!==i){const d=dist([G.lon[prev],G.lat[prev]],[g.lon,g.lat]);G.adj[prev].push([i,d,e.id]);G.adj[i].push([prev,d,e.id])}prev=i}
+   G.wayInfo.set(e.id,{name,groom,op});
+   if(coords.length>1){trailFeat.push({type:'Feature',properties:{id:e.id,name,groom,op},geometry:{type:'LineString',coordinates:coords}});n++}
+  }else if((e.type==='node'||e.type==='way')&&e.tags?.name){
+   const lon=e.lon??e.center?.lon,lat=e.lat??e.center?.lat;if(lon==null)continue;
+   gaz.push({n:e.tags.name,k:norm(e.tags.name),p:[lon,lat]});
+  }
+ }
+ return n;
+}
+async function loadBox(b,label){
+ status('Načítám stopy: '+label+'…');
+ try{const js=await overpass(b);const n=ingest(js);
+  map.getSource('trails')?.setData({type:'FeatureCollection',features:trailFeat});
+  status(label+': '+n+' úseků stop načteno.',3500);return true}
+ catch(e){status('Overpass API neodpovídá ('+e.message+'). Zkus to za chvíli znovu.',8000);return false}
+}
+async function loadRegion(r){
+ if(loaded[r])return loaded[r];
+ loaded[r]=loadBox(REGIONS[r].b,REGIONS[r].n).then(ok=>{if(!ok){delete loaded[r];return false}matchRegion(r);return true});
+ return loaded[r];
+}
+$('here').onclick=()=>{const b=map.getBounds();const s=b.getSouth(),w=b.getWest(),n=b.getNorth(),e=b.getEast();
+ if((n-s)*(e-w)>0.25){status('Výřez je moc velký, přibliž mapu.',4000);return}
+ loadBox([s,w,n,e],'Výřez mapy').then(()=>Object.keys(REGIONS).forEach(r=>loaded[r]&&matchRegion(r)))};
+
+/* ---------- graph search ---------- */
+function nearestNode(p,maxD=1500){let best=-1,bd=Infinity;const cl=Math.cos(p[1]*rad);
+ for(let i=0;i<G.lon.length;i++){const dx=(G.lon[i]-p[0])*cl,dy=G.lat[i]-p[1];const d=dx*dx+dy*dy;if(d<bd){bd=d;best=i}}
+ if(best<0)return -1;return dist(p,[G.lon[best],G.lat[best]])<=maxD?best:-1}
+function dijkstra(src,dst,limit=Infinity){
+ const D=new Map([[src,0]]),P=new Map(),h=[[0,src]];
+ const push=x=>{h.push(x);let i=h.length-1;while(i>0){const p=(i-1)>>1;if(h[p][0]<=h[i][0])break;[h[p],h[i]]=[h[i],h[p]];i=p}};
+ const pop=()=>{const t=h[0],l=h.pop();if(h.length){h[0]=l;let i=0;for(;;){let a=2*i+1,b=a+1,m=i;if(a<h.length&&h[a][0]<h[m][0])m=a;if(b<h.length&&h[b][0]<h[m][0])m=b;if(m===i)break;[h[m],h[i]]=[h[i],h[m]];i=m}}return t};
+ while(h.length){const [d,u]=pop();if(d>(D.get(u)??Infinity))continue;if(u===dst)break;if(d>limit)break;
+  for(const [v,w] of G.adj[u]){const nd=d+w;if(nd<(D.get(v)??Infinity)){D.set(v,nd);P.set(v,u);push([nd,v])}}}
+ return {D,P};
+}
+function path(src,dst){if(src===dst)return [src];const {D,P}=dijkstra(src,dst);if(!D.has(dst))return null;const out=[dst];let u=dst;while(u!==src){u=P.get(u);out.push(u)}return out.reverse()}
+function around(src,r=600){const {D,P}=dijkstra(src,-1,r);const segs=[];for(const [v,u] of P)if(D.get(u)<r)segs.push([u,v]);return segs}
+
+/* ---------- match comments to trail segments ---------- */
+function geocode(name,hint){
+ const k=norm(name);let c=gaz.filter(g=>g.k===k);
+ if(!c.length)c=gaz.filter(g=>g.k.startsWith(k)||k.startsWith(g.k)&&g.k.length>4);
+ if(!c.length)c=gaz.filter(g=>g.k.includes(k));
+ if(!c.length)return null;
+ c.sort((a,b)=>dist(a.p,hint)-dist(b.p,hint));return dist(c[0].p,hint)<15000?c[0].p:null;
+}
+function autoNames(c){/* pro nová hlášení bez ručně zadaných míst: najdi názvy z mapy v textu */
+ const t=norm(c.t),seen=new Set(),hits=[];const b=REGIONS[c.r].b;
+ for(const g of gaz){if(g.k.length<5||seen.has(g.k))continue;if(g.p[1]<b[0]||g.p[1]>b[2]||g.p[0]<b[1]||g.p[0]>b[3])continue;
+  const i=t.indexOf(g.k.slice(0,Math.max(5,g.k.length-2)));if(i>=0){seen.add(g.k);hits.push([i,g.n])}}
+ return hits.sort((a,b)=>a[0]-b[0]).slice(0,5).map(h=>h[1]);
+}
+function matchRegion(r){
+ for(const c of COMMENTS.filter(c=>c.r===r)){
+  const names=c.w?.length?c.w:autoNames(c);
+  const pts=names.map(n=>geocode(n,c.c)).filter(Boolean);
+  const nodes=pts.map(p=>nearestNode(p)).filter(i=>i>=0);
+  c.lines=[];c.nodes=new Set();
+  const uniq=nodes.filter((v,i)=>v!==nodes[i-1]);
+  if(uniq.length>=2){
+   for(let i=1;i<uniq.length;i++){const p=path(uniq[i-1],uniq[i]);
+    if(p){const L=p.reduce((s,v,j)=>j?s+dist([G.lon[p[j-1]],G.lat[p[j-1]]],[G.lon[v],G.lat[v]]):0,0);
+     const straight=dist([G.lon[uniq[i-1]],G.lat[uniq[i-1]]],[G.lon[uniq[i]],G.lat[uniq[i]]]);
+     if(L<straight*3+3000){c.lines.push(p.map(v=>[G.lon[v],G.lat[v]]));p.forEach(v=>c.nodes.add(v));continue}}
+    for(const n of [uniq[i-1],uniq[i]])for(const [u,v] of around(n,500)){c.lines.push([[G.lon[u],G.lat[u]],[G.lon[v],G.lat[v]]]);c.nodes.add(u);c.nodes.add(v)}}
+  }else if(uniq.length===1){for(const [u,v] of around(uniq[0],700)){c.lines.push([[G.lon[u],G.lat[u]],[G.lon[v],G.lat[v]]]);c.nodes.add(u);c.nodes.add(v)}}
+  c.at=c.lines.length?c.lines[0][Math.floor(c.lines[0].length/2)]:(pts[0]||c.c);
+  c.matched=c.lines.length>0;
+ }
+ refreshCom();renderList();
+}
+function refreshCom(){
+ if(!map.getSource('com'))return;
+ comFeat=[];comPts=[];
+ for(const c of COMMENTS){const a=ageCls(c.d);
+  if(c.lines?.length)comFeat.push({type:'Feature',properties:{cid:c.id,a},geometry:{type:'MultiLineString',coordinates:c.lines}});
+  comPts.push({type:'Feature',properties:{cid:c.id,a},geometry:{type:'Point',coordinates:c.at||c.c}});}
+ map.getSource('com').setData({type:'FeatureCollection',features:comFeat});
+ map.getSource('compt').setData({type:'FeatureCollection',features:comPts});
+}
+
+/* ---------- popups ---------- */
+let pop;
+function mapyLink(p){return `https://mapy.cz/zimni?x=${p[0].toFixed(5)}&y=${p[1].toFixed(5)}&z=14`}
+function comHTML(c){return `<div class="meta">${esc(c.au)} · ${esc(fmtD(c.d))} · ${esc(ago(c.d))}</div><p>${esc(c.t)}</p><div class="meta">${esc(REGIONS[c.r].n)} – ${esc(c.a)}${c.matched?'':' · úsek jen přibližně'}<br><a href="${esc(KZS+c.u)}" target="_blank" rel="noopener">Celé hlášení na KamZaSněhem.cz</a></div>`}
+function showComments(ids,ll){
+ const cs=ids.map(i=>COMMENTS[i]).sort((a,b)=>new Date(b.d)-new Date(a.d));
+ pop?.remove();
+ pop=new maplibregl.Popup({maxWidth:'340px'}).setLngLat(ll).setHTML(`<div class="pp"><h3>${cs.length>1?cs.length+' hlášení k tomuto úseku':'Hlášení běžkaře'}</h3>${cs.map(comHTML).join('<hr>')}<hr><a href="${mapyLink([ll.lng,ll.lat])}" target="_blank" rel="noopener">Kdy se tu upravovalo: Mapy.cz zimní</a></div>`).addTo(map);
+}
+function trailPopup(p,ll){
+ const g={classic:'klasika','classic+skating':'klasika + bruslení',skating:'bruslení',scooter:'skútr',backcountry:'neupravovaná',mixed:'smíšená'}[p.groom]||(p.groom?p.groom:'neuvedeno');
+ const n=nearestNode([ll.lng,ll.lat],80);
+ const near=n>=0?COMMENTS.filter(c=>c.nodes?.has(n)):[];
+ pop?.remove();
+ pop=new maplibregl.Popup({maxWidth:'340px'}).setLngLat(ll).setHTML(`<div class="pp"><h3>${esc(p.name)}</h3><div class="meta">Úprava: ${esc(g)}${p.op?' · správce: '+esc(p.op):''}</div>${near.length?'<hr>'+near.map(comHTML).join('<hr>'):''}<hr><a href="${mapyLink([ll.lng,ll.lat])}" target="_blank" rel="noopener">Kdy se tu naposledy jela rolba: Mapy.cz zimní</a></div>`).addTo(map);
+}
+
+/* ---------- sidebar ---------- */
+let curR=null;
+function renderRegions(){
+ $('regions').innerHTML=Object.entries(REGIONS).map(([k,r])=>`<button class="chip${k===curR?' on':''}" data-r="${k}">${esc(r.n)} <small>${COMMENTS.filter(c=>c.r===k).length}</small></button>`).join('');
+}
+function renderList(){
+ const list=COMMENTS.filter(c=>!curR||c.r===curR).sort((a,b)=>new Date(b.d)-new Date(a.d));
+ const groups={};for(const c of list)(groups[c.r]??=[]).push(c);
+ $('clist').innerHTML=Object.entries(groups).map(([r,cs])=>`<div class="grp">${esc(REGIONS[r].n)}</div>`+cs.map(c=>`<div class="cm a${ageCls(c.d)}" data-c="${c.id}" tabindex="0"><div class="meta"><span>${esc(c.au)}</span><span>${esc(ago(c.d))}</span></div><p>${esc(c.t)}</p><div class="st">${esc(c.a)}${loaded[r]?(c.matched?' · úsek na mapě':' · úsek nenalezen, bod přibližně'):''}</div></div>`).join('')).join('');
+}
+$('regions').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;curR=curR===b.dataset.r?null:b.dataset.r;renderRegions();renderList();
+ if(curR){const r=REGIONS[curR];map.flyTo({center:r.c,zoom:r.z,pitch:60,duration:2200});loadRegion(curR)}};
+async function openComment(id){
+ const c=COMMENTS[id];await loadRegion(c.r);
+ const all=(c.lines||[]).flat();const p=c.at||c.c;
+ if(all.length>1){const b=new maplibregl.LngLatBounds(all[0],all[0]);all.forEach(x=>b.extend(x));map.fitBounds(b,{padding:80,maxZoom:14.5,pitch:60,duration:1800})}
+ else map.flyTo({center:p,zoom:14,pitch:60,duration:1800});
+ map.once('moveend',()=>showComments([id],{lng:p[0],lat:p[1]}));
+ if(innerWidth<=700)$('side').classList.add('min');
+}
+$('clist').onclick=e=>{const d=e.target.closest('[data-c]');if(d)openComment(+d.dataset.c)};
+$('clist').onkeydown=e=>{if(e.key==='Enter'){const d=e.target.closest('[data-c]');if(d)openComment(+d.dataset.c)}};
+for(const [t,p] of [['t-com','p-com'],['t-route','p-route'],['t-set','p-set']])$(t).onclick=()=>{
+ for(const [t2,p2] of [['t-com','p-com'],['t-route','p-route'],['t-set','p-set']]){$(t2).setAttribute('aria-selected',t2===t);$(p2).classList.toggle('on',p2===p)}};
+$('toggle').onclick=()=>$('side').classList.toggle('min');
+
+/* ---------- elevation (Terrarium DEM) ---------- */
+const demC=new Map();const DZ=13;
+function demTile(x,y){const k=x+'/'+y;if(!demC.has(k))demC.set(k,fetch(DEM.replace('{z}',DZ).replace('{x}',x).replace('{y}',y)).then(r=>r.blob()).then(createImageBitmap).then(bmp=>{const cv=document.createElement('canvas');cv.width=cv.height=256;const cx=cv.getContext('2d');cx.drawImage(bmp,0,0);return cx.getImageData(0,0,256,256).data}).catch(()=>null));return demC.get(k)}
+async function elev(p){const n=2**DZ;const x=(p[0]+180)/360*n;const la=p[1]*rad;const y=(1-Math.log(Math.tan(la)+1/Math.cos(la))/Math.PI)/2*n;
+ const d=await demTile(Math.floor(x),Math.floor(y));if(!d)return null;const px=Math.min(255,Math.floor((x%1)*256)),py=Math.min(255,Math.floor((y%1)*256));const i=(py*256+px)*4;return d[i]*256+d[i+1]+d[i+2]/256-32768}
+
+/* ---------- route planning ---------- */
+let planning=false,A=null,B=null,mA,mB;
+function mk(t){const e=document.createElement('div');e.className='mk';e.textContent=t;return e}
+$('plan').onclick=()=>{planning=!planning;$('plan').classList.toggle('on',planning);$('plan').textContent=planning?'Klikni do mapy…':'Plánovat';if(planning){clearRoute();status('Klikni na start A.',0);if(!Object.keys(loaded).length)status('Nejdřív vyber hory v záložce Hlášení, nebo načti stopy v záložce Mapa. Pak klikni na start A.')}};
+$('clear').onclick=clearRoute;
+function clearRoute(){A=B=null;mA?.remove();mB?.remove();map.getSource('route')?.setData(empty);$('rout').innerHTML=''}
+map.on('click',async e=>{
+ if(!planning)return;const p=[e.lngLat.lng,e.lngLat.lat];
+ if(!G.lon.length){status('Tady ještě nejsou načtené stopy. Načti je v záložce Mapa.',5000);return}
+ const n=nearestNode(p,2000);if(n<0){status('Do 2 km od kliknutí není načtená stopa.',4000);return}
+ if(!A){A=n;mA=new maplibregl.Marker({element:mk('A')}).setLngLat([G.lon[n],G.lat[n]]).addTo(map);status('Teď klikni na cíl B.')}
+ else{B=n;mB=new maplibregl.Marker({element:mk('B')}).setLngLat([G.lon[n],G.lat[n]]).addTo(map);planning=false;$('plan').classList.remove('on');$('plan').textContent='Plánovat';status('Počítám trasu…');await computeRoute()}
+});
+async function computeRoute(){
+ const p=path(A,B);
+ if(!p){status('Mezi body A a B nevede souvislá stopa. Zkus body blíž hlavní trase.',6000);return}
+ const co=p.map(v=>[G.lon[v],G.lat[v]]);
+ map.getSource('route').setData({type:'Feature',geometry:{type:'LineString',coordinates:co},properties:{}});
+ const cum=[0];for(let i=1;i<co.length;i++)cum.push(cum[i-1]+dist(co[i-1],co[i]));const L=cum.at(-1);
+ // vzorkování výšek po 25 m
+ const step=Math.max(25,L/400),S=[];let j=0;
+ for(let s=0;s<=L;s+=step){while(j<co.length-2&&cum[j+1]<s)j++;const t=(s-cum[j])/((cum[j+1]-cum[j])||1);S.push([s,[co[j][0]+(co[j+1][0]-co[j][0])*t,co[j][1]+(co[j+1][1]-co[j][1])*t]])}
+ S.push([L,co.at(-1)]);
+ const H=await Promise.all(S.map(s=>elev(s[1])));
+ const pr=S.map((s,i)=>[s[0],H[i]]).filter(x=>x[1]!=null);
+ const sm=pr.map((x,i)=>{let a=0,n=0;for(let k=Math.max(0,i-2);k<=Math.min(pr.length-1,i+2);k++){a+=pr[k][1];n++}return [x[0],a/n]});
+ let up=0,dn=0;for(let i=1;i<sm.length;i++){const d=sm[i][1]-sm[i-1][1];if(d>0)up+=d;else dn-=d}
+ const hs=sm.map(x=>x[1]);const hmin=Math.min(...hs),hmax=Math.max(...hs);
+ // stav trati: názvy, úprava, hlášení na trase
+ const ways=new Map();for(let i=1;i<p.length;i++){const e=G.adj[p[i-1]].find(x=>x[0]===p[i]);if(!e)continue;const w=G.wayInfo.get(e[2]);const k=w.name;const o=ways.get(k)||{len:0,groom:w.groom};o.len+=e[1];ways.set(k,o)}
+ const ps=new Set(p);const coms=COMMENTS.filter(c=>c.nodes&&[...c.nodes].some(v=>ps.has(v))).sort((a,b)=>new Date(b.d)-new Date(a.d));
+ const latest=coms[0];
+ const verdict=!coms.length?'Žádné hlášení k této trase. Úpravu ověř na Mapy.cz.':ageCls(latest.d)===1?'Čerstvé hlášení ('+ago(latest.d)+') – přečti si ho níže.':'Poslední hlášení '+ago(latest.d)+', stav se mohl změnit.';
+ const GN={classic:'klasika','classic+skating':'klasika + bruslení',skating:'bruslení',scooter:'skútr',backcountry:'neupravovaná'};
+ $('rout').innerHTML=`<div class="stat"><div><b>${fmtKm(L)}</b><span>délka</span></div><div><b>${hs.length?Math.round(up)+' m':'–'}</b><span>stoupání</span></div><div><b>${hs.length?Math.round(dn)+' m':'–'}</b><span>klesání</span></div></div>
+ <div class="fig"><svg id="prof" role="img" aria-label="Výškový profil trasy"></svg></div>
+ <p class="note">${hs.length?'Výška '+Math.round(hmin)+'–'+Math.round(hmax)+' m n. m.':'Výšky se nepodařilo načíst.'}</p>
+ <h2 style="margin-top:14px">Stav tratě</h2><p style="margin:0 0 8px">${esc(verdict)}</p>
+ <p class="note"><a href="${mapyLink(co[Math.floor(co.length/2)])}" target="_blank" rel="noopener">Poslední úprava rolbou na Mapy.cz zimní</a></p>
+ <div class="note">${[...ways].sort((a,b)=>b[1].len-a[1].len).slice(0,6).map(([n,o])=>esc(n)+' – '+fmtKm(o.len)+(o.groom?' ('+esc(GN[o.groom]||o.groom)+')':'')).join('<br>')}</div>
+ <h2 style="margin-top:14px">Hlášení na trase (${coms.length})</h2>
+ ${coms.map(c=>`<div class="cm a${ageCls(c.d)}" data-c="${c.id}"><div class="meta"><span>${esc(c.au)}</span><span>${esc(ago(c.d))}</span></div><p>${esc(c.t)}</p></div>`).join('')||'<p class="note">Nic.</p>'}`;
+ $('rout').querySelectorAll('[data-c]').forEach(d=>d.onclick=()=>openComment(+d.dataset.c));
+ const s=$('prof');const draw=()=>{const W=s.clientWidth,Hh=s.clientHeight;if(!W||sm.length<2)return;const pad=[8,8,22,38];const x=v=>pad[3]+v/L*(W-pad[3]-pad[1]);const lo=Math.floor(hmin/50)*50,hi=Math.ceil(hmax/50)*50||lo+50;const y=v=>pad[0]+(1-(v-lo)/((hi-lo)||1))*(Hh-pad[0]-pad[2]);
+  const d=sm.map((q,i)=>(i?'L':'M')+x(q[0]).toFixed(1)+' '+y(q[1]).toFixed(1)).join('');
+  s.innerHTML=`<path d="${d}L${x(L)} ${Hh-pad[2]}L${pad[3]} ${Hh-pad[2]}Z" fill="#b0127f22"/><path d="${d}" fill="none" stroke="#b0127f" stroke-width="2"/><g font-size="11" fill="currentColor" opacity=".7"><text x="4" y="${y(hi)+4}">${hi}</text><text x="4" y="${y(lo)}">${lo}</text><text x="${pad[3]}" y="${Hh-6}">0</text><text x="${W-8}" y="${Hh-6}" text-anchor="end">${fmtKm(L)}</text></g>`};
+ const ro=new ResizeObserver(draw);ro.observe(s);draw();
+ const b=new maplibregl.LngLatBounds(co[0],co[0]);co.forEach(q=>b.extend(q));map.fitBounds(b,{padding:70,pitch:55,duration:1500});
+ status('',0);$('t-route').click();
+}
+
+/* ---------- start ---------- */
+renderRegions();renderList();
+// pokud stránka běží na webu vedle souboru comments.json (automatická aktualizace), načti novější hlášení
+fetch('comments.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j?.comments?.length)return;
+ COMMENTS=j.comments.map((c,i)=>({...c,id:i}));$('dstamp').textContent='Hlášení aktualizována: '+fmtD(j.updated);
+ renderRegions();renderList();Object.keys(loaded).forEach(r=>matchRegion(r))}).catch(()=>{});
+}
+</script>
+</body>
+</html>
