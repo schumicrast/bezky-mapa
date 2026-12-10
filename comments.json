@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T17:45:45.254Z",
+ "updated": "2026-12-10T18:01:25.799Z",
  "source": "https://www.kamzasnehem.cz/bezky",
  "comments": [
   {
@@ -28,6 +28,33 @@
    "c": [
     15.56,
     50.74
+   ]
+  },
+  {
+   "src": "fb",
+   "pid": "fb-jm-rolby-2026-12-10",
+   "r": "jiz",
+   "a": "Jizerská magistrála",
+   "u": "https://www.facebook.com/jizerskamagistrala/posts/pfbid02XYwmSyBcpe4CotxtUTMkzYmTdL713RCpZSv8xb31jhvS5ZL2dhE6WoXPBG2gUNnwl",
+   "au": "Jizerská magistrála (FB)",
+   "ofi": 1,
+   "d": "2026-12-10T12:45",
+   "t": "Rolby poprvé v sezóně 2026/27 vyrážejí do terénu: od soboty ráno upravené tratě z Bedřichova, Jizerky a Souše – Bedřichov – Nová Louka – Hřebínek – Krásná Máří – Knajpa – Smědava – Souš, Smědava – Hraniční – Jizerka – Knížecí – Knajpa – Rozmezí – Kristiánov – Nová Louka – Bedřichov.",
+   "w": [
+    "Bedřichov",
+    "Nová Louka",
+    "Hřebínek",
+    "Krásná Máří",
+    "Knajpa",
+    "Smědava",
+    "Souš",
+    "Jizerka",
+    "Rozmezí",
+    "Kristiánov"
+   ],
+   "c": [
+    15.22,
+    50.81
    ]
   },
   {
@@ -89,6 +116,25 @@
    "src": "kzs"
   },
   {
+   "src": "fb",
+   "pid": "fb-bozidar-2026-12-09",
+   "r": "kru",
+   "a": "Boží Dar – Myslivny",
+   "u": "https://www.facebook.com/bilestopy/",
+   "au": "Krušnohorská lyžařská magistrála – KH západ (FB)",
+   "ofi": 1,
+   "d": "2026-12-09T12:00",
+   "t": "Sezóna začíná: na Božím Daru upravené trasy směr Myslivny (od ČOV podél silnice a od hřbitova kolem Krmelce), projeté skútrem pro klasiku i bruslení. Na začátek sněžení slušné podmínky, má se dál zlepšovat.",
+   "w": [
+    "Boží Dar",
+    "Myslivny"
+   ],
+   "c": [
+    12.92,
+    50.41
+   ]
+  },
+  {
    "pid": "bs-21378",
    "src": "bs",
    "ofi": 1,
@@ -132,6 +178,24 @@
    "src": "kzs"
   },
   {
+   "src": "fb",
+   "pid": "fb-2360473008049958",
+   "r": "jes",
+   "a": "Rýmařov – Flemda aréna",
+   "u": "https://www.facebook.com/groups/870312997065974/posts/2360473008049958/",
+   "au": "SKI KLUB RD Rýmařov (FB Běžky Jeseníky)",
+   "ofi": 1,
+   "d": "2026-12-08T12:00",
+   "t": "Technický sníh: osvětlený okruh prodloužen za areál na 650 m, 5 m široký, jedna klasická stopa a zbytek na skate, sněhu 40–50 cm. Uvnitř areálu cvičné stopy. Dál se zasněžuje.",
+   "w": [
+    "Rýmařov"
+   ],
+   "c": [
+    17.27,
+    49.93
+   ]
+  },
+  {
    "pid": "bs-21375",
    "src": "bs",
    "ofi": 1,
@@ -173,6 +237,42 @@
     50.81
    ],
    "src": "kzs"
+  },
+  {
+   "src": "fb",
+   "pid": "fb-jm-okruh-2026-12-07",
+   "r": "jiz",
+   "a": "Bedřichov – stadion",
+   "u": "https://www.facebook.com/jizerskamagistrala",
+   "au": "Jizerská magistrála (FB)",
+   "ofi": 1,
+   "d": "2026-12-07T12:00",
+   "t": "Na bedřichovském stadionu je z technického sněhu připravený nový jednosměrný okruh 1 200 m.",
+   "w": [
+    "Bedřichov"
+   ],
+   "c": [
+    15.15,
+    50.79
+   ]
+  },
+  {
+   "src": "fb",
+   "pid": "fb-lsklomnice-2026-12-07",
+   "r": "krk",
+   "a": "Lomnice nad Popelkou – areál V Popelkách",
+   "u": "https://www.facebook.com/LSKLomnice",
+   "au": "LSK Lomnice nad Popelkou (FB)",
+   "ofi": 1,
+   "d": "2026-12-07T10:09",
+   "t": "Po zasněžování jsou v areálu mokré hromady sněhu, další úprava nejdříve ve středu 9. 12. Od 5. 12. bylo upraveno prvních 500 m.",
+   "w": [
+    "Lomnice nad Popelkou"
+   ],
+   "c": [
+    15.37,
+    50.53
+   ]
   },
   {
    "pid": "bs-21373",
@@ -230,6 +330,44 @@
     50.81
    ],
    "src": "kzs"
+  },
+  {
+   "src": "fb",
+   "pid": "fb-2357626401667952",
+   "r": "jes",
+   "a": "Červenohorské sedlo – Praděd",
+   "u": "https://www.facebook.com/groups/870312997065974/posts/2357626401667952/",
+   "au": "Člen skupiny Běžky Jeseníky",
+   "d": "2026-12-06T12:00",
+   "t": "Odpověď z diskuse (jízda v sobotu 5. 12.): ze sedla na Praděd kameny nelezou, sem tam horší místo, ale dá se objet. Trochu přemrzlé a špatně se maže, lepší skiny. Ke Švýcárně vyjetá stopa od běžkařů, dál strojově upraveno.",
+   "w": [
+    "Červenohorské sedlo",
+    "Švýcárna",
+    "Praděd"
+   ],
+   "c": [
+    17.15,
+    50.11
+   ]
+  },
+  {
+   "src": "fb",
+   "pid": "fb-vejsplachy-2026-12-06",
+   "r": "krk",
+   "a": "Vrchlabí – Vejsplachy",
+   "u": "https://www.facebook.com/nabezkydoVejsplach",
+   "au": "Na běžky do Vejsplach (FB)",
+   "ofi": 1,
+   "d": "2026-12-06T12:00",
+   "t": "Od pondělí 7. 12. otevřené první 2 km běžkařských tratí v areálu Vejsplachy ve Vrchlabí (technický sníh). Na Kněžicích se terén připravuje, zatím jen na starší lyže.",
+   "w": [
+    "Vejsplachy",
+    "Vrchlabí"
+   ],
+   "c": [
+    15.62,
+    50.62
+   ]
   },
   {
    "pid": "bs-21371",
@@ -626,6 +764,25 @@
    "src": "kzs"
   },
   {
+   "src": "fb",
+   "pid": "fb-paprsek-2026-12-04",
+   "r": "jes",
+   "a": "Paprsek",
+   "u": "https://www.facebook.com/bilestopy/",
+   "au": "Běžky na Paprsku (FB)",
+   "ofi": 1,
+   "d": "2026-12-04T12:00",
+   "t": "Paprsek 4. 12.: 15 cm přírodního sněhu, inverze, +3 °C, sníh zmrzlý. Okruhy jen projeté od běžkařů, v celkem dobré kondici. Na Růžovce a Milířích se sváží dřevo – raději nejezdit.",
+   "w": [
+    "Paprsek",
+    "Růžovka"
+   ],
+   "c": [
+    17.02,
+    50.19
+   ]
+  },
+  {
    "pid": "105268",
    "r": "orl",
    "a": "Hřeben Orlických Hor",
@@ -638,6 +795,24 @@
     50.3
    ],
    "src": "kzs"
+  },
+  {
+   "src": "fb",
+   "pid": "fb-svratka-2026-12-04",
+   "r": "vys",
+   "a": "Svratka – Žďárské vrchy",
+   "u": "https://www.facebook.com/xcskisvratka",
+   "au": "XC SKI Svratka (FB)",
+   "ofi": 1,
+   "d": "2026-12-04T10:59",
+   "t": "Sjízdné stále všech téměř 10 km tratí (najeto hlavně na skate). Podklad je čím dál rychlejší, pozor ve sjezdech; prosvítá tráva a lezou krtince, místy hůř. Na víkend úprava nebude, dokud nepřisněží – lyže spíš horší kvality.",
+   "w": [
+    "Svratka"
+   ],
+   "c": [
+    16.03,
+    49.71
+   ]
   },
   {
    "pid": "bs-21367",
@@ -851,6 +1026,61 @@
    ]
   },
   {
+   "src": "fb",
+   "pid": "fb-2353314155432510",
+   "r": "jes",
+   "a": "Paprsek a Petříkov",
+   "u": "https://www.facebook.com/groups/870312997065974/posts/2353314155432510/",
+   "au": "Člen skupiny Běžky Jeseníky",
+   "d": "2026-12-01T15:49",
+   "t": "Z diskuse: Malý Šengen prošlápnutý, okruhy Pohádka a po hranici také. Levé údolí z Petříkova skoro bez kamenů, ale spíš na starší lyže.",
+   "w": [
+    "Paprsek",
+    "Petříkov"
+   ],
+   "c": [
+    17.02,
+    50.19
+   ]
+  },
+  {
+   "src": "fb",
+   "pid": "fb-bezkydm-2026-12-01",
+   "r": "jes",
+   "a": "Dolní Morava – Králický Sněžník",
+   "u": "https://www.facebook.com/bezkyDM/",
+   "au": "běžkyDM (FB)",
+   "ofi": 1,
+   "d": "2026-12-01T14:36",
+   "t": "Přírodního sněhu je zatím málo: na loukách asi 10 cm profoukaného sněhu, v lesích zhruba dvojnásobek. Na starší běžky se dá jet do prošlápnuté stopy (např. cesta ke Zbojnické), na strojovou úpravu to zatím nestačí.",
+   "w": [
+    "Zbojnická chata",
+    "Dolní Morava"
+   ],
+   "c": [
+    16.8,
+    50.13
+   ]
+  },
+  {
+   "src": "fb",
+   "pid": "fb-2353231198774139",
+   "r": "jes",
+   "a": "Ovčárna – Švýcárna",
+   "u": "https://www.facebook.com/groups/870312997065974/posts/2353231198774139/",
+   "au": "Člen skupiny Běžky Jeseníky",
+   "d": "2026-12-01T14:23",
+   "t": "Ovčárna – Švýcárna sjízdné, ráno skoro nikdo, od rozcestí na Švýcárnu občas kámen nebo větev. Týž den hlášen i přejezd celého hřebene ze Skřítku přes Ovčárnu a Praděd do Koutů.",
+   "w": [
+    "Ovčárna",
+    "Švýcárna"
+   ],
+   "c": [
+    17.23,
+    50.08
+   ]
+  },
+  {
    "pid": "105200",
    "r": "jiz",
    "a": "Bedřichov a Jizerská magistrála",
@@ -861,6 +1091,24 @@
    "c": [
     15.22,
     50.81
+   ]
+  },
+  {
+   "src": "fb",
+   "pid": "fb-jes-novaves-3011",
+   "r": "jes",
+   "a": "Nová Ves – Alfrédka",
+   "u": "https://www.facebook.com/groups/870312997065974",
+   "au": "Člen skupiny Běžky Jeseníky",
+   "d": "2026-11-30T12:00",
+   "t": "Nová Ves – Mravencovka – Malý kotel – Alfrédka – Pod Zelenými kameny a zpět sjízdné na klasiku pro nenáročné, stopa bez údržby, ale bez kamenů.",
+   "w": [
+    "Nová Ves",
+    "Alfrédka"
+   ],
+   "c": [
+    17.33,
+    50.04
    ]
   },
   {

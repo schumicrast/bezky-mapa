@@ -139,10 +139,11 @@ const REGIONS={
  jes:{n:'Jeseníky',b:[50.0,16.9,50.25,17.35],c:[17.12,50.12],z:11},
  kru:{n:'Krušné hory',b:[50.36,12.85,50.8,13.85],c:[13.73,50.71],z:11.6},
  orl:{n:'Orlické hory',b:[50.02,16.25,50.38,16.72],c:[16.38,50.28],z:11.4},
- sum:{n:'Šumava',b:[48.93,13.38,49.1,13.62],c:[13.5,49.02],z:11.4}
+ sum:{n:'Šumava',b:[48.93,13.38,49.1,13.62],c:[13.5,49.02],z:11.4},
+ vys:{n:'Vysočina – Žďárské vrchy',b:[49.62,15.9,49.8,16.15],c:[16.03,49.71],z:11.6}
 };
 const KZS='https://www.kamzasnehem.cz/bezky/';
-const SRC={kzs:'KamZaSněhem.cz',bs:'Bílá stopa Šumava',jops:'Jizerská o.p.s.'};
+const SRC={kzs:'KamZaSněhem.cz',bs:'Bílá stopa Šumava',jops:'Jizerská o.p.s.',fb:'Facebook'};
 const href=c=>/^https?:/.test(c.u)?c.u:KZS+c.u;
 const srcName=c=>SRC[c.src||'kzs']||c.src;
 /* r=region, a=oblast, u=odkaz, au=autor, d=vloženo, t=shrnutí, w=místa na trase (v pořadí), c=náhradní bod [lon,lat] */

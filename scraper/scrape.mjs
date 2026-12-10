@@ -130,6 +130,13 @@ for (const [name, fn] of Object.entries(EXTRA)) {
   } catch (e) { console.error(name + ': ' + e); }
   await sleep(1500);
 }
+// ruční hlášení z Facebooku (fb.json) – scraper je jen přimíchá, nikdy je nepřepisuje
+try {
+  const fb = JSON.parse(await readFile(new URL('../fb.json', import.meta.url), 'utf8')).comments || [];
+  for (const [k, c] of byId) if (c.src === 'fb') byId.delete(k);
+  for (const c of fb) byId.set(c.pid, { src: 'fb', ...c });
+  console.log(`Facebook (ručně): ${fb.length} hlášení`);
+} catch (e) { console.error('fb.json: ' + e); }
 if (!ok) { console.error('Nic se nestáhlo, comments.json nechávám beze změny.'); process.exit(1); }
 const cutoff = Date.now() - KEEP_DAYS * 864e5;
 const all = [...byId.values()].sort((a, b) => b.d.localeCompare(a.d));
