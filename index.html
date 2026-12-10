@@ -39,7 +39,7 @@ h2{font-size:16px;margin:0 0 8px}
 .btn.on{background:var(--route);color:#fff}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--trail);outline-offset:2px}
 .cm{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--hot);border-radius:8px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
-.cm.a2{border-left-color:var(--warm)}.cm.a3{border-left-color:var(--old)}
+.cm.a2{border-left-color:var(--warm)}.ofi{background:var(--trail);color:#fff;border-radius:4px;padding:0 5px;font-size:11px;font-weight:600}.cm.a3{border-left-color:var(--old)}
 .cm .meta{font-size:12px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
 .cm p{margin:4px 0 0;font-size:14px}
 .cm .st{font-size:12px;color:var(--mute);margin-top:4px}
@@ -79,7 +79,7 @@ a{color:var(--trail)}
  <button id="toggle" aria-label="Zvětšit nebo zmenšit panel">↕</button>
  <header>
   <h1>Běžky ve 3D</h1>
-  <p class="sub" id="sub">Stopy z OpenStreetMap, hlášení z KamZaSněhem.cz (obnova každé 3 hodiny)</p>
+  <p class="sub" id="sub">Stopy z OpenStreetMap, hlášení běžkařů a správců stop (obnova každé 3 hodiny)</p>
  </header>
  <div class="tabs" role="tablist">
   <button role="tab" id="t-com" aria-selected="true">Hlášení</button>
@@ -114,7 +114,7 @@ a{color:var(--trail)}
    <button class="btn ghost" id="here">Načíst stopy v tomto výřezu</button>
   </div>
   <h2 style="margin-top:20px">Odkud jsou data</h2>
-  <p class="note">Stopy: © přispěvatelé OpenStreetMap (piste:type=nordic), načítané živě přes Overpass API. Reliéf: Terrarium DEM (Mapzen/AWS). Hlášení: shrnutí příspěvků z <a href="https://www.kamzasnehem.cz/bezky" target="_blank" rel="noopener">KamZaSněhem.cz</a>, každé s odkazem na originál. Čas poslední úpravy rolbou zveřejňuje jen Mapy.cz (projekt Bílé stopy) a nemá veřejné API, proto je u každého úseku odkaz „Úprava na Mapy.cz“.</p>
+  <p class="note">Stopy: © přispěvatelé OpenStreetMap (piste:type=nordic), načítané živě přes Overpass API. Reliéf: Terrarium DEM (Mapzen/AWS). Hlášení: zkrácené příspěvky z <a href="https://www.kamzasnehem.cz/bezky" target="_blank" rel="noopener">KamZaSněhem.cz</a> a oznámení správců stop (<a href="https://bilastopa.cz/" target="_blank" rel="noopener">Bílá stopa Šumava</a>, <a href="https://www.jizerskaops.cz/zimni-info/aktualni-uprava-stop-1/" target="_blank" rel="noopener">Jizerská o.p.s.</a>), každé s odkazem na originál. Čas poslední úpravy rolbou zveřejňuje jen Mapy.cz (projekt Bílé stopy) a nemá veřejné API, proto je u každého úseku odkaz „Úprava na Mapy.cz“.</p>
   <p class="note" id="dstamp"></p>
  </section>
 </aside>
@@ -142,6 +142,9 @@ const REGIONS={
  sum:{n:'Šumava',b:[48.93,13.38,49.1,13.62],c:[13.5,49.02],z:11.4}
 };
 const KZS='https://www.kamzasnehem.cz/bezky/';
+const SRC={kzs:'KamZaSněhem.cz',bs:'Bílá stopa Šumava',jops:'Jizerská o.p.s.'};
+const href=c=>/^https?:/.test(c.u)?c.u:KZS+c.u;
+const srcName=c=>SRC[c.src||'kzs']||c.src;
 /* r=region, a=oblast, u=odkaz, au=autor, d=vloženo, t=shrnutí, w=místa na trase (v pořadí), c=náhradní bod [lon,lat] */
 let COMMENTS=[
  {r:'jiz',a:'Bedřichov a Jizerská magistrála',u:'jizerske-hory/bedrichov-jizerska-magistrala#post105427',au:'Honza 1949',d:'2026-12-09T18:43',t:'Smědava kolem 1 °C, sněží. Přes noc asi 3 cm nového sněhu, sníh pomalý, ale nelepí. Podklad pevný, ale nerovný tam, kde byla stará stopa.',w:['Smědava'],c:[15.263,50.840]},
@@ -377,7 +380,7 @@ function refreshCom(){
 /* ---------- popups ---------- */
 let pop;
 function mapyLink(p){return `https://mapy.cz/zimni?x=${p[0].toFixed(5)}&y=${p[1].toFixed(5)}&z=14`}
-function comHTML(c){return `<div class="meta">${esc(c.au)} · ${esc(fmtD(c.d))} · ${esc(ago(c.d))}</div><p>${esc(c.t)}</p><div class="meta">${esc(REGIONS[c.r].n)} – ${esc(c.a)}${c.matched?'':' · úsek jen přibližně'}<br><a href="${esc(KZS+c.u)}" target="_blank" rel="noopener">Celé hlášení na KamZaSněhem.cz</a></div>`}
+function comHTML(c){return `<div class="meta">${esc(c.au)} · ${esc(fmtD(c.d))} · ${esc(ago(c.d))}</div><p>${esc(c.t)}</p><div class="meta">${esc(REGIONS[c.r].n)} – ${esc(c.a)}${c.matched?'':' · úsek jen přibližně'}<br><a href="${esc(href(c))}" target="_blank" rel="noopener">${c.ofi?'Oznámení správce stop':'Celé hlášení'} na ${esc(srcName(c))}</a></div>`}
 function showComments(ids,ll){
  const cs=ids.map(i=>COMMENTS[i]).sort((a,b)=>new Date(b.d)-new Date(a.d));
  pop?.remove();
@@ -399,7 +402,7 @@ function renderRegions(){
 function renderList(){
  const list=COMMENTS.filter(c=>!curR||c.r===curR).sort((a,b)=>new Date(b.d)-new Date(a.d));
  const groups={};for(const c of list)(groups[c.r]??=[]).push(c);
- $('clist').innerHTML=Object.entries(groups).map(([r,cs])=>`<div class="grp">${esc(REGIONS[r].n)}</div>`+cs.map(c=>`<div class="cm a${ageCls(c.d)}" data-c="${c.id}" tabindex="0"><div class="meta"><span>${esc(c.au)}</span><span>${esc(ago(c.d))}</span></div><p>${esc(c.t)}</p><div class="st">${esc(c.a)}${loaded[r]?(c.matched?' · úsek na mapě':' · úsek nenalezen, bod přibližně'):''}</div></div>`).join('')).join('');
+ $('clist').innerHTML=Object.entries(groups).map(([r,cs])=>`<div class="grp">${esc(REGIONS[r].n)}</div>`+cs.map(c=>`<div class="cm a${ageCls(c.d)}" data-c="${c.id}" tabindex="0"><div class="meta"><span>${c.ofi?'<b class="ofi">Správce stop</b> ':''}${esc(c.au)}</span><span>${esc(ago(c.d))}</span></div><p>${esc(c.t)}</p><div class="st">${esc(srcName(c))} · ${esc(c.a)}${loaded[r]?(c.matched?' · úsek na mapě':' · úsek nenalezen, bod přibližně'):''}</div></div>`).join('')).join('');
 }
 $('regions').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;curR=curR===b.dataset.r?null:b.dataset.r;renderRegions();renderList();
  if(curR){const r=REGIONS[curR];map.flyTo({center:r.c,zoom:r.z,pitch:60,duration:2200});loadRegion(curR)}};

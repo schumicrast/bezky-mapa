@@ -52,12 +52,62 @@ async function scrapeRegion(r, slug) {
     const d = parseDate(p.find('.post-created').text());
     if (!d) return;
     out.push({
-      pid: id, r, a: link.text().trim() || slug, u: `${href}#post${id}`,
+      pid: id, src: 'kzs', r, a: link.text().trim() || slug, u: `${href}#post${id}`,
       au: p.find('.post-author').first().text().trim() || 'anonym', d, t, c: CENTERS[href] || RC[r],
     });
   });
   return out;
 }
+
+
+const fold = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+const cut = t => (t.length > MAX_LEN ? t.slice(0, MAX_LEN).replace(/\s+\S*$/, '') + '…' : t);
+
+// ---------- Bílá stopa Šumava: denní hlášení správce (veřejné WordPress REST API) ----------
+async function scrapeBilaStopa() {
+  const res = await fetch('https://bilastopa.cz/wp-json/wp/v2/posts?per_page=8&_fields=id,date,link,title,content', { headers: { 'User-Agent': UA } });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const posts = await res.json();
+  return posts.map(p => {
+    const t = cut(load(p.content?.rendered || '').root().text().replace(/\s+/g, ' ').trim());
+    const area = load(p.title?.rendered || '').root().text().trim() || 'Šumava';
+    const c = fold(area).startsWith('kvild') ? [13.58, 49.02] : fold(area).includes('modrav') ? [13.49, 49.02] : RC.sum;
+    return { pid: 'bs-' + p.id, src: 'bs', ofi: 1, r: 'sum', a: area, u: p.link, au: 'Bílá stopa Šumava', d: String(p.date).slice(0, 16), t, c };
+  }).filter(c => c.t.length > 10);
+}
+
+// ---------- Jizerská o.p.s.: oznámení o úpravě stop (veřejná stránka, robots.txt Crawl-Delay 3) ----------
+async function scrapeJops() {
+  const base = 'https://www.jizerskaops.cz';
+  const res = await fetch(base + '/zimni-info/aktualni-uprava-stop-1/', { headers: { 'User-Agent': UA } });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const $ = load(await res.text());
+  const items = $('.event-message__item').slice(0, 3).map((_, el) => {
+    const e = $(el);
+    return { id: (e.attr('id') || '').replace('event-', ''), href: e.find('a.event-message__link').attr('href'),
+      title: e.find('.event-message__heading').text().trim(), date: e.find('.event-message__date-value').first().text().trim() };
+  }).get().filter(x => x.href && x.id);
+  const out = [];
+  for (const it of items) {
+    await sleep(3000);
+    let t = it.title;
+    try {
+      const $d = load(await (await fetch(base + it.href, { headers: { 'User-Agent': UA } })).text());
+      $d('script, style, nav, header, footer, svg').remove();
+      const h = $d('h1').first();
+      const box = h.closest('article, main, .content, section');
+      const body = (box.length ? box.first() : h.parent()).find('p, li').map((_, p) => $d(p).text().trim()).get().filter(Boolean).join(' ');
+      if (body.length > 20) t = body.replace(/\s+/g, ' ');
+    } catch {}
+    const m = /(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})/.exec(it.date);
+    if (!m) continue;
+    const p = n => String(n).padStart(2, '0');
+    out.push({ pid: 'jops-' + it.id, src: 'jops', ofi: 1, r: 'jiz', a: it.title, u: base + it.href, au: 'Jizerská o.p.s.',
+      d: `${m[3]}-${p(m[2])}-${p(m[1])}T12:00`, t: cut(t), c: [15.20, 50.80] });
+  }
+  return out;
+}
+const EXTRA = { 'Bílá stopa Šumava': scrapeBilaStopa, 'Jizerská o.p.s.': scrapeJops };
 
 const file = new URL('../comments.json', import.meta.url);
 let old = [];
@@ -71,6 +121,14 @@ for (const [r, slug] of Object.entries(REGIONS)) {
     console.log(`${slug}: ${list.length} hlášení`); ok++;
   } catch (e) { console.error(String(e)); }
   await sleep(2500);
+}
+for (const [name, fn] of Object.entries(EXTRA)) {
+  try {
+    const list = await fn();
+    for (const c of list) byId.set(c.pid, { ...byId.get(c.pid), ...c });
+    console.log(`${name}: ${list.length} hlášení`); ok++;
+  } catch (e) { console.error(name + ': ' + e); }
+  await sleep(1500);
 }
 if (!ok) { console.error('Nic se nestáhlo, comments.json nechávám beze změny.'); process.exit(1); }
 const cutoff = Date.now() - KEEP_DAYS * 864e5;
