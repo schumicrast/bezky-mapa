@@ -1,0 +1,12 @@
+# Robots.txt for Treklie
+User-agent: *
+Allow: /home
+Allow: /contact
+Allow: /maintainers
+Allow: /privacy
+Allow: /terms
+Disallow: /api/
+Disallow: /reset-password/
+
+# Sitemap
+Sitemap: https://bilestopy.cz/sitemap.xml

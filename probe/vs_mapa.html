@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPS mapa úpravy stop | VeStope.cz</title>
+<meta name="description" content="Prohlédni si GPS záznamy úpravy běžkařských stop v Česku a příhraničí.">
+
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/assets/leaflet/leaflet.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;display=swap">
+<link rel="stylesheet" href="/vestope-v2.css">
+<link rel="stylesheet" href="/regions.css?v=2c370f7addfa">
+<link rel="stylesheet" href="/site-shell.css">
+<link rel="stylesheet" href="/mountain-menu.css">
+<link rel="stylesheet" href="/national-ski.css?v=hero-nav-20261207">
+<script defer src="/mountain-menu.js"></script>
+<script defer src="/site-search.js"></script>
+<script defer src="/portal-language.js?v=national-ski-query-3"></script>
+<script defer src="/cookie-consent.js"></script>
+<script defer src="/assets/leaflet/leaflet.js"></script>
+<script defer src="/mapy-map-config.js"></script>
+<script defer src="/national-ski.js?v=grooming-20261207"></script>
+<script defer src="/portal-content-api.js"></script>
+<script defer src="/ubytovani-data.js"></script>
+<script defer src="/lodging-recommendations.js?v=grooming-rotation-1"></script>
+<style>
+.grooming-map-frame{position:relative;isolation:isolate}
+.grooming-map-frame #ski-map{z-index:0}
+.grooming-map-actions{position:absolute;left:10px;bottom:26px;z-index:1;display:grid;justify-items:start;gap:8px}
+.grooming-map-actions .hero-link{margin:0;min-height:44px}
+.grooming-map-actions .grooming-stays-link{background:#fff}
+#map-reset{white-space:nowrap;flex:0 0 auto}
+@media(max-width:650px){.map-foot{display:flex;flex-wrap:wrap;gap:8px}.map-foot p{flex-basis:100%;order:-1}.map-foot #map-reset{margin-left:auto}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.demo-report{background:#eff4ff;padding:10px 14px;color:#203756;font-weight:650}.demo-pin{display:grid;place-items:center}.demo-pin span{width:24px;height:24px;color:#182334;border:2px solid white;border-radius:50%;display:grid;place-items:center;box-shadow:0 1px 5px #26354a88}.demo-pin svg{width:15px;height:15px;stroke:white;filter:drop-shadow(0 0 1px #172332)}.demo-point p{margin:4px 0}.demo-point button{display:block;border:0;padding:0;margin-top:7px;cursor:zoom-in}.demo-point img{display:block;width:160px;height:85px;object-fit:cover}.demo-photo{border:0;border-radius:14px;max-width:90vw}.demo-photo img{display:block;max-width:80vw;max-height:75vh}.demo-photo button{display:block;margin:0 0 8px auto}.demo-photo::backdrop{background:#10203ac9}
+.track-map-hint{position:relative;display:flex;align-items:center;gap:9px;max-width:min(220px,62vw);padding:9px 12px;border:1px solid #fff;border-radius:12px;background:#2347c7;color:#fff;font:750 13px/1.35 system-ui;box-shadow:0 3px 12px #20346b55;pointer-events:none}
+.track-map-hint svg{flex:none;color:#fff;transform-origin:5px 4px;animation:track-hint-tap 1.5s ease-in-out 3}
+.track-map-hint::after{content:"";position:absolute;left:11px;top:8px;width:13px;height:13px;border:2px solid #dce8ff;border-radius:50%;opacity:0;animation:track-hint-ripple 1.5s ease-out 3}
+@keyframes track-hint-tap{0%,55%,100%{transform:scale(1)} 22%{transform:scale(.75)}}
+@keyframes track-hint-ripple{0%,19%,100%{opacity:0;transform:scale(.6)} 24%{opacity:.9;transform:scale(.8)} 62%{opacity:0;transform:scale(1.7)}}
+@media (prefers-reduced-motion:reduce){.track-map-hint svg,.track-map-hint::after{animation:none}}
+.track-popup .leaflet-popup-content-wrapper{border-radius:16px;box-shadow:0 5px 24px #20324d38}
+.track-popup .leaflet-popup-content{margin:15px 21px 12px 16px;font:400 14px/1.45 system-ui;color:#34465b}
+.track-popup .demo-point{display:grid;gap:6px}
+.track-popup .demo-point strong{font-size:16px;line-height:1.3;color:#1c3047}
+.track-popup .demo-point p{margin:0}
+.track-popup .demo-point small{font-size:11px;color:#526579}
+.track-popup .demo-point button{margin:2px 0;border-radius:9px;overflow:hidden}
+.track-popup .demo-point img{width:100%;height:100px;object-fit:cover}
+.track-popup a.track-report-link{display:flex;align-items:center;justify-content:space-between;gap:16px;color:#264daf;text-decoration:none;border-top:1px solid #dfe6ef;font-weight:650;padding:9px 0 3px;margin-top:3px}
+.track-popup a.track-report-link:hover{text-decoration:underline}
+</style><link rel="canonical" href="https://www.vestope.cz/mapa-upravy-stop"><link rel="alternate" hreflang="cs" href="https://www.vestope.cz/mapa-upravy-stop"><link rel="alternate" hreflang="x-default" href="https://www.vestope.cz/mapa-upravy-stop"><meta property="og:url" content="https://www.vestope.cz/mapa-upravy-stop"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://www.vestope.cz/assets/home-map-sunset.webp"><meta name="twitter:title" content="GPS mapa úpravy stop | VeStope.cz"><meta name="twitter:description" content="Prohlédni si GPS záznamy úpravy běžkařských stop v Česku a příhraničí."><meta name="twitter:image" content="https://www.vestope.cz/assets/home-map-sunset.webp"></head>
+<body data-ski-page="grooming">
+<header class="national-header"><div class="wrap"><a class="national-logo" href="/"><img src="/assets/logo.webp" alt="VeStopě – hlavní stránka"></a><nav aria-label="Hlavní navigace"><details class="mountain-menu"><summary>Běžky v ČR <span>⌄</span></summary><div><a href="/sumava">Šumava</a><a href="/krkonose">Krkonoše</a><a href="/jizerske-hory">Jizerské hory</a><a href="/krusne-hory">Krušné hory</a><a href="/orlicke-hory">Orlické hory</a><a href="/jeseniky">Jeseníky</a><a href="/vysocina">Vysočina</a><a href="/beskydy">Beskydy</a><a href="/luzicke-hory">Lužické hory</a><a href="/cesky-les">Český les</a><a href="/alpy">Alpy</a><a href="/tatry">Tatry</a><a href="/polsko">Polsko</a><a href="/severske-zeme">Severské země</a></div></details><a href="/zahranici">Běžky v zahraničí</a><a href="/akce">Kurzy běžek</a><a href="/#cepice">Čepice Bjež</a><a href="/zpravy">Zprávy z terénu</a><a href="/blog">Tipy</a><a href="/webkamery">Webkamery</a><a href="/#novinky">Aktuality</a></nav><a class="btn small add-report" href="/zpravy/pridat">＋ Napsat report</a><button class="national-toggle" aria-label="Otevřít menu" aria-expanded="false">☰</button></div><nav class="national-mobile" hidden><a class="" href="/sumava">Šumava</a><a class="" href="/krkonose">Krkonoše</a><a class="" href="/jizerske-hory">Jizerské hory</a><a class="" href="/krusne-hory">Krušné hory</a><a class="" href="/orlicke-hory">Orlické hory</a><a class="" href="/jeseniky">Jeseníky</a><a class="" href="/vysocina">Vysočina</a><a class="" href="/beskydy">Beskydy</a><a class="" href="/luzicke-hory">Lužické hory</a><a href="/cesky-les">Český les</a><a href="/#novinky">Aktuality</a><a href="/#cepice">Čepice Bjež</a><a href="/blog">Tipy / blog</a><a href="/alpy">Alpy</a><a href="/tatry">Tatry</a><a href="/polsko">Polsko</a><a href="/severske-zeme">Severské země</a></nav></header>
+<main>
+<section class="ski-hero"><div class="ski-wrap">
+<span class="groomer-hero-icon" aria-hidden="true"></span>
+<h1>GPS mapa úpravy stop</h1><p>Prohlédni si GPS záznamy úpravy běžkařských stop v Česku a příhraničí.</p>
+<nav class="ski-hero-actions" aria-label="GPS mapa a běžkařské trasy"><a class="hero-link" href="/mapa-upravy-stop#gps-mapa" aria-current="page">GPS mapa ↓</a><a class="hero-link" href="/trasy?lang=cs">Trasy a okruhy ↗</a></nav>
+</div></section>
+<section id="gps-mapa" class="ski-wrap ski-content" aria-label="GPS mapa úpravy stop">
+
+
+
+<div class="ski-layout" data-view="list">
+
+<div class="ski-map-panel">
+<div class="map-tools"><div class="mode" role="group" aria-label="Barevné zobrazení úpravy"><button type="button" data-mode="age" aria-pressed="true">Stáří úpravy</button><button type="button" data-mode="quality" aria-pressed="false">Kvalita stopy</button></div><ul id="map-legend" aria-label="Legenda"></ul></div>
+<div class="grooming-map-frame"><div id="ski-map" aria-label="Interaktivní zimní mapa"></div>
+<div class="grooming-map-actions">
+<a class="hero-link grooming-stays-link" href="/mapa-upravy-stop#ubytovani">Ubytování běžky ↓</a>
+</div></div>
+<div class="map-foot"><p id="map-status" role="status">Načítám mapu…</p><button id="map-reset" type="button">Celá ČR</button></div>
+</div>
+</div>
+</section>
+<section class="ski-wrap"><details><summary style="padding:14px 0;font-weight:700;cursor:pointer">Prohlédnout pohoří</summary><p>V detailu najdeš oblasti, nástupní místa, trasy a stav stop.</p><ul style="display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0"><li><a class="hero-link" href="/sumava">Šumava</a></li><li><a class="hero-link" href="/krkonose">Krkonoše</a></li><li><a class="hero-link" href="/jizerske-hory">Jizerské hory</a></li><li><a class="hero-link" href="/krusne-hory">Krušné hory</a></li><li><a class="hero-link" href="/orlicke-hory">Orlické hory</a></li><li><a class="hero-link" href="/jeseniky">Jeseníky</a></li><li><a class="hero-link" href="/beskydy">Beskydy</a></li><li><a class="hero-link" href="/vysocina">Vysočina</a></li><li><a class="hero-link" href="/luzicke-hory">Lužické hory</a></li><li><a class="hero-link" href="/cesky-les">Český les</a></li><li><a class="hero-link" href="/slavkovsky-les">Slavkovský les</a></li></ul></details></section>
+<section id="ubytovani" class="ski-wrap ski-stays">
+<div class="section-head"><h2>Tipy na ubytování u běžkařských tras</h2><a class="hero-link" href="/ubytovani">Další ubytování ↗</a></div>
+<div data-lodging-grid></div>
+</section>
+</main>
+<footer class="footer site-footer-unified"><div class="wrap">
+  <div class="footer-grid">
+    <div class="footer-brand"><a class="footer-home" href="/" aria-label="VeStopě – hlavní stránka"><img class="footer-logo" src="/assets/logo.webp" alt="VeStopě"></a><p class="footer-tagline">Skol! Potkáme se v bílé stopě.</p>
+      <nav class="footer-social" aria-label="Sociální sítě">
+        <a href="https://www.instagram.com/pesakvestope/" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"></circle></svg></a>
+        <a href="https://www.facebook.com/vestope.cz" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 22v-9h3l.5-4H14V7c0-1.2.4-2 2-2h2V1.5C17 1.2 16 1 15 1c-3 0-5 2-5 5v3H7v4h3v9z"></path></svg></a>
+        <a href="https://www.youtube.com/@pesakVeStope" aria-label="YouTube" title="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"></rect><path d="m10 9 6 3-6 3z" fill="currentColor" stroke="none"></path></svg></a>
+        <a href="https://chat.whatsapp.com/IIyjRDwA3jg7AoeSEhjvob" aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.4 23.5l6-1.6a11.8 11.8 0 0 0 5.6 1.4h.1A11.8 11.8 0 0 0 20.5 3.5ZM12 21.3a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.6 1 1-3.6-.3-.4A9.8 9.8 0 1 1 12 21.3Zm5.4-7.4c-.3-.1-1.7-.8-2-.9-.2-.1-.4-.2-.6.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.5-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.5.1-.6l.4-.5.3-.4c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.1-1.4-.1-.1-.3-.2-.6-.3Z"></path></svg></a>
+      </nav>
+    </div>
+    <nav class="footer-links" aria-label="VeStopě"><h2>VeStopě</h2><a href="/">Hlavní stránka</a><a href="/zpravy">Zprávy od běžkařů</a><a href="/o-projektu">O projektu</a><a href="/pravidla-a-soukromi">Pravidla a soukromí</a></nav>
+    <nav class="footer-links" aria-label="Než vyrazíš"><h2>Než vyrazíš</h2><a href="/blog">Tipy na výlet</a><a href="/ubytovani">Ubytování</a><a href="/zavody">Závody</a><a href="/akce">Kurzy běžek</a><a href="/pravidla/bile-stopy">Pravidla bílé stopy</a><a href="/prispevky">Přispět na úpravu stop</a></nav>
+    <div class="footer-contact"><h2>Kontakt</h2><a href="mailto:pesak@vestope.cz">pesak@vestope.cz</a></div>
+  </div>
+  <div class="footer-partners" aria-label="Partneři projektu"><img src="/assets/krusne.png" alt="Bílá stopa Krušné hory" loading="lazy"><a href="https://www.sumavazije.cz/" target="_blank" rel="noopener"><img src="/assets/sumava.png" alt="Destinace Šumava" loading="lazy"></a><a href="https://www.kudyznudy.cz/" target="_blank" rel="noopener"><img src="/assets/kudy.webp" alt="Kudy z nudy" loading="lazy"></a></div>
+  <div class="footer-bottom"><small>Ve spolupráci s obcemi · © 2026 VeStopě</small><a class="creator-credit" href="https://www.horskysignal.cz/" target="_blank" rel="noopener"><span>Vytvořeno</span><img src="/assets/horskysignal-logo.svg" alt=""><span>HorskýSignál.cz</span></a><a href="/mapa-upravy-stop#cookie-settings" data-cookie-open>Nastavení cookies</a></div>
+</div></footer>
+<script defer src="/newsletter-footer.js"></script></body>
+</html>
+<script async id="netlify-rum-container" src="/.netlify/scripts/rum" data-netlify-rum-site-id="d7f817f4-fb0f-464b-9c51-38f1f186ed8e" data-netlify-deploy-branch="main" data-netlify-deploy-context="production" data-netlify-cwv-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaXRlX2lkIjoiZDdmODE3ZjQtZmIwZi00NjRiLTljNTEtMzhmMWYxODZlZDhlIiwiYWNjb3VudF9pZCI6IjZhYTMyM2E2OTUwMmY5YzY2ODkwNmYzMSIsImRlcGxveV9pZCI6IjZiMWFiYzVlNzAxNThjNTBiNWRkNDgyNyIsImlzcyI6Im5ldGxpZnkifQ.WzNNKBcrfCgWFW0kgT-MZQWKhuc1MKSZhWs-VW9ECZw"></script>

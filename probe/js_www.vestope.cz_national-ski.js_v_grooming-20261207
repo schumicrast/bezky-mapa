@@ -1,0 +1,535 @@
+(() => {
+  const endpoint = 'https://wlxrqqtvpqumvbbdfpuv.supabase.co/functions/v1/public-ski-geometries';
+  const bounds = [[48.25, 11.7], [51.3, 19.25]];
+  const status = document.querySelector('#map-status');
+  const isGrooming = document.body.dataset.skiPage === 'grooming';
+  const map = window.L && L.map('ski-map', { minZoom: 6, maxZoom: 19, scrollWheelZoom: isGrooming, preferCanvas: true });
+  const reset = () => map?.fitBounds(bounds, { padding: [12, 12] });
+  const layers = map && L.layerGroup().addTo(map);
+  if (map) {
+    reset();
+    document.querySelector('#map-reset').addEventListener('click', reset);
+    L.tileLayer(`https://api.mapy.com/v1/maptiles/winter/256/{z}/{x}/{y}?apikey=${encodeURIComponent(window.VESTOPE_MAPY_API_KEY || '')}&lang=cs`, {
+      attribution: '© <a href="https://mapy.com">Mapy.com</a>, © Seznam.cz, a.s.',
+      noWrap: true
+    }).on('tileerror', () => { status.textContent = 'Zimní podklad se nepodařilo načíst.'; }).addTo(map);
+    status.textContent = isGrooming ? 'Body otevírají rolbařská hlášení za posledních 10 dnů.' : 'Vyber trasu v seznamu nebo přímo na mapě.';
+  } else {
+    status.textContent = 'Mapu se nepodařilo načíst.';
+  }
+
+  {
+    const toggle = document.querySelector('#grooming-toggle');
+    const overlayStatus = document.querySelector('#grooming-status') || status;
+    const legend = document.querySelector('#map-legend');
+    const modes = [...document.querySelectorAll('[data-mode]')];
+    const labels = {
+      age: [['#a3004f','Do 24 hodin'], ['#e9358a','1–3 dny'], ['#cf90ad','3–10 dnů']],
+      quality: [['#10aa61','Výborná'], ['#65c982','Velmi dobrá'], ['#ffc629','Sjízdná'], ['#f68b25','S většími omezeními'], ['#ed4045','Nesjízdná'], ['#8996a8','Neověřeno']]
+    };
+    const tileUrl = mode => `${endpoint}?scope=national&z={z}&x={x}&y={y}&mode=${mode}`;
+    const pane = map?.createPane('national-grooming');
+    if (pane) { pane.style.zIndex = '480'; pane.style.pointerEvents = 'none'; }
+    const overlay = map && L.tileLayer(tileUrl('age'), { bounds, noWrap: true, minNativeZoom: 7, minZoom: 6, pane: 'national-grooming' })
+      .on('tileerror', () => { overlayStatus.textContent = 'Vrstva GPS úpravy se nepodařila načíst.'; });
+    if (isGrooming) overlay?.addTo(map);
+    const estimates = map && L.layerGroup();
+    let estimateRows;
+    let estimateMode = 'age';
+    let estimateRequest;
+
+    let selection=0, localityList;
+    const slugOf=text=>String(text||'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    async function inspectTrack(latlng, estimatedName){
+      if(!map || (!isGrooming && !toggle?.checked))return;
+      const ticket=++selection;
+      const pixel=map.latLngToContainerPoint(latlng);
+      const radius=Math.min(1000,Math.max(3,map.distance(latlng,map.containerPointToLatLng(pixel.add([9,0])))));
+      const params=new URLSearchParams({lon:String(latlng.lng),lat:String(latlng.lat),radius_m:String(radius)});
+      try{
+        const res=await fetch('https://wlxrqqtvpqumvbbdfpuv.supabase.co/rest/v1/rpc/find_public_grooming_line_details?'+params,{headers:{apikey:'sb_publishable_aXH1aT3OZN2p0mMzfWLt0w_YGFBFaQl'}});
+        if(!res.ok)throw Error();
+        const [hit]=await res.json();
+        if(!hit||ticket!==selection)return;
+        localityList ||= fetch('/admin-localities.json').then(r=>r.json()).catch(()=>{localityList=null;return []});
+        const localities=await localityList;
+        if(ticket!==selection||(!isGrooming&&!toggle?.checked))return;
+        const region=slugOf(hit.mountain),place=slugOf(hit.area);
+        const aliases={'horni-misecky':'spindleruv-mlyn','vimperk-vodnik':'vimperk','praded-a-kurzovni':'praded'};
+        const redirectedDetail = [place, slugOf(hit.start_name)].includes('jakuszyce')
+          ? '/krkonose/harrachov'
+          : null;
+        const candidates=localities.filter(item=>item.mountain===region);
+        const match=candidates.find(item=>slugOf(item.label.replace(/^Běžky:\s*/,''))===place || item.url.endsWith('/'+(aliases[place]||place))) ||
+          candidates.find(item=>place.startsWith(item.url.split('/').pop()+'-'));
+        const box=document.createElement('div');box.className='demo-point';
+        const title=document.createElement('strong');title.textContent=hit.start_name||estimatedName||hit.area;
+        const detail=document.createElement('p');
+        detail.textContent=hit.origin==='gps' ? 'GPS průjezd' : estimatedName ? 'Odhad podle hlášení rolbaře' : 'Zakreslený úsek úpravy';
+        box.append(title,detail);
+        const quality = estimateMode === 'quality';
+        const rawDate = quality ? hit.condition_updated_at : hit.recorded_at;
+        if (rawDate && Number.isFinite(Date.parse(rawDate))) {
+          const update = document.createElement('p');
+          update.className = 'track-update';
+          const icon = document.createElement('img');
+          icon.src = '/assets/icon-updated.svg';
+          icon.alt = '';
+          const label = document.createElement('span');
+          const caption = document.createElement('small');
+          caption.textContent = quality ? 'Současná barva stopy doložena od' : 'Datum úpravy';
+          const date = document.createElement('time');
+          date.dateTime = rawDate;
+          date.textContent = new Intl.DateTimeFormat('cs-CZ', { dateStyle:'medium', timeZone:'Europe/Prague' }).format(new Date(rawDate));
+          label.append(caption, date);
+          update.append(icon,label);
+          box.append(update);
+        }
+        const detailUrl = redirectedDetail || match?.url;
+        if(detailUrl){
+          const startName = redirectedDetail ? 'Jakuszyce' : hit.start_name;
+          const link=document.createElement('a');link.className='track-report-link';link.textContent='Více detailů →';link.href=detailUrl+(startName?'?start='+encodeURIComponent(startName):'')+'#rolbari';box.append(link);
+        }else{
+          const more=document.createElement('details');const button=document.createElement('summary');button.textContent='Více detailů';const note=document.createElement('p');note.textContent=hit.description||hit.mountain+' · '+hit.area;more.append(button,note);box.append(more);
+        }
+        L.popup({className:'track-popup',minWidth:190,maxWidth:260}).setLatLng(latlng).setContent(box).openOn(map);
+      }catch{if(ticket===selection)overlayStatus.textContent='Detail stopy se nepodařilo načíst.'}
+    }
+    map?.on('click',event=>inspectTrack(event.latlng));
+
+    function paintEstimates() {
+      if (!map || !estimates || !estimateRows) return;
+      estimates.clearLayers();
+      for (const row of [...estimateRows].reverse()) {
+        const days = (Date.now() - Date.parse(row.finished_at)) / 86400000;
+        const quality = ['excellent','very-good','passable','limited','bad'].indexOf(row.condition);
+        const color = estimateMode === 'quality' ? labels.quality[quality < 0 ? 5 : quality][0] : labels.age[days < 1 ? 0 : days < 3 ? 1 : 2][0];
+        for (const feature of row.features || []) {
+          L.geoJSON(feature,{bubblingMouseEvents:false,style:{color,weight:5,dashArray:'8 6',bubblingMouseEvents:false}})
+            .on('click',event=>{L.DomEvent.stopPropagation(event.originalEvent);inspectTrack(event.latlng,feature.properties.name)}).addTo(estimates);
+        }
+      }
+    }
+    async function showEstimates() {
+      if (!map) return;
+      estimates.addTo(map);
+      if (estimateRows) return;
+      try {
+        estimateRequest ||= fetch('https://wlxrqqtvpqumvbbdfpuv.supabase.co/rest/v1/rpc/public_manual_track_estimates', {headers:{apikey:'sb_publishable_aXH1aT3OZN2p0mMzfWLt0w_YGFBFaQl'}}).then(response=>{
+          if (!response.ok) throw Error();
+          return response.json();
+        });
+        estimateRows = await estimateRequest;
+        paintEstimates();
+      } catch { estimateRequest = null; overlayStatus.textContent = 'Odhady z manuálních hlášení se nepodařilo načíst.'; }
+    }
+    if (isGrooming) showEstimates();
+    toggle?.addEventListener('change', () => toggle.checked ? showEstimates() : estimates?.remove());
+
+    toggle?.addEventListener('change', () => {
+      document.querySelector('#grooming-options').hidden = !toggle.checked;
+      overlayStatus.textContent = '';
+      if (toggle.checked && map) overlay?.addTo(map);
+      else overlay?.remove();
+    });
+
+    // A preview-only fixture. All coordinates and observations are illustrative.
+    const demoRoute = isGrooming && map && location.hostname === 'preview--vestope-cz.netlify.app' &&
+      new URLSearchParams(location.search).get('ukazka') === 'rolbar';
+    let colorDemo;
+    if (isGrooming && map) {
+      const hint=L.control({position:'topright'});
+      hint.onAdd=()=>{
+        const el=L.DomUtil.create('div','track-map-hint');
+        el.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 3 14 10-7 1-3 7z"/></svg><span>Klepni na stopu</span>';
+        return el;
+      };
+      hint.addTo(map);
+    }
+    if (demoRoute) {
+      const coords=[[49.019,13.472],[49.020,13.475],[49.021,13.478],[49.0224,13.480],[49.023,13.483],[49.0244,13.484],[49.026,13.486],[49.027,13.489],[49.0286,13.491]];
+      const report='Ukázkové hlášení rolbaře · 08:40 · klasika i skate. Ve stínu je led, u lesa větve a na kraji louky vytátý úsek.';
+      const notice=document.createElement('div');
+      notice.className='demo-report';
+      notice.textContent=report;
+      map.getContainer().parentElement.before(notice);
+      // Glyph outlines from the tracker's Material Symbols 400 Regular font.
+      const icons={
+  "ac_unit": "M440 80V246L310 118L254 174L440 360V440H360L174 254L118 310L246 440H80V520H246L118 650L174 706L360 520H440V600L254 786L310 842L440 714V880H520V714L650 842L706 786L520 600V520H600L786 706L842 650L714 520H880V440H714L842 310L786 254L600 440H520V360L706 174L650 118L520 246V80Z",
+  "eco": "M216 176Q171 221 145.5 280.0Q120 339 120 402Q120 465 144.0 526.5Q168 588 222 642Q257 677 308.5 702.0Q360 727 430.5 741.5Q501 756 591.5 759.0Q682 762 794 752Q802 646 799.0 557.0Q796 468 782.5 396.5Q769 325 744.5 271.5Q720 218 684 182Q631 129 571.5 104.5Q512 80 450 80Q385 80 323.0 105.5Q261 131 216 176ZM328 192Q357 175 387.5 167.5Q418 160 450 160Q496 160 541.0 178.5Q586 197 627 238Q645 256 663.5 288.5Q682 321 695.5 373.5Q709 426 716.0 500.5Q723 575 718 678Q669 680 607.5 679.5Q546 679 485.0 670.0Q424 661 369.0 641.0Q314 621 279 586Q234 541 217.0 497.0Q200 453 200 412Q200 353 222.5 308.5Q245 264 262 246Q304 326 373.0 399.5Q442 473 534 520Q462 457 408.5 377.5Q355 298 328 192ZM328 192Q328 192 328.0 192.0Q328 192 328 192Q328 192 328.0 192.0Q328 192 328 192Q328 192 328.0 192.0Q328 192 328 192Q328 192 328.0 192.0Q328 192 328 192Q328 192 328.0 192.0Q328 192 328 192ZM328 192Q328 192 328.0 192.0Q328 192 328 192Q328 192 328.0 192.0Q328 192 328 192Q328 192 328.0 192.0Q328 192 328.0 192.0Q328 192 328.0 192.0Q328 192 328 192Q328 192 328.0 192.0Q328 192 328.0 192.0Q328 192 328.0 192.0Q328 192 328 192Q328 192 328.0 192.0Q328 192 328 192Q328 192 328.0 192.0Q328 192 328 192Q328 192 328.0 192.0Q328 192 328 192Q328 192 328.0 192.0Q328 192 328 192Z",
+  "water_drop": "M491 200Q503 201 511.5 209.5Q520 218 520 230Q520 244 511.0 252.5Q502 261 488 260Q447 257 401.0 282.5Q355 308 343 375Q341 386 332.5 393.0Q324 400 313 400Q299 400 290.0 389.5Q281 379 284 365Q301 274 364.0 235.0Q427 196 491 200ZM160 408Q160 508 239.5 625.5Q319 743 480 880Q641 743 720.5 625.5Q800 508 800 408Q800 268 708.5 174.0Q617 80 480.0 80.0Q343 80 251.5 174.0Q160 268 160 408ZM720 408Q720 481 659.5 573.0Q599 665 480 774Q361 665 300.5 573.0Q240 481 240 408Q240 301 308.0 230.5Q376 160 480.0 160.0Q584 160 652.0 230.5Q720 301 720 408ZM480 480Q480 480 480.0 480.0Q480 480 480 480Q480 480 480.0 480.0Q480 480 480 480Q480 480 480.0 480.0Q480 480 480.0 480.0Q480 480 480.0 480.0Q480 480 480 480Z",
+  "downhill_skiing": "M740 40Q714 40 689.5 44.0Q665 48 642 56L80 261L100 318L376 217L445 395L302 544Q275 572 280.5 610.5Q286 649 320 669L459 749Q476 759 493.5 760.5Q511 762 528 755Q545 749 557.5 736.0Q570 723 576 705L589 662Q602 619 631.5 586.0Q661 553 702 536L723 600L780 582L735 444Q661 456 604.0 502.0Q547 548 520 616L419 558L540 420L451 190L575 145L659 402Q673 397 687.0 393.0Q701 389 716 386L631 124L662 113Q680 107 699.5 103.5Q719 100 740 100Q766 100 789.5 105.0Q813 110 835 120L880 75Q848 58 813.0 49.0Q778 40 740 40ZM660.0 700.0Q627 700 603.5 723.5Q580 747 580.0 780.0Q580 813 603.5 836.5Q627 860 660.0 860.0Q693 860 716.5 836.5Q740 813 740.0 780.0Q740 747 716.5 723.5Q693 700 660.0 700.0Z",
+  "park": "M558 80H402V240H120L280 480H200L480 880L760 480H680L840 240H558ZM270 320H430H354H480H606H530H690ZM270 320H690L530 560H606L480 740L354 560H430Z",
+  "warning": "M40 120 480 880 920 120ZM178 200H782L480 720ZM480.0 240.0Q497 240 508.5 251.5Q520 263 520.0 280.0Q520 297 508.5 308.5Q497 320 480.0 320.0Q463 320 451.5 308.5Q440 297 440.0 280.0Q440 263 451.5 251.5Q463 240 480.0 240.0ZM440 360H520V560H440ZM480 460Z",
+  "photo_camera": "M480 260Q555 260 607.5 312.5Q660 365 660 440Q660 515 607.5 567.5Q555 620 480 620Q405 620 352.5 567.5Q300 515 300 440Q300 365 352.5 312.5Q405 260 480 260ZM480 340Q438 340 409.0 369.0Q380 398 380 440Q380 482 409.0 511.0Q438 540 480 540Q522 540 551.0 511.0Q580 482 580 440Q580 398 551.0 369.0Q522 340 480 340ZM160 120Q127 120 103.5 143.5Q80 167 80 200V680Q80 713 103.5 736.5Q127 760 160 760H286L360 840H600L674 760H800Q833 760 856.5 736.5Q880 713 880 680V200Q880 167 856.5 143.5Q833 120 800 120ZM160 200H800Q800 200 800.0 200.0Q800 200 800 200V680Q800 680 800.0 680.0Q800 680 800 680H638L565 760H395L322 680H160Q160 680 160.0 680.0Q160 680 160 680V200Q160 200 160.0 200.0Q160 200 160 200ZM480 440Q480 440 480.0 440.0Q480 440 480 440Q480 440 480.0 440.0Q480 440 480 440Q480 440 480.0 440.0Q480 440 480 440Q480 440 480.0 440.0Q480 440 480 440Z"
+};
+      const observations=[
+        [1,'ac_unit','Náledí','Ve stínu pod lesem je stopa zledovatělá.'],
+        [3,'photo_camera','Foto stopy','Ukázka fotografie z průjezdu.','/assets/range-photos/sumava.webp'],
+        [2,'eco','Nečistoty ve stopě','Na sněhu leží drobné jehličí.'],
+        [4,'downhill_skiing','Nebezpečný sjezd','Ve sjezdu je ostrá zatáčka.'],
+        [8,'warning','Jiné nebezpečí','V ukázce zde trasu kříží lesní cesta.'],
+        [5,'park','Překážka ve stopě','Na pravé straně leží větve.'],
+        [7,'water_drop','Vytáté místo','Na okraji louky chybí sníh.','/assets/range-photos/krkonose.webp']
+      ];
+      function reportLink(){
+        const link=document.createElement('a');
+        link.href='/sumava/modrava?ukazka=rolbar#ukazkovy-report';
+        link.className='track-report-link';
+        link.innerHTML='Detail hlášení <span aria-hidden="true">→</span>';
+        return link;
+      }
+      const summary=document.createElement('div');summary.className='demo-point';
+      const reportTitle=document.createElement('strong');reportTitle.textContent='Úprava stopy · Modrava';
+      const reportText=document.createElement('p');reportText.textContent=report;
+      summary.append(reportTitle,reportText,reportLink());
+      const line=L.polyline(coords,{weight:6,pane:'overlayPane'}).addTo(map).bindPopup(summary,{className:'track-popup',maxWidth:250});
+      const dialog=document.createElement('dialog');
+      dialog.className='demo-photo';
+      const close=document.createElement('button');close.type='button';close.textContent='Zavřít';
+      const large=document.createElement('img');large.alt='Ilustrační fotografie k ukázkovému hlášení';
+      dialog.append(close,large);document.body.append(dialog);close.onclick=()=>dialog.close();
+      const markers=observations.map(([index,symbol,title,detail,photo])=>{
+        const marker=L.marker(coords[index],{title,alt:title}).addTo(map);
+        const box=document.createElement('div');box.className='demo-point';
+        const heading=document.createElement('strong');heading.textContent=title;
+        const description=document.createElement('p');description.textContent=detail;
+        const time=document.createElement('small');time.textContent='Fiktivní hlášení · 08:40';
+        box.append(heading,description,time);
+        if(photo){
+          const button=document.createElement('button');button.type='button';button.setAttribute('aria-label','Zvětšit ilustrační fotografii');
+          const img=document.createElement('img');img.src=photo;img.alt='Ilustrační fotografie';button.append(img);box.append(button);
+          button.onclick=()=>{large.src=photo;dialog.showModal()};
+        }
+        box.append(reportLink());
+        marker.bindPopup(box,{className:'track-popup',maxWidth:240,minWidth:180});
+        let timer;
+        const cancel=()=>clearTimeout(timer);
+        const desktop=()=>matchMedia('(hover:hover) and (pointer:fine)').matches;
+        const leave=()=>{
+          cancel();
+          if(desktop())timer=setTimeout(()=>{
+            const el=marker.getPopup()?.getElement();
+            if(marker.isPopupOpen()&&!el?.matches(':hover, :focus-within')&&!marker.getElement()?.matches(':hover'))marker.closePopup();
+          },320);
+        };
+        marker.on('mouseover',()=>{cancel();if(desktop())marker.openPopup()});
+        marker.on('mouseout',leave);
+        marker.on('popupopen',()=>{
+          const el=marker.getPopup().getElement();
+          el.onmouseenter=cancel;el.onmouseleave=leave;
+          el.onfocusin=cancel;el.onfocusout=leave;
+        });
+        marker.on('popupclose',cancel);
+        return {marker,icon:icons[symbol]};
+      });
+      colorDemo=mode=>{
+        const color=mode==='quality'?labels.quality[1][0]:labels.age[0][0];
+        line.setStyle({color});
+        for(const {marker,icon} of markers)marker.setIcon(L.divIcon({className:'demo-pin',iconSize:[32,32],iconAnchor:[16,16],popupAnchor:[0,-12],
+          html:'<span style="background:'+color+'"><svg viewBox="0 0 960 960" aria-hidden="true" style="stroke:none;fill:white;width:19px;height:19px"><path transform="translate(0 960) scale(1 -1)" d="'+icon+'"/></svg></span>'}));
+      };
+      map.fitBounds(line.getBounds(),{padding:[28,28],maxZoom:15});
+    }
+    const showMode = button => {
+      const mode = button.dataset.mode;
+      modes.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      legend.replaceChildren(...labels[mode].map(([color, label]) => {
+        const item = document.createElement('li');
+        const dot = document.createElement('i');
+        dot.style.backgroundColor = color;
+        dot.setAttribute('aria-hidden', 'true');
+        item.append(dot, label);
+        return item;
+      }));
+      colorDemo?.(mode);
+      estimateMode = mode;
+      paintEstimates();
+      const key = document.createElement('li');
+      key.textContent = '┄ Odhad z hlášení rolbaře';
+      legend.append(key);
+      if (isGrooming) {
+        const reportKey = document.createElement('li');
+        reportKey.textContent = '○ Rolbařské hlášení';
+        legend.append(reportKey);
+      }
+      overlay?.setUrl(tileUrl(mode));
+    };
+    modes.forEach(button => button.addEventListener('click', () => showMode(button)));
+    showMode(modes[0]);
+    if (isGrooming) return;
+  }
+
+  const form = document.querySelector('#filters');
+  const routeStatus = document.querySelector('#route-status');
+  const results = document.querySelector('#route-results');
+  const more = document.querySelector('#more-routes');
+  const mobile = matchMedia('(max-width:720px)');
+  const layout = document.querySelector('.ski-layout');
+  const hoverPane = map?.createPane('national-route-hover');
+  if (hoverPane) {
+    hoverPane.style.zIndex = '490';
+    hoverPane.style.pointerEvents = 'none';
+  }
+  const hoverRenderer = map && L.svg({ pane: 'national-route-hover' });
+  const hoverLayer = map && L.layerGroup().addTo(map);
+
+  function highlightRoute(route) {
+    hoverLayer?.clearLayers();
+    if (!route || mobile.matches || !hoverRenderer || !hoverLayer) return;
+    // Draw the halo and then the blue line above the regular route network.
+    const options = { pane: 'national-route-hover', renderer: hoverRenderer, interactive: false };
+    L.geoJSON(route.geometry, { ...options, style: {
+      color: '#fff', weight: 14, opacity: 0.9, className: 'national-route-hover-halo'
+    } }).addTo(hoverLayer);
+    L.geoJSON(route.geometry, { ...options, style: {
+      color: '#315cf0', weight: 6, opacity: 1, className: 'national-route-hover-line'
+    } }).addTo(hoverLayer);
+  }
+  const profiles = window.VeStopeRouteElevationProfiles || {};
+  const normalize = text => String(text || '').normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+  const number = new Intl.NumberFormat('cs', { maximumFractionDigits: 1 });
+  const types = { loop:'Okruh', connector:'Spojka', destination:'Jednosměrná trasa', out_and_back:'Tam a zpět', point_to_point:'Jednosměrná trasa', linear:'Jednosměrná trasa', route:'Trasa', segment:'Úsek' };
+  const levels = { easy:'Lehká', medium:'Střední', hard:'Náročná', 'very-hard':'Velmi náročná', unknown:'Neověřeno' };
+  const styles = { classic:'Klasika', skate:'Skate' };
+  const routeGpsStatuses = new Map();
+  const routeGps = route => window.VeStopeLive?.routeGps(routeGpsStatuses.get(route.id)) || {state:'unknown',text:'Úprava neověřena'};
+  const areaPaths = new Set(window.VeStopeSkiAreaPaths || []);
+  let routes = [], filtered = [], limit = 20, selected, markers = new Map();
+
+  function showView(view) {
+    layout.dataset.view = view;
+    document.querySelectorAll('[data-view][aria-pressed]').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.view === view));
+    });
+    if (map && view === 'map') {
+      map.invalidateSize({ pan: false });
+      if (!selected) reset();
+    }
+  }
+  document.querySelectorAll('[data-view][aria-pressed]').forEach(button => {
+    button.addEventListener('click', () => showView(button.dataset.view));
+  });
+  mobile.addEventListener('change', () => {
+    highlightRoute(null);
+    if (map && (!mobile.matches || layout.dataset.view === 'map')) map.invalidateSize();
+  });
+
+  function selectRoute(route, fromMap = false) {
+    markers.get(selected)?.setStyle({ color: '#4b72df', weight: 3 });
+    selected = route.id;
+    const line = markers.get(route.id);
+    line?.setStyle({ color: '#1d3ba2', weight: 6 }).bringToFront();
+    if (mobile.matches && !fromMap) showView('map');
+    if (line?.getBounds().isValid()) map.fitBounds(line.getBounds(), { padding: [28, 28], maxZoom: 15 });
+    results.querySelectorAll('button[data-route]').forEach(button => {
+      const active = button.dataset.route === selected;
+      button.setAttribute('aria-pressed', String(active));
+      button.closest('.route-card').classList.toggle('is-selected', active);
+    });
+    status.textContent = route.name;
+    if (fromMap) {
+      const index = filtered.indexOf(route);
+      if (index >= limit) {
+        limit = index + 1;
+        renderCards();
+      }
+      if (mobile.matches) showView('list');
+      const button = results.querySelector(`[data-route="${CSS.escape(route.id)}"]`);
+      button?.closest('.route-card')?.scrollIntoView({ block: 'nearest' });
+      button?.closest('.route-card')?.focus({ preventScroll: true });
+    }
+  }
+
+
+  const escapeMarkup = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  })[char]);
+
+  function mapyLink(route) {
+    for (const value of [route.external_map_url, route.map_url]) {
+      if (!value || !URL.canParse(value)) continue;
+      const url = new URL(value);
+      if (url.protocol !== 'https:' || !/^(www\.)?mapy\.(com|cz)$/.test(url.hostname)) continue;
+      if (/^\/s\/[^/]+\/?$/.test(url.pathname)) return { href:url.href };
+      if (url.pathname === '/fnc/v1/route' && url.searchParams.has('start') && url.searchParams.has('end')) {
+        url.searchParams.set('mapset', 'winter');
+        return { href:url.href, planned:true };
+      }
+    }
+    const lines = geometry => geometry?.type === 'LineString' ? [geometry.coordinates]
+      : geometry?.type === 'MultiLineString' ? geometry.coordinates
+      : geometry?.type === 'GeometryCollection' ? geometry.geometries.flatMap(lines) : [];
+    const points = lines(route.geometry).flat().filter(point => point.slice(0,2).every(Number.isFinite));
+    if (points.length < 2) return null;
+    const intervals = Math.min(16, points.length - 1);
+    const selectedPoints = Array.from({length:intervals + 1}, (_, i) => points[Math.round(i * (points.length - 1) / intervals)].slice(0,2).join(','));
+    const params = new URLSearchParams({mapset:'winter',routeType:'foot_hiking',start:selectedPoints[0],end:selectedPoints.at(-1)});
+    if (intervals > 1) params.set('waypoints', selectedPoints.slice(1,-1).join(';'));
+    return { href:'https://mapy.com/fnc/v1/route?' + params, planned:true };
+  }
+
+  function profileMarkup(route) {
+    const values = (profiles[route.id] ?? profiles[route.slug])?.profile;
+    if (!Array.isArray(values) || values.length < 2 || !values.every(Number.isFinite)) {
+      return '<div class="sumava-route-profile-empty">Výškový profil není dostupný</div>';
+    }
+    const low = Math.min(...values), high = Math.max(...values);
+    const span = Math.max(12, high - low);
+    const coords = values.map((value, i) => (4 + i * 136 / (values.length - 1)).toFixed(1) + ' ' + (54 - (value - low) / span * 50).toFixed(1));
+    const line = 'M' + coords.join(' L');
+    return `<div class="sumava-route-profile-range"><span>${Math.round(low)} m n. m.</span><span>${Math.round(high)} m n. m.</span></div>
+      <svg viewBox="0 0 144 58" role="img" aria-label="Výškový profil"><path class="sumava-route-profile-area" d="${line} L140 54 L4 54 Z"></path><path class="sumava-route-profile-line" fill="none" d="${line}"></path></svg>`;
+  }
+
+  function renderCards() {
+    highlightRoute(null);
+    results.replaceChildren(...filtered.slice(0, limit).map(route => {
+      const card = document.createElement('article');
+      const active = route.id === selected;
+      const onMap = markers.has(route.id);
+      const groomed = routeGps(route);
+      card.className = 'route-card sumava-route-card' + (active ? ' is-selected' : '');
+      const km = Number(route.length_m) / 1000;
+      const minutes = Math.round(km * 60 / 5.33);
+      const time = minutes >= 60 ? Math.floor(minutes / 60) + ' h ' + minutes % 60 + ' min' : minutes + ' min';
+      const start = route.start_location_name || route.area_name;
+      const type = ['linear','connector','branch'].includes(route.route_type) ? 'Spojka' : types[route.route_type] || 'Trasa';
+      const icons = route.allowed_grooming_types.filter(style => Object.hasOwn(styles, style))
+        .map(style => `<img src="/assets/track-${style}.png" alt="${styles[style]}" loading="lazy">`).join('');
+      const external = mapyLink(route);
+      const locality = route.locality_slug === 'zeleznaruda' ? 'zeleznorudsko' : route.locality_slug;
+      const candidate = `/${route.mountain_slug}/${locality}`;
+      const areaHref = areaPaths.has(candidate) ? candidate : `/${route.mountain_slug}`;
+      card.innerHTML = `<div class="sumava-route-feature">
+        <div class="sumava-route-card-top"><span>${escapeMarkup(type)}</span></div>
+        <h3>${escapeMarkup(route.name)}</h3>
+        <div class="sumava-route-feature-bottom">
+          <div class="sumava-route-card-copy">
+            <div class="sumava-route-metrics"><strong>${km > 0 ? number.format(km) + ' km' : '—'}</strong><span>${km > 0 ? '◷ cca ' + time : 'Délka neověřena'}</span></div>
+            <div class="sumava-route-meta"><span class="sumava-route-style-icons">${icons || '—'}</span><span class="sumava-route-grooming"><i class="sumava-route-signal is-${escapeMarkup(groomed.state)}" aria-hidden="true"></i><span>${escapeMarkup(groomed.text)}</span></span></div>
+            ${onMap ? `<button type="button" class="sumava-route-map-button" data-route="${escapeMarkup(route.id)}" aria-pressed="${active}">Ukázat na mapě</button>` : ''}
+            ${external ? `<a class="sumava-route-map-link" href="${escapeMarkup(external.href)}" target="_blank" rel="noopener noreferrer"${external.planned ? ' title="Trasa přepočítaná v plánovači Mapy.com"' : ''}>Mapy.com</a>` : ''}
+          </div>
+          <figure class="sumava-route-profile">
+            <div class="sumava-route-profile-origin">${escapeMarkup(start)}</div>
+            <figcaption>Profil trati <span class="sumava-route-profile-grade ${escapeMarkup(route.difficulty)}">${escapeMarkup(levels[route.difficulty])}</span></figcaption>
+            ${profileMarkup(route)}
+            <strong class="sumava-route-profile-ascent">${route.elevation_gain_m == null ? 'Převýšení neověřeno' : '+' + number.format(route.elevation_gain_m) + ' m převýšení'}</strong>
+          </figure>
+        </div>
+        ${route.mountain_slug ? `<a class="catalog-area-link" href="${escapeMarkup(areaHref)}">${areaPaths.has(candidate) ? 'Detail oblasti' : 'Přehled pohoří'}</a>` : ''}
+      </div>`;
+      if (onMap) {
+        card.tabIndex = 0;
+        card.addEventListener('pointerenter', event => {
+          if (event.pointerType === 'mouse') highlightRoute(route);
+        });
+        card.addEventListener('pointerleave', () => highlightRoute(null));
+        card.addEventListener('click', event => {
+          if (!event.target.closest('a')) selectRoute(route);
+        });
+        card.addEventListener('keydown', event => {
+          if (event.target === card && ['Enter',' '].includes(event.key)) {
+            event.preventDefault();
+            selectRoute(route);
+          }
+        });
+      }
+      return card;
+    }));
+    more.hidden = filtered.length <= limit;
+  }
+
+  function applyFilters() {
+    const values = Object.fromEntries(new FormData(form));
+    const term = normalize(values.search.trim());
+    filtered = routes.filter(route => {
+      const km = Number(route.length_m) / 1000;
+      const length = km <= 0 ? '' : km <= 10 ? 'short' : km <= 20 ? 'middle' : 'long';
+      return (!values.mountain || route.mountain === values.mountain)
+        && (!values.area || route.area_id === values.area)
+        && (!values.type || route.route_type === values.type)
+        && (!values.difficulty || route.difficulty === values.difficulty)
+        && (!values.style || (route.allowed_grooming_types || []).includes(values.style))
+        && (!values.length || length === values.length)
+        && (!term || normalize([route.name, route.area_name, route.start_location_name].join(' ')).includes(term));
+    });
+    limit = 20;
+    layers?.clearLayers();
+    markers = new Map();
+    if (layers) filtered.forEach(route => {
+      if (!route.geometry) return;
+      const line = L.geoJSON(route.geometry, { style: { color:'#4b72df', weight:3 } });
+      if (!line.getBounds().isValid()) return;
+      const label = document.createElement('span');
+      label.textContent = route.name;
+      line.bindTooltip(label).on('click', () => selectRoute(route, true)).addTo(layers);
+      markers.set(route.id, line);
+    });
+    selected = null;
+    if (map && markers.size) {
+      const extent = new L.LatLngBounds();
+      markers.forEach(line => extent.extend(line.getBounds()));
+      if (extent.isValid()) map.fitBounds(extent, { padding: [20, 20], maxZoom: 13 });
+    }
+    routeStatus.textContent = filtered.length ? `Počet tras: ${number.format(filtered.length)}` : 'Žádná trasa neodpovídá výběru.';
+    renderCards();
+  }
+
+  function options(select, values, label) {
+    const current = select.value;
+    select.replaceChildren(new Option(label, ''), ...[...values].sort((a, b) => a[1].localeCompare(b[1], 'cs')).map(([value, text]) => new Option(text, value)));
+    select.value = values.has(current) ? current : '';
+  }
+  const areas = () => options(form.elements.area, new Map(routes
+    .filter(route => !form.elements.mountain.value || route.mountain === form.elements.mountain.value)
+    .map(route => [route.area_id, route.area_name])), 'Všechny oblasti');
+  form.addEventListener('submit', event => event.preventDefault());
+  form.addEventListener('input', event => {
+    if (event.target.name === 'mountain') areas();
+    applyFilters();
+  });
+  form.addEventListener('reset', () => setTimeout(() => { areas(); applyFilters(); }, 0));
+  more.addEventListener('click', () => { limit += 20; renderCards(); });
+  [...form.elements].forEach(control => control.disabled = true);
+
+  function difficulty(row) {
+    const km = Number(row.length_m) / 1000;
+    const ascent = row.elevation_gain_m ?? (profiles[row.id] ?? profiles[row.slug])?.ascent;
+    if (km > 0 && ascent != null && Number.isFinite(Number(ascent)) && Number(ascent) >= 0) {
+      const effort = km + Number(ascent) / 100;
+      return effort <= 6 ? 'easy' : effort <= 15 ? 'medium' : effort <= 25 ? 'hard' : 'very-hard';
+    }
+    const stored = row.difficulty?.toLowerCase().replaceAll('_', '-');
+    return stored === 'expert' ? 'very-hard' : Object.hasOwn(levels, stored) ? stored : 'unknown';
+  }
+
+  async function load() {
+    const catalog = [];
+    for (let page = 0; ; page++) {
+      const response = await fetch(`${endpoint}?scope=cz-catalog&page=${page}`);
+      if (!response.ok) throw new Error(`Route API ${response.status}`);
+      const data = await response.json();
+      if (!Array.isArray(data.trailRoutes)) throw new Error('Invalid route response');
+      catalog.push(...data.trailRoutes);
+      if (!data.hasMore) break;
+    }
+    const gpsStatus = await window.VeStopeLive?.readGpsStatus().catch(() => null);
+    for (const row of [...(gpsStatus?.segmentStatuses || []), ...(gpsStatus?.routeStatuses || [])]) routeGpsStatuses.set(row.id, row);
+    routes = catalog.map(row => ({
+      ...row,
+      route_type: row.route_type?.toLowerCase(),
+      difficulty: difficulty(row),
+      elevation_gain_m: row.elevation_gain_m ?? (profiles[row.id] ?? profiles[row.slug])?.ascent,
+      allowed_grooming_types: Array.isArray(row.allowed_grooming_types) ? row.allowed_grooming_types.map(style => String(style).toLowerCase()) : []
+    })).sort((a, b) => a.name.localeCompare(b.name, 'cs'));
+    options(form.elements.mountain, new Map(routes.map(route => [route.mountain, route.mountain])), 'Všechna pohoří');
+    options(form.elements.type, new Map(routes.map(route => [route.route_type, types[route.route_type] || route.route_type]).filter(([type]) => type)), 'Všechny typy');
+    options(form.elements.difficulty, new Map(Object.entries(levels)), 'Všechny úrovně');
+    areas();
+    [...form.elements].forEach(control => control.disabled = false);
+    applyFilters();
+  }
+  load().catch(() => { routeStatus.textContent = 'Trasy se nepodařilo načíst. Obnov stránku a zkus to znovu.'; });
+})();
