@@ -79,7 +79,7 @@ a{color:var(--trail)}
  <button id="toggle" aria-label="Zvětšit nebo zmenšit panel">↕</button>
  <header>
   <h1>Běžky ve 3D</h1>
-  <p class="sub" id="sub">Stopy z OpenStreetMap, hlášení z KamZaSněhem.cz</p>
+  <p class="sub" id="sub">Stopy z OpenStreetMap, hlášení z KamZaSněhem.cz (obnova každé 3 hodiny)</p>
  </header>
  <div class="tabs" role="tablist">
   <button role="tab" id="t-com" aria-selected="true">Hlášení</button>
@@ -478,7 +478,7 @@ async function computeRoute(){
 renderRegions();renderList();
 // pokud stránka běží na webu vedle souboru comments.json (automatická aktualizace), načti novější hlášení
 fetch('comments.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j?.comments?.length)return;
- COMMENTS=j.comments.map((c,i)=>({...c,id:i}));$('dstamp').textContent='Hlášení aktualizována: '+fmtD(j.updated);
+ const seed=COMMENTS;COMMENTS=j.comments.map((c,i)=>{const m=seed.find(x=>x.au===c.au&&x.d.slice(0,10)===c.d.slice(0,10)&&x.r===c.r);return {...c,w:c.w||m?.w,id:i}});$('dstamp').textContent='Hlášení aktualizována: '+fmtD(j.updated);
  renderRegions();renderList();Object.keys(loaded).forEach(r=>matchRegion(r))}).catch(()=>{});
 }
 </script>
