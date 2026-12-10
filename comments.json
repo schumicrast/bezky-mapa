@@ -1,7 +1,65 @@
 {
- "updated": "2026-12-10T13:03:07.821Z",
+ "updated": "2026-12-10T17:45:45.254Z",
  "source": "https://www.kamzasnehem.cz/bezky",
  "comments": [
+  {
+   "pid": "105449",
+   "src": "kzs",
+   "r": "jes",
+   "a": "Rychlebské hory",
+   "u": "jeseniky/rychlebske-hory#post105449",
+   "au": "Anežka",
+   "d": "2026-12-10T16:57",
+   "t": "Dnes výjezd z Ostružné přes pastviny do Petříkova, traverzem nad Petříkov k výchozišti upravené stopy, po magistrále na Císařskou, dále na Kuncův chodník a okruh Velký Šengen, od Kunčického hřbetu po hranici, potom nevyšláplou propojkou ke sjezdu na Trkač, zpátky na Císařskou, do Petříkova a přes pastviny do Ostružné. Mlha, dole mrholení, nahoře drobné sněžení, viditelnost bídná. Dnes lidí o něco více než včera (celkem asi 5), včerejší úprava…",
+   "c": [
+    17.03,
+    50.19
+   ]
+  },
+  {
+   "pid": "105448",
+   "src": "kzs",
+   "r": "krk",
+   "a": "Centrální Krkonoše - Mísečky, Benecko",
+   "u": "krkonose/misecky-spindleruv-mlyn#post105448",
+   "au": "Janka",
+   "d": "2026-12-10T16:31",
+   "t": "Byla jsem dopoledne, sněžilo, ráno projela rolba viz. zimní mapy. Na tratích řádí spousty sportovních tříd, takže stopa zničená, nejlepší to bylo přes sjezdovky do zatáčky, kde to projel jenom skútr se stopou. Tam na magistrále to je na dobrý lyže, na tratích na horší, ve stopě borůvčí a sem tam po trati kamínky. Ale jinak paráda.",
+   "c": [
+    15.56,
+    50.74
+   ]
+  },
+  {
+   "pid": "jops-828",
+   "src": "jops",
+   "ofi": 1,
+   "r": "jiz",
+   "a": "Rolby vyrazí na Jizerskou magistrálu!",
+   "u": "https://www.jizerskaops.cz/zimni-info/aktualni-uprava-stop-1/rolby-vyrazi-na-jizerskou-magistralu-828cs.html",
+   "au": "Jizerská o.p.s.",
+   "d": "2026-12-10T12:00",
+   "t": "Zima je konečně tady a my máme obrovskou radost! Naše rolby poprvé v sezóně 2026/2027 vyrážejí do terénu, aby pro vás připravily parádní běžkařské stopy na Jizerské magistrále. Už v sobotu ráno se můžete těšit na upravené tratě z Bedřichova, Jizerky nebo Souše. Bedřichov, stadion – Nová Louka – Hřebínek – Krásná Máří – Knajpa – Smědava – Soušská silnice – Souš – Smědava – Hraniční – Promenádní – Jizerka – Knížecí – Knajpa – Rozmezí – Kristiánov…",
+   "c": [
+    15.2,
+    50.8
+   ]
+  },
+  {
+   "pid": "bs-21405",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Kvildsko",
+   "u": "https://bilastopa.cz/cs/kvildsko-679/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-10T08:24",
+   "t": "Čtvrtek 10. 12. 2026, 8:25 hod. Na Kvildě je zataženo, jemně sněží, teplota 0°C. Sněhová pokrývka okolo 10 cm, připadlo 7 cm.",
+   "c": [
+    13.58,
+    49.02
+   ]
+  },
   {
    "pid": "105427",
    "r": "jiz",
@@ -13,7 +71,8 @@
    "c": [
     15.22,
     50.81
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105426",
@@ -26,6 +85,22 @@
    "c": [
     17.03,
     50.19
+   ],
+   "src": "kzs"
+  },
+  {
+   "pid": "bs-21378",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Kvildsko",
+   "u": "https://bilastopa.cz/cs/kvildsko-678/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-09T08:02",
+   "t": "Středa, 9. 12. 2026, 8:00 hod. Na Kvildě je zataženo, sněží, teplota -3°C. Čerstvá sněhová pokrývka okolo 3 cm je místy nesouvislá.",
+   "c": [
+    13.58,
+    49.02
    ]
   },
   {
@@ -39,7 +114,8 @@
    "c": [
     15.42,
     50.815
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105402",
@@ -52,6 +128,22 @@
    "c": [
     15.22,
     50.81
+   ],
+   "src": "kzs"
+  },
+  {
+   "pid": "bs-21375",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Kvildsko",
+   "u": "https://bilastopa.cz/cs/kvildsko-677/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-08T08:07",
+   "t": "Úterý, 8. 12. 2026, 8:00 hod. Na Kvildě je zataženo, teplota -4°C, nesouvislá sněhová pokrývka.",
+   "c": [
+    13.58,
+    49.02
    ]
   },
   {
@@ -65,7 +157,8 @@
    "c": [
     15.6,
     50.63
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105379",
@@ -78,6 +171,22 @@
    "c": [
     15.22,
     50.81
+   ],
+   "src": "kzs"
+  },
+  {
+   "pid": "bs-21373",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Kvildsko",
+   "u": "https://bilastopa.cz/cs/kvildsko-676/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-07T08:06",
+   "t": "Pondělí, 7. 12. 2026, 8:05 hod. Na Kvildě je jasno, teplota -7°C, nesouvislá sněhová pokrývka.",
+   "c": [
+    13.58,
+    49.02
    ]
   },
   {
@@ -91,7 +200,8 @@
    "c": [
     15.22,
     50.81
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105363",
@@ -104,7 +214,8 @@
    "c": [
     15.22,
     50.81
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105354",
@@ -117,6 +228,22 @@
    "c": [
     15.22,
     50.81
+   ],
+   "src": "kzs"
+  },
+  {
+   "pid": "bs-21371",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Kvildsko",
+   "u": "https://bilastopa.cz/cs/kvildsko-675/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-06T08:22",
+   "t": "Neděle 6. 12. 2026, 8:20 hod. Na Kvildě je jasno, teplota -8°C, nesouvislá sněhová pokrývka.",
+   "c": [
+    13.58,
+    49.02
    ]
   },
   {
@@ -130,7 +257,8 @@
    "c": [
     15.56,
     50.74
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105329",
@@ -143,7 +271,8 @@
    "c": [
     17.22,
     50.08
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105325",
@@ -156,7 +285,8 @@
    "c": [
     16.38,
     50.28
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105323",
@@ -169,7 +299,8 @@
    "c": [
     15.45,
     50.76
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105321",
@@ -182,7 +313,8 @@
    "c": [
     15.42,
     50.815
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105320",
@@ -195,7 +327,8 @@
    "c": [
     15.22,
     50.81
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105319",
@@ -208,7 +341,8 @@
    "c": [
     15.22,
     50.81
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105317",
@@ -221,7 +355,8 @@
    "c": [
     15.56,
     50.74
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105315",
@@ -234,7 +369,8 @@
    "c": [
     17.22,
     50.08
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105314",
@@ -247,7 +383,8 @@
    "c": [
     15.22,
     50.81
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105310",
@@ -260,7 +397,8 @@
    "c": [
     16.38,
     50.28
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105306",
@@ -273,6 +411,22 @@
    "c": [
     15.22,
     50.81
+   ],
+   "src": "kzs"
+  },
+  {
+   "pid": "bs-21369",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Kvildsko",
+   "u": "https://bilastopa.cz/cs/kvildsko-674/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-05T08:16",
+   "t": "Sobota 5. 12. 2026, 8:15 hod. Na Kvildě je jasno, teplota -8°C, nesouvislá sněhová pokrývka.",
+   "c": [
+    13.58,
+    49.02
    ]
   },
   {
@@ -286,7 +440,8 @@
    "c": [
     15.22,
     50.81
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105292",
@@ -299,7 +454,8 @@
    "c": [
     15.22,
     50.81
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105290",
@@ -312,7 +468,8 @@
    "c": [
     15.56,
     50.74
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105289",
@@ -325,7 +482,8 @@
    "c": [
     15.56,
     50.74
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105287",
@@ -338,7 +496,8 @@
    "c": [
     15.22,
     50.81
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105284",
@@ -351,7 +510,8 @@
    "c": [
     15.22,
     50.81
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105283",
@@ -364,7 +524,8 @@
    "c": [
     13.73,
     50.71
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105282",
@@ -377,7 +538,8 @@
    "c": [
     17.03,
     50.19
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105280",
@@ -390,7 +552,8 @@
    "c": [
     15.22,
     50.81
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105278",
@@ -403,7 +566,8 @@
    "c": [
     15.22,
     50.81
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105276",
@@ -416,7 +580,8 @@
    "c": [
     16.38,
     50.3
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105275",
@@ -429,7 +594,8 @@
    "c": [
     16.38,
     50.3
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105271",
@@ -442,7 +608,8 @@
    "c": [
     12.93,
     50.41
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105270",
@@ -455,7 +622,8 @@
    "c": [
     16.66,
     50.06
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105268",
@@ -468,6 +636,22 @@
    "c": [
     16.38,
     50.3
+   ],
+   "src": "kzs"
+  },
+  {
+   "pid": "bs-21367",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Kvildsko",
+   "u": "https://bilastopa.cz/cs/kvildsko-673/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-04T08:05",
+   "t": "Pátek 4. 12. 2026, 8:10 hod. Na Kvildě je zataženo, teplota +1°C, nesouvislá sněhová pokrývka.",
+   "c": [
+    13.58,
+    49.02
    ]
   },
   {
@@ -481,7 +665,8 @@
    "c": [
     15.22,
     50.81
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105252",
@@ -494,7 +679,8 @@
    "c": [
     15.22,
     50.81
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105247",
@@ -507,6 +693,22 @@
    "c": [
     15.22,
     50.81
+   ],
+   "src": "kzs"
+  },
+  {
+   "pid": "bs-21365",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Kvildsko",
+   "u": "https://bilastopa.cz/cs/kvildsko-672/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-03T08:09",
+   "t": "Čtvrtek 3. 12. 2026, 8:10 hod. Na Kvildě je jasno, teplota -9°C, výška sněhové pokrývky kolem 2 cm.",
+   "c": [
+    13.58,
+    49.02
    ]
   },
   {
@@ -520,7 +722,8 @@
    "c": [
     17.22,
     50.08
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105232",
@@ -533,7 +736,8 @@
    "c": [
     17.22,
     50.08
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105230",
@@ -546,7 +750,8 @@
    "c": [
     15.22,
     50.81
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105227",
@@ -559,7 +764,8 @@
    "c": [
     16.38,
     50.3
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105221",
@@ -572,7 +778,8 @@
    "c": [
     16.66,
     50.06
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105218",
@@ -585,7 +792,8 @@
    "c": [
     15.22,
     50.81
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105210",
@@ -598,7 +806,8 @@
    "c": [
     15.83,
     50.7
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105208",
@@ -611,7 +820,8 @@
    "c": [
     15.22,
     50.81
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105206",
@@ -624,7 +834,8 @@
    "c": [
     15.22,
     50.81
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105204",
@@ -663,7 +874,8 @@
    "c": [
     13.5,
     49.02
-   ]
+   ],
+   "src": "kzs"
   },
   {
    "pid": "105107",
@@ -676,7 +888,8 @@
    "c": [
     13.5,
     49.02
-   ]
+   ],
+   "src": "kzs"
   }
  ]
 }
