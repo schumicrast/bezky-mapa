@@ -1,7 +1,50 @@
 {
- "updated": "2026-12-10T18:04:51.452Z",
+ "updated": "2026-12-11T07:38:07.729Z",
  "source": "https://www.kamzasnehem.cz/bezky",
  "comments": [
+  {
+   "pid": "bs-21407",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Kvildsko",
+   "u": "https://bilastopa.cz/cs/kvildsko-680/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-11T08:08",
+   "t": "Pátek, 11. 12. 2026, 8:05 hod. Na Kvildě je zataženo, teplota -3°C, sněhová pokrývka 10 cm. Pokud budou podmínky k tomu vhodné a nezhorší se, je plánováno provedení úprav běžeckých stop v sobotu 12. prosince. Úprava proběhne minimálně finišérem, a to v rozsahu: Pramenská na Černou horu, od Černé hory přes Stráž na Bučinu.",
+   "c": [
+    13.58,
+    49.02
+   ]
+  },
+  {
+   "pid": "105454",
+   "src": "kzs",
+   "r": "orl",
+   "a": "Hřeben Orlických Hor",
+   "u": "orlicke-hory/destne-v-orlickych-horach#post105454",
+   "au": "RadekS",
+   "d": "2026-12-10T21:00",
+   "t": "Od parkoviště pod Šerlichem byla ušlápnutá jedna stopa pro klasiky v lehce mokrém prašanu, kterého přibylo asi 10 cm. Stopa vedla po hřebenu až na Velkou Deštnou a odtud dál směrem pod Homoly. Otáčel jsem se u Valinova pramene, pac se rychle stmívalo. Za tmy jsem narazil u bufetu na ujetou stopu pro bruslení, kterou si najeli Skuhrovaci pro trénink své soutěživé omladiny. Po 16.hodině začalo foukat a padala hustá přemrzlá krupice.",
+   "c": [
+    16.38,
+    50.3
+   ]
+  },
+  {
+   "pid": "105452",
+   "src": "kzs",
+   "r": "jes",
+   "a": "Rychlebské hory",
+   "u": "jeseniky/rychlebske-hory#post105452",
+   "au": "Špatný manžel",
+   "d": "2026-12-10T19:39",
+   "t": "Podmínky jsou na začátek sezóny výborné, jen...jsem Tě nepotkal, Anežko. A to je mi líto.",
+   "c": [
+    17.03,
+    50.19
+   ]
+  },
   {
    "pid": "105449",
    "src": "kzs",
