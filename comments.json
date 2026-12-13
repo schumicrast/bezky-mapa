@@ -1,7 +1,64 @@
 {
- "updated": "2026-12-12T18:06:02.197Z",
+ "updated": "2026-12-13T07:33:52.117Z",
  "source": "https://www.kamzasnehem.cz/bezky",
  "comments": [
+  {
+   "pid": "bs-21453",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Kvildsko",
+   "u": "https://bilastopa.cz/cs/kvildsko-682/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-13T08:19",
+   "t": "Neděle 13. 12. 2026, 8:15 hod. Na Kvildě je zataženo, teplota -4°C, fouká čerstvý vítr. Připadly 4 cm nového sněhu, celkem 15 cm (Černá hora okolo 60 cm.) V sobotu byly strojově upraveny trasy: Kvilda – Prameny Vltavy – Černá hora – Stráž – Bučina – Kvilda (opatrně na Bučinské cestě ve sjezdech méně sněhu) Tetřeví cesta + spojka pod Jezerní slatí ( s jedním stopařem) Na Bučině trasy navazují na upravené trasy do Finsterau a na Knížecí Pláně.",
+   "c": [
+    13.58,
+    49.02
+   ]
+  },
+  {
+   "pid": "105535",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105535",
+   "au": "Jindřich",
+   "d": "2026-12-12T22:02",
+   "t": "Knížecí neprojela. Sjížděl jsem z Vlašáku a koukal, jak to tam vypadá. Skatem ne, klasikou se člověk asi probrodí, ale po večerním sněžení to bude spíš divočina. Kolem silnice na Jizerku to rolba projela, tak určitě lepší tam. (Odpověď na dotaz uživatele Jirka z 12.12.: Zdravím lyžníky. Jel jste někdo dnes (sobota) od Václavíkovy studánky po Knížecí cestě? Podle všeho tam ještě rolba neprojela. Díky za info, zda se tam dá na klasiku či na skejt.…",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
+  {
+   "pid": "105533",
+   "src": "kzs",
+   "r": "jes",
+   "a": "Králický Sněžník",
+   "u": "jeseniky/kralicky-sneznik#post105533",
+   "au": "Toda",
+   "d": "2026-12-12T21:13",
+   "t": "Z Dolní Moravy po modré sjezdovce na Slaměnku a pak klasický cestě zpět do Dolní Moravy. Vůbec neprojeté hluboký sníh. Až v polovině cesty jsme potkali běžkaře co šli údolím na Slaměnku. Tak jsme už jeli v jejich stopách. Takový alpinismus na běžkách. Ale kouzlo zimních hor.",
+   "c": [
+    17.12,
+    50.12
+   ]
+  },
+  {
+   "pid": "105532",
+   "src": "kzs",
+   "r": "kru",
+   "a": "Východní Krušné hory",
+   "u": "krusne-hory/lesna-kliny-bournak-telnice#post105532",
+   "au": "fotbalik",
+   "d": "2026-12-12T20:53",
+   "t": "Dlouhá Louka dnes znamenitá a v naší oblasti jasně nejlepší volba. Proběhla první a rovnou rozsáhlejší úprava v novém prašanu. Projel jsem všechno, něco i několikrát a naprostá spokojenost. Jen velmi málo míst, kde je třeba být opatrný (sněhu je jen tak 25 cm) a stále hodně foukalo, takže někdy stopa lehce zavátá, někdy vyfoukaná až k podkladu. Odpoledne silně sněžilo, při odjezdu před čtvrtou se stopy začaly zapadávat. Lyžníků však naprosté…",
+   "c": [
+    13.73,
+    50.71
+   ]
+  },
   {
    "pid": "105527",
    "src": "kzs",
@@ -154,6 +211,21 @@
    "c": [
     16.38,
     50.3
+   ]
+  },
+  {
+   "pid": "jops-832",
+   "src": "jops",
+   "ofi": 1,
+   "r": "jiz",
+   "a": "Upravíme tratě i na neděli!",
+   "u": "https://www.jizerskaops.cz/zimni-info/aktualni-uprava-stop/upravime-trate-i-na-nedeli-832cs.html",
+   "au": "Jizerská o.p.s.",
+   "d": "2026-12-12T12:00",
+   "t": "Za fotku z dnešní lyžovačky děkujeme Robertovi Havlíkovi Bedřichov, stadion – Nová Louka – Hřebínek – Bílé buky - Krásná Máří – Knajpa – Smědava – Soušská silnice – Souš – Smědava – Hraniční – Promenádní – Jizerka – Knížecí – Knajpa – Rozmezí – Kristiánov – Nová Louka – Bedřichov. Bedřichov, za hájovnou - Valešovka - Prezidentská chata - Královka - Jablonecká chata - přehrada Josefův Důl - Studené údolí - Kristiánov Dnes bylo skútrem pro klasiky…",
+   "c": [
+    15.2,
+    50.8
    ]
   },
   {
@@ -1440,19 +1512,6 @@
    "src": "kzs"
   },
   {
-   "pid": "105204",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105204",
-   "au": "Tonda G.",
-   "d": "2026-12-01T16:47",
-   "t": "Dnes pan Mizera +1 naházel nejproblematičtější úseky z Bedřichova k Buku a potom sjezd k Nové louce. Všechny odvodňovací kolejnice zakryl. Přesto se nevyhnete nějakému kamínku. Takže z Bedřichova raději jenom na horších lyžích, za Blatným rybníkem už je to na nové.",
-   "c": [
-    15.22,
-    50.81
-   ]
-  },
-  {
    "src": "fb",
    "pid": "fb-2353314155432510",
    "r": "jes",
@@ -1505,19 +1564,6 @@
    "c": [
     17.23,
     50.08
-   ]
-  },
-  {
-   "pid": "105200",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105200",
-   "au": "Honza 1949",
-   "d": "2026-12-01T14:01",
-   "t": "Nad Frýdlantskem azuro,ale nad Jizerkama zůstala poklička mlhy. Na Smědavě ve 11.30 bylo -4°,zataženo. Parkoviště prázdné. Jel jsem ze Smědavy po Jizerské silnici, po Promenádní k bunkru,po Jezdecké a po cestě pod Černým vrchem zpět na Smědavu. Lyžníky jsem potkal jen na Promenádní. Připadly asi 3cm prašanu a na Promenádní byly dobré stopy,tak jela velmi pěkně. Jezdecká byla zasněžená a ani z kopce ke Knížecí jela velmi pomalu,sníh byl velmi…",
-   "c": [
-    15.22,
-    50.81
    ]
   },
   {
