@@ -34,9 +34,9 @@ async function overpass(b) {
         const r = await fetch(u, { method: 'POST', body: 'data=' + encodeURIComponent(query(b)), headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': UA } });
         if (!r.ok) throw new Error(`${u}: HTTP ${r.status}`);
         const txt = await r.text();
-        if (!txt.startsWith('{')) throw new Error(`${u}: odpověď není JSON (přetížený server)`);
+        if (!txt.startsWith('{')) throw new Error(`${u}: odpověď není JSON: ${txt.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 200)}`);
         return JSON.parse(txt);
-      } catch (e) { err = e; console.warn(String(e)); await sleep(5000); }
+      } catch (e) { err = e; console.warn(String(e), e.cause ? String(e.cause) : ''); await sleep(5000); }
     }
     await sleep(30000);
   }
