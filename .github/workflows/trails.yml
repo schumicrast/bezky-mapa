@@ -1,0 +1,29 @@
+name: Předpočítat stopy
+on:
+  schedule:
+    - cron: '41 3 * * 1'
+  workflow_dispatch:
+  push:
+    paths: ['scraper/trails.mjs', '.github/workflows/trails.yml']
+permissions:
+  contents: write
+concurrency: trails-${{ github.ref }}
+jobs:
+  trails:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scraper/trails.mjs
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trails
+          git diff --cached --quiet && exit 0
+          git commit -m "Aktualizace stop z OSM $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 10; done
+          exit 1
