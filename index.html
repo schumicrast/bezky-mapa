@@ -114,7 +114,7 @@ a{color:var(--trail)}
    <button class="btn ghost" id="here">Načíst stopy v tomto výřezu</button>
   </div>
   <h2 style="margin-top:20px">Odkud jsou data</h2>
-  <p class="note">Stopy: © přispěvatelé OpenStreetMap (piste:type=nordic), načítané živě přes Overpass API. Reliéf: Terrarium DEM (Mapzen/AWS). Hlášení: zkrácené příspěvky z <a href="https://www.kamzasnehem.cz/bezky" target="_blank" rel="noopener">KamZaSněhem.cz</a> a oznámení správců stop (<a href="https://bilastopa.cz/" target="_blank" rel="noopener">Bílá stopa Šumava</a>, <a href="https://www.jizerskaops.cz/zimni-info/aktualni-uprava-stop-1/" target="_blank" rel="noopener">Jizerská o.p.s.</a>), každé s odkazem na originál. Čas poslední úpravy rolbou zveřejňuje jen Mapy.cz (projekt Bílé stopy) a nemá veřejné API, proto je u každého úseku odkaz „Úprava na Mapy.cz“.</p>
+  <p class="note">Stopy: © přispěvatelé OpenStreetMap (piste:type=nordic), předpočítané z Overpass API jednou týdně (záložně načítané živě). Reliéf: Terrarium DEM (Mapzen/AWS). Hlášení: zkrácené příspěvky z <a href="https://www.kamzasnehem.cz/bezky" target="_blank" rel="noopener">KamZaSněhem.cz</a> a oznámení správců stop (<a href="https://bilastopa.cz/" target="_blank" rel="noopener">Bílá stopa Šumava</a>, <a href="https://www.jizerskaops.cz/zimni-info/aktualni-uprava-stop-1/" target="_blank" rel="noopener">Jizerská o.p.s.</a>), každé s odkazem na originál. Čas poslední úpravy rolbou zveřejňuje jen Mapy.cz (projekt Bílé stopy) a nemá veřejné API, proto je u každého úseku odkaz „Úprava na Mapy.cz“.</p>
   <p class="note" id="dstamp"></p>
  </section>
 </aside>
@@ -230,7 +230,7 @@ function addLayers(){
  map.addLayer({id:'hill',type:'hillshade',source:'hs',paint:{'hillshade-exaggeration':0.35,'hillshade-shadow-color':'#33475b'}},first);
  map.setTerrain({source:'dem',exaggeration:+$('ex').value});
  try{map.setSky({'sky-color':'#bcd6ee','horizon-color':'#eef3f8','fog-color':'#f4f7fa','sky-horizon-blend':0.6,'horizon-fog-blend':0.5,'fog-ground-blend':0.6})}catch(e){}
- map.addSource('trails',{type:'geojson',data:empty});
+ map.addSource('trails',{type:'geojson',data:{type:'FeatureCollection',features:trailFeat}});
  map.addSource('com',{type:'geojson',data:empty});
  map.addSource('compt',{type:'geojson',data:empty});
  map.addSource('route',{type:'geojson',data:empty});
@@ -281,7 +281,20 @@ async function overpass(b){
  }
  throw err;
 }
-function nodeIdx(id,lon,lat){let i=G.idx.get(id);if(i===undefined){i=G.lon.length;G.idx.set(id,i);G.lon.push(lon);G.lat.push(lat);G.adj.push([])}return i}
+/* uzly klíčujeme podle souřadnic (5 desetinných míst ≈ 1 m), aby se předpočítaná data i živý Overpass spojily do jednoho grafu */
+function nodeIdx(lon,lat){lon=Math.round(lon*1e5)/1e5;lat=Math.round(lat*1e5)/1e5;const id=lon+','+lat;let i=G.idx.get(id);if(i===undefined){i=G.lon.length;G.idx.set(id,i);G.lon.push(lon);G.lat.push(lat);G.adj.push([])}return i}
+function addWay(id,name,groom,op,pts){/* pts: [[lon,lat]|null,…] */
+ const coords=[];let prev=-1;
+ for(const g of pts){if(!g){prev=-1;continue}const i=nodeIdx(g[0],g[1]);coords.push([G.lon[i],G.lat[i]]);
+  if(prev>=0&&prev!==i){const d=dist([G.lon[prev],G.lat[prev]],[G.lon[i],G.lat[i]]);G.adj[prev].push([i,d,id]);G.adj[i].push([prev,d,id])}prev=i}
+ G.wayInfo.set(id,{name,groom,op});
+ if(coords.length>1){trailFeat.push({type:'Feature',properties:{id,name,groom,op},geometry:{type:'LineString',coordinates:coords}});return 1}return 0}
+function addGaz(name,lon,lat){gaz.push({n:name,k:norm(name),p:[lon,lat]})}
+/* předpočítaná data z GitHub Action (scraper/trails.mjs) – malý statický soubor místo minutového Overpass dotazu */
+function ingestPre(j){let n=0;const N=j.n;
+ for(const [id,name,groom,op,v] of j.w){if(G.wayInfo.has(id))continue;n+=addWay(id,name||'Běžecká stopa',groom,op,v.map(i=>i<0?null:[N[2*i],N[2*i+1]]))}
+ for(const [name,lon,lat] of j.g)addGaz(name,lon,lat);
+ return n}
 function ingest(js){
  const relOf=new Map();
  for(const e of js.elements)if(e.type==='relation')for(const m of e.members||[])if(m.type==='way'){const a=relOf.get(m.ref)||[];a.push(e.tags||{});relOf.set(m.ref,a)}
@@ -292,14 +305,10 @@ function ingest(js){
    const name=t['piste:name']||(t['piste:type']==='nordic'?t.name:'')||rels.map(r=>r.name||r['piste:name']).filter(Boolean).join(' / ')||'Běžecká stopa';
    const groom=t['piste:grooming']||rels.map(r=>r['piste:grooming']).find(Boolean)||'';
    const op=t['piste:operator']||t.operator||rels.map(r=>r.operator).find(Boolean)||'';
-   const coords=[];let prev=-1;
-   for(let k=0;k<e.nodes.length;k++){const g=e.geometry[k];if(!g){prev=-1;continue}const i=nodeIdx(e.nodes[k],g.lon,g.lat);coords.push([g.lon,g.lat]);
-    if(prev>=0&&prev!==i){const d=dist([G.lon[prev],G.lat[prev]],[g.lon,g.lat]);G.adj[prev].push([i,d,e.id]);G.adj[i].push([prev,d,e.id])}prev=i}
-   G.wayInfo.set(e.id,{name,groom,op});
-   if(coords.length>1){trailFeat.push({type:'Feature',properties:{id:e.id,name,groom,op},geometry:{type:'LineString',coordinates:coords}});n++}
+   n+=addWay(e.id,name,groom,op,e.geometry.map(g=>g?[g.lon,g.lat]:null));
   }else if((e.type==='node'||e.type==='way')&&e.tags?.name){
    const lon=e.lon??e.center?.lon,lat=e.lat??e.center?.lat;if(lon==null)continue;
-   gaz.push({n:e.tags.name,k:norm(e.tags.name),p:[lon,lat]});
+   addGaz(e.tags.name,lon,lat);
   }
  }
  return n;
@@ -311,11 +320,23 @@ async function loadBox(b,label){
   status(label+': '+n+' úseků stop načteno.',3500);return true}
  catch(e){status('Overpass API neodpovídá ('+e.message+'). Zkus to za chvíli znovu.',8000);return false}
 }
+async function loadPre(r){
+ try{const res=await fetch('trails/'+r+'.json');if(!res.ok)return false;const j=await res.json();if(!j?.w?.length)return false;
+  ingestPre(j);map.getSource('trails')?.setData({type:'FeatureCollection',features:trailFeat});return true}
+ catch(e){return false}
+}
 async function loadRegion(r){
  if(loaded[r])return loaded[r];
- loaded[r]=loadBox(REGIONS[r].b,REGIONS[r].n).then(ok=>{if(!ok){delete loaded[r];return false}matchRegion(r);return true});
+ loaded[r]=(async()=>{
+  /* nejdřív předpočítaný soubor (zlomek sekundy), živý Overpass jen jako záloha */
+  const ok=await loadPre(r)||await loadBox(REGIONS[r].b,REGIONS[r].n);
+  if(!ok){delete loaded[r];return false}
+  matchRegion(r);return true})();
  return loaded[r];
 }
+/* po startu načti stopy všech oblastí najednou (z předpočítaných souborů); Overpass se tu nevolá */
+function preloadAll(){Promise.all(Object.keys(REGIONS).map(async r=>{if(loaded[r])return;const p=loadPre(r).then(ok=>{if(!ok){delete loaded[r];return false}matchRegion(r);return true});loaded[r]=p;return p}))}
+preloadAll();
 $('here').onclick=()=>{const b=map.getBounds();const s=b.getSouth(),w=b.getWest(),n=b.getNorth(),e=b.getEast();
  if((n-s)*(e-w)>0.25){status('Výřez je moc velký, přibliž mapu.',4000);return}
  loadBox([s,w,n,e],'Výřez mapy').then(()=>Object.keys(REGIONS).forEach(r=>loaded[r]&&matchRegion(r)))};
