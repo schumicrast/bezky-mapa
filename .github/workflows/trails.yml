@@ -1,7 +1,8 @@
 name: Předpočítat stopy
 on:
   schedule:
-    - cron: '41 3 * * 1'
+    - cron: '41 3 * * 1'   # týdně obnoví všechny oblasti
+    - cron: '11 5 * * *'   # denně doplní oblasti, které minule selhaly
   workflow_dispatch:
   push:
     paths: ['scraper/trails.mjs', '.github/workflows/trails.yml']
@@ -17,8 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      # při pushi jen doplní chybějící oblasti, plánovaný běh obnoví všechny
-      - run: node scraper/trails.mjs ${{ github.event_name == 'push' && '--missing' || '' }}
+      # týdenní běh a ruční spuštění obnoví vše, ostatní jen doplní chybějící oblasti
+      - run: node scraper/trails.mjs ${{ (github.event_name == 'workflow_dispatch' || github.event.schedule == '41 3 * * 1') && ' ' || '--missing' }}
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
