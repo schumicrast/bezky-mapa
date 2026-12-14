@@ -276,8 +276,13 @@ async function overpass(b){
    if(!r.ok)throw new Error('HTTP '+r.status);
    const reader=r.body.getReader();let got=0;const parts=[];
    for(;;){const {done,value}=await reader.read();if(done)break;parts.push(value);got+=value.length;status('Stahuji stopy z OpenStreetMap… '+(got/1048576).toFixed(1)+' MB')}
-   const blob=new Blob(parts);return JSON.parse(await blob.text());
-  }catch(e){err=e}
+   const txt=await new Blob(parts).text();
+   /* přetížený server vrací místo JSON chybovou XML/HTML stránku – nezkoušet ji parsovat, zkusit další server */
+   if(!/^\s*\{/.test(txt)){const m=/<remark>([^<]*)|runtime error:?([^<\n]*)/i.exec(txt);throw new Error((m?(m[1]||m[2]).trim():'neplatná odpověď').slice(0,120))}
+   const js=JSON.parse(txt);
+   if(js.remark&&/error|timed out|out of memory/i.test(js.remark)&&!js.elements?.length)throw new Error(js.remark.slice(0,120));
+   return js;
+  }catch(e){err=e;console.warn('Overpass',u,e)}
  }
  throw err;
 }
@@ -318,7 +323,7 @@ async function loadBox(b,label){
  try{const js=await overpass(b);const n=ingest(js);
   map.getSource('trails')?.setData({type:'FeatureCollection',features:trailFeat});
   status(label+': '+n+' úseků stop načteno.',3500);return true}
- catch(e){status('Overpass API neodpovídá ('+e.message+'). Zkus to za chvíli znovu.',8000);return false}
+ catch(e){console.warn(e);status('Veřejné servery OpenStreetMap (Overpass) jsou teď přetížené, stopy pro „'+label+'“ se nepodařilo stáhnout. Zkus to za pár minut znovu.',9000);return false}
 }
 async function loadPre(r){
  try{const res=await fetch('trails/'+r+'.json');if(!res.ok)return false;const j=await res.json();if(!j?.w?.length)return false;
@@ -337,7 +342,10 @@ async function loadRegion(r){
 /* po startu načti stopy všech oblastí najednou (z předpočítaných souborů); Overpass se tu nevolá */
 function preloadAll(){Promise.all(Object.keys(REGIONS).map(async r=>{if(loaded[r])return;const p=loadPre(r).then(ok=>{if(!ok){delete loaded[r];return false}matchRegion(r);return true});loaded[r]=p;return p}))}
 preloadAll();
-$('here').onclick=()=>{const b=map.getBounds();const s=b.getSouth(),w=b.getWest(),n=b.getNorth(),e=b.getEast();
+$('here').onclick=async()=>{const b=map.getBounds();const s=b.getSouth(),w=b.getWest(),n=b.getNorth(),e=b.getEast();
+ /* výřez uvnitř oblasti s předpočítanými daty: žádný Overpass dotaz není potřeba */
+ const inR=Object.keys(REGIONS).find(r=>{const q=REGIONS[r].b;return s>=q[0]&&w>=q[1]&&n<=q[2]&&e<=q[3]});
+ if(inR){if(await loadRegion(inR)){status('Stopy v tomto výřezu už jsou načtené ('+REGIONS[inR].n+').',3500);return}}
  if((n-s)*(e-w)>0.25){status('Výřez je moc velký, přibliž mapu.',4000);return}
  loadBox([s,w,n,e],'Výřez mapy').then(()=>Object.keys(REGIONS).forEach(r=>loaded[r]&&matchRegion(r)))};
 
