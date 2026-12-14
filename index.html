@@ -114,7 +114,7 @@ a{color:var(--trail)}
    <button class="btn ghost" id="here">Načíst stopy v tomto výřezu</button>
   </div>
   <h2 style="margin-top:20px">Odkud jsou data</h2>
-  <p class="note">Stopy: © přispěvatelé OpenStreetMap (piste:type=nordic), předpočítané z Overpass API jednou týdně (záložně načítané živě). Reliéf: Terrarium DEM (Mapzen/AWS). Hlášení: zkrácené příspěvky z <a href="https://www.kamzasnehem.cz/bezky" target="_blank" rel="noopener">KamZaSněhem.cz</a> a oznámení správců stop (<a href="https://bilastopa.cz/" target="_blank" rel="noopener">Bílá stopa Šumava</a>, <a href="https://www.jizerskaops.cz/zimni-info/aktualni-uprava-stop-1/" target="_blank" rel="noopener">Jizerská o.p.s.</a>), každé s odkazem na originál. Čas poslední úpravy rolbou zveřejňuje jen Mapy.cz (projekt Bílé stopy) a nemá veřejné API, proto je u každého úseku odkaz „Úprava na Mapy.cz“.</p>
+  <p class="note">Stopy: © přispěvatelé OpenStreetMap (piste:type=nordic), předpočítané z Overpass API jednou týdně pro celé Česko (mimo něj načítané živě). Reliéf: Terrarium DEM (Mapzen/AWS). Hlášení: zkrácené příspěvky z <a href="https://www.kamzasnehem.cz/bezky" target="_blank" rel="noopener">KamZaSněhem.cz</a> a oznámení správců stop (<a href="https://bilastopa.cz/" target="_blank" rel="noopener">Bílá stopa Šumava</a>, <a href="https://www.jizerskaops.cz/zimni-info/aktualni-uprava-stop-1/" target="_blank" rel="noopener">Jizerská o.p.s.</a>), každé s odkazem na originál. Čas poslední úpravy rolbou zveřejňuje jen Mapy.cz (projekt Bílé stopy) a nemá veřejné API, proto je u každého úseku odkaz „Úprava na Mapy.cz“.</p>
   <p class="note" id="dstamp"></p>
  </section>
 </aside>
@@ -294,8 +294,9 @@ function addWay(id,name,groom,op,pts){/* pts: [[lon,lat]|null,…] */
   if(prev>=0&&prev!==i){const d=dist([G.lon[prev],G.lat[prev]],[G.lon[i],G.lat[i]]);G.adj[prev].push([i,d,id]);G.adj[i].push([prev,d,id])}prev=i}
  G.wayInfo.set(id,{name,groom,op});
  if(coords.length>1){trailFeat.push({type:'Feature',properties:{id,name,groom,op},geometry:{type:'LineString',coordinates:coords}});return 1}return 0}
-function addGaz(name,lon,lat){gaz.push({n:name,k:norm(name),p:[lon,lat]})}
-/* předpočítaná data z GitHub Action (scraper/trails.mjs) – malý statický soubor místo minutového Overpass dotazu */
+const gazSeen=new Set();
+function addGaz(name,lon,lat){const k=name+'|'+lon.toFixed(4)+'|'+lat.toFixed(4);if(gazSeen.has(k))return;gazSeen.add(k);gaz.push({n:name,k:norm(name),p:[lon,lat]})}
+/* předpočítaná data z GitHub Action (scraper/trails.mjs) – dlaždice 0,5° přes celé Česko místo minutového Overpass dotazu */
 function ingestPre(j){let n=0;const N=j.n;
  for(const [id,name,groom,op,v] of j.w){if(G.wayInfo.has(id))continue;n+=addWay(id,name||'Běžecká stopa',groom,op,v.map(i=>i<0?null:[N[2*i],N[2*i+1]]))}
  for(const [name,lon,lat] of j.g)addGaz(name,lon,lat);
@@ -325,11 +326,19 @@ async function loadBox(b,label){
   status(label+': '+n+' úseků stop načteno.',3500);return true}
  catch(e){console.warn(e);status('Veřejné servery OpenStreetMap (Overpass) jsou teď přetížené, stopy pro „'+label+'“ se nepodařilo stáhnout. Zkus to za pár minut znovu.',9000);return false}
 }
-async function loadPre(r){
- try{const res=await fetch('trails/'+r+'.json');if(!res.ok)return false;const j=await res.json();if(!j?.w?.length)return false;
-  ingestPre(j);map.getSource('trails')?.setData({type:'FeatureCollection',features:trailFeat});return true}
- catch(e){return false}
-}
+let TIDX=null;const tileP={};
+const tidxP=fetch('trails/index.json').then(r=>r.ok?r.json():null).then(j=>{TIDX=j?.tiles||null;return TIDX}).catch(()=>null);
+const hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];/* [s,w,n,e] */
+let sdT;function trailsChanged(){clearTimeout(sdT);sdT=setTimeout(()=>map.getSource('trails')?.setData({type:'FeatureCollection',features:trailFeat}),60)}
+function loadTile(k){return tileP[k]??=fetch('trails/t/'+k+'.json').then(r=>r.ok?r.json():null).then(j=>{if(!j)return false;ingestPre(j);trailsChanged();return true}).catch(()=>{delete tileP[k];return false})}
+/* stáhne dlaždice v boxu; vrací true, když předpočítaná data pokrývají celý box (pak není třeba Overpass) */
+async function loadPreBox(b){
+ if(!await tidxP)return false;
+ const ks=Object.keys(TIDX).filter(k=>hit(TIDX[k].b,b));
+ const ok=await Promise.all(ks.filter(k=>TIDX[k].w).map(loadTile));if(ok.includes(false))return false;
+ for(let la=Math.floor(b[0]*2)/2;la<b[2];la+=.5)for(let lo=Math.floor(b[1]*2)/2;lo<b[3];lo+=.5)if(!TIDX[la.toFixed(1)+'_'+lo.toFixed(1)])return false;
+ return true}
+const loadPre=r=>loadPreBox(REGIONS[r].b);
 async function loadRegion(r){
  if(loaded[r])return loaded[r];
  loaded[r]=(async()=>{
@@ -339,13 +348,14 @@ async function loadRegion(r){
   matchRegion(r);return true})();
  return loaded[r];
 }
-/* po startu načti stopy všech oblastí najednou (z předpočítaných souborů); Overpass se tu nevolá */
+/* stopy v aktuálním výřezu se donačítají samy při posunu mapy (jen z předpočítaných dlaždic) */
+map.on('moveend',()=>{if(map.getZoom()<8.5)return;const b=map.getBounds();loadPreBox([b.getSouth(),b.getWest(),b.getNorth(),b.getEast()])});
+/* po startu načti stopy všech oblastí s hlášeními (z předpočítaných dlaždic); Overpass se tu nevolá */
 function preloadAll(){Promise.all(Object.keys(REGIONS).map(async r=>{if(loaded[r])return;const p=loadPre(r).then(ok=>{if(!ok){delete loaded[r];return false}matchRegion(r);return true});loaded[r]=p;return p}))}
 preloadAll();
 $('here').onclick=async()=>{const b=map.getBounds();const s=b.getSouth(),w=b.getWest(),n=b.getNorth(),e=b.getEast();
  /* výřez uvnitř oblasti s předpočítanými daty: žádný Overpass dotaz není potřeba */
- const inR=Object.keys(REGIONS).find(r=>{const q=REGIONS[r].b;return s>=q[0]&&w>=q[1]&&n<=q[2]&&e<=q[3]});
- if(inR){if(await loadRegion(inR)){status('Stopy v tomto výřezu už jsou načtené ('+REGIONS[inR].n+').',3500);return}}
+ if(await loadPreBox([s,w,n,e])){status('Stopy v tomto výřezu jsou načtené.',3000);Object.keys(REGIONS).forEach(r=>loaded[r]&&matchRegion(r));return}
  if((n-s)*(e-w)>0.25){status('Výřez je moc velký, přibliž mapu.',4000);return}
  loadBox([s,w,n,e],'Výřez mapy').then(()=>Object.keys(REGIONS).forEach(r=>loaded[r]&&matchRegion(r)))};
 
