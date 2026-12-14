@@ -2,7 +2,7 @@
 // a uloží je jako kompaktní statické soubory trails/<oblast>.json.
 // Prohlížeč pak nemusí čekat desítky sekund na živý Overpass dotaz.
 // Formát: {v:1, updated, n:[lon,lat,lon,lat,…], w:[[osmId,název,úprava,správce,[indexy uzlů; -1 = mezera]],…], g:[[název,lon,lat],…]}
-import { mkdir, writeFile } from 'node:fs/promises';
+import { access, mkdir, writeFile } from 'node:fs/promises';
 
 const REGIONS = {
   jiz: [50.72, 15.0, 50.9, 15.45],
@@ -15,7 +15,9 @@ const REGIONS = {
 };
 const OVP = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
 const UA = `bezky-mapa/1.0 (+https://github.com/${process.env.GITHUB_REPOSITORY || 'schumicrast/bezky-mapa'})`;
-const only = process.argv.slice(2);
+const args = process.argv.slice(2);
+const missingOnly = args.includes('--missing'); // jen oblasti, které ještě nemají soubor
+const only = args.filter(a => !a.startsWith('--'));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const r5 = x => Math.round(x * 1e5) / 1e5;
 
@@ -31,7 +33,9 @@ async function overpass(b) {
       try {
         const r = await fetch(u, { method: 'POST', body: 'data=' + encodeURIComponent(query(b)), headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': UA } });
         if (!r.ok) throw new Error(`${u}: HTTP ${r.status}`);
-        return await r.json();
+        const txt = await r.text();
+        if (!txt.startsWith('{')) throw new Error(`${u}: odpověď není JSON (přetížený server)`);
+        return JSON.parse(txt);
       } catch (e) { err = e; console.warn(String(e)); await sleep(5000); }
     }
     await sleep(30000);
@@ -67,6 +71,7 @@ await mkdir('trails', { recursive: true });
 let failed = 0;
 for (const [r, b] of Object.entries(REGIONS)) {
   if (only.length && !only.includes(r)) continue;
+  if (missingOnly && await access(`trails/${r}.json`).then(() => true, () => false)) continue;
   const t0 = Date.now();
   try {
     const out = compact(await overpass(b));
