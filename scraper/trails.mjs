@@ -33,8 +33,9 @@ function query(b) {
 
 async function overpass(b) {
   let err;
-  for (let attempt = 0; attempt < 2; attempt++) {
-    for (const u of OVP) {
+  // hlavní server je nejspolehlivější, při chybě (502/504) se zkouší znovu s rostoucí pauzou
+  for (let attempt = 0; attempt < 4; attempt++) {
+    for (const u of attempt % 2 ? OVP : OVP.slice(0, 1)) {
       try {
         const r = await fetch(u, { method: 'POST', body: 'data=' + encodeURIComponent(query(b)), headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': UA } });
         if (!r.ok) throw new Error(`${u}: HTTP ${r.status}`);
@@ -43,7 +44,7 @@ async function overpass(b) {
         return JSON.parse(txt);
       } catch (e) { err = e; console.warn(String(e), e.cause ? String(e.cause) : ''); await sleep(5000); }
     }
-    await sleep(30000);
+    await sleep(30000 * 2 ** attempt);
   }
   throw err;
 }
