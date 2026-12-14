@@ -70,7 +70,19 @@ function compact(js) {
       g.push([e.tags.name, r5(lon), r5(lat)]);
     }
   }
-  return { v: 1, updated: new Date().toISOString(), n, w, g };
+  return { v: 1, updated: new Date().toISOString(), n, w, g: nearTrails(n, g) };
+}
+
+// místa slouží jen k napárování hlášení na stopu (mapa hledá uzel do 1,5 km), vzdálenější nemá smysl posílat
+function nearTrails(n, g, maxM = 2000) {
+  const cell = 0.02, cells = new Set();
+  for (let i = 0; i < n.length; i += 2) cells.add(Math.floor(n[i] / cell) + ',' + Math.floor(n[i + 1] / cell));
+  const r = Math.ceil(maxM / 1400); // 0,02° ≈ 1,4 km (zeměpisná délka v ČR), bereme konzervativně
+  return g.filter(([, lon, lat]) => {
+    const x = Math.floor(lon / cell), y = Math.floor(lat / cell);
+    for (let dx = -r; dx <= r; dx++) for (let dy = -r; dy <= r; dy++) if (cells.has((x + dx) + ',' + (y + dy))) return true;
+    return false;
+  });
 }
 
 await mkdir('trails/t', { recursive: true });
