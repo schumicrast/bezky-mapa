@@ -1,7 +1,105 @@
 {
- "updated": "2026-12-14T00:53:38.312Z",
+ "updated": "2026-12-14T19:07:24.885Z",
  "source": "https://www.kamzasnehem.cz/bezky",
  "comments": [
+  {
+   "pid": "105603",
+   "src": "kzs",
+   "r": "jes",
+   "a": "Nízký Jeseník",
+   "u": "jeseniky/nizky-jesenik#post105603",
+   "au": "Zbyněk",
+   "d": "2026-12-14T19:00",
+   "t": "Dnes zahájení sezóny. Na Prabábě leží přibližně 10 cm vlhkého částečně přeměněného sněhu. Projel jsem větší okruh kolem Hřbitova a překvapivě se dala udělat jakž takž kloudná stopa. Nejlepší je část natočená ke Šternberku. Od vysílače kolem lesa je to hodně nerovné (vysoká tráva + rozryté od prasat). Pak jsem prošlápl kolečko kolem Břízek. Zde se stopa dělala velmi obtížně. Jednak je zde víc sněhu, cca 15 cm a na povrchu slabá krustička, kterou…",
+   "c": [
+    17.35,
+    49.85
+   ]
+  },
+  {
+   "pid": "105601",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105601",
+   "au": "Lele",
+   "d": "2026-12-14T17:33",
+   "t": "Pozor z Martinskeho udoli kus za zeleznicnim mostem jsou popaane stromy a proto je to bez upravy.Uprava pouze k mostu.Nedoporucuji tudy zatim jezdit,je to dal o sundavani lyzi a popojeti par desitek metru a znova zouvat.Snad to bude odstraneno.",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
+  {
+   "pid": "105600",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105600",
+   "au": "Honza 1949",
+   "d": "2026-12-14T17:33",
+   "t": "Včera jsme byli na otočku na suprovým koncertě Bryan Adams v Praze v O2 aréně, tak jsme přijeli až ve 13hod na Smědavu. Dnes zatím nejlepší lyžování v této sezóně. Díky OPS za třetí úpravu v řadě. Velký rozdíl oproti stavu o víkendu.Třetí úprava již dala pevné tratě s kvalitní stopou na klasiku.Stopy bezvadně klouzaly a nebylo co jim vytknout. Na Smědavě-4°, oblačno.Na parkovišti jen 10% obsazenost,lyžníků na trati jen pár. Jeli jsme ze Smědavy…",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
+  {
+   "pid": "105597",
+   "src": "kzs",
+   "r": "krk",
+   "a": "Úpa a Rýchory",
+   "u": "krkonose/upa-rychory#post105597",
+   "au": "Standa Sv.",
+   "d": "2026-12-14T15:24",
+   "t": "Úsek Žacléř - Vízov. Strojově od včerejšího dne úsek upraven, což potvrzuje i aktuální info na smapy.com. Je však třeba doplnit, že stopa jako taková strojově upravena nebyla - projeta pouze běžkaři. Osobně jsem tam nebyl, jen předávám info od turisty, mého horského spojence :D",
+   "c": [
+    15.83,
+    50.7
+   ]
+  },
+  {
+   "pid": "105594",
+   "src": "kzs",
+   "r": "jes",
+   "a": "Hrubý Jeseník",
+   "u": "jeseniky/hruby-jesenik#post105594",
+   "au": "Jiří Cajthaml",
+   "d": "2026-12-14T14:28",
+   "t": "Ze Staré Vsi od stadionu k Výhledům, Čertův Kámen, pak lesem na louky směr Janovice, další průjezd lesem-spojnice je projetá jen od běžkařů, ale v pohodě a pak přes louky zpět do Staré Vsi ke stadionu. Stopy čerstvě projeté rolbou na bruslení i klasiku. Sněhu dostatek, ale byl vlhký a přimrzlý. Ve vyšší poloze pak kvalitnější. Podklad je perfektní, pokud by na něj napadlo aspoň 5 cm prašanu, tak ideál. Bohužel od zítřka oteplení a vše bude v…",
+   "c": [
+    17.22,
+    50.08
+   ]
+  },
+  {
+   "pid": "105589",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105589",
+   "au": "Karel",
+   "d": "2026-12-14T10:04",
+   "t": "Vnímám to jako Aleš. Přednost ten co jede seshora a když je v poho! tak samozřejmě uhýbá též.",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
+  {
+   "pid": "105587",
+   "src": "kzs",
+   "r": "orl",
+   "a": "Hřeben Orlických Hor",
+   "u": "orlicke-hory/destne-v-orlickych-horach#post105587",
+   "au": "Ester",
+   "d": "2026-12-14T09:37",
+   "t": "Z Panského pole na Anenský a Mezivrší. Dle fcb rolba jela v noci z pátku na sobotu. Nějak nechápu proč upravili už v noci když podle předpovědi mělo pořád sněžit...takže na stopě 10 cm nového sněhu, no podklad tam byl takže se to aspoň nebořilo. Na můj všetečný dotaz do střediska Říčky proč se nikde nedá dohledat GPS rolby mi bylo zodpovězeno, že mají jiné priority ... smutné že....",
+   "c": [
+    16.38,
+    50.3
+   ]
+  },
   {
    "pid": "105581",
    "src": "kzs",
@@ -1321,20 +1419,6 @@
    "src": "kzs"
   },
   {
-   "pid": "105292",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105292",
-   "au": "Bílej dědek",
-   "d": "2026-12-04T21:52",
-   "t": "Dnes Souš, Knajpa, Žďárek, zpět na Čihadla, Rozmezí, zpět na Knajpu, Smědava po Kasárenské, Souš. Sněhu trochu od minulého víkendu přibylo, ale nahoře v inverzi povolil a zase zmrznul, takže je to přimrzlé, čím výš tím víc. Mazal jsem pod patu modrý extra, celkem to šlo, smekalo jen protože nemám dobrý odraz. Z kopce to jelo jak dráha. Celý den krásně, sluníčko. Knajpa zavřená, otevírat nebude, Smědava otevřená Pá, So, Ne. Zítra má být zase…",
-   "c": [
-    15.22,
-    50.81
-   ],
-   "src": "kzs"
-  },
-  {
    "pid": "105290",
    "r": "krk",
    "a": "Centrální Krkonoše - Mísečky, Benecko",
@@ -1359,34 +1443,6 @@
    "c": [
     15.56,
     50.74
-   ],
-   "src": "kzs"
-  },
-  {
-   "pid": "105287",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105287",
-   "au": "Mandarinka",
-   "d": "2026-12-04T19:01",
-   "t": "Dnes v 10 hodin skate ze stadionu na Hřebínek, dále na Točnu a Máří, tam už jsem to fakt vzdala 🙈 balanc na ledové krustě, umydlený nebo hrbolatý, špína, kamínky, asfalt, sjezdy se nedaly. Takže nakonec to byla taková běžkoturistika v krásném počasí 😁 Jediný slušný úsek byl cestou zpět mezi Novou loukou, směr na Vládní a doprava k přítoku, tam se aspoň dalo odrazit a trochu si zajezdit.",
-   "c": [
-    15.22,
-    50.81
-   ],
-   "src": "kzs"
-  },
-  {
-   "pid": "105284",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105284",
-   "au": "bobj",
-   "d": "2026-12-04T17:57",
-   "t": "Mořina 7:30 - jasno -3 st, promenádní je na hladko, dá se bruslit, ale je to tvrdé až ledovaté, stopa na klasiku mělká a nedrží. Sjezd ke kiosku šel jakštakš ubrzdit, ale na Smědau o hubu -i přes neustálé plužení se to rozjíždělo, naštěstí jsem to ustál. Zpět Pod Černým vrchem - jen rozježděná a zase zmrzlá stopa bruslit se nedá. Kamení žádné jen občas jehličí. Z Vlašáku k bunkru nebezpečné - vyčnívající šutry a strouhy raději to sundat. Jinak…",
-   "c": [
-    15.22,
-    50.81
    ],
    "src": "kzs"
   },
