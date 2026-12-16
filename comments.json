@@ -1,7 +1,79 @@
 {
- "updated": "2026-12-15T15:26:07.000Z",
+ "updated": "2026-12-16T08:31:27.524Z",
  "source": "https://www.kamzasnehem.cz/bezky",
  "comments": [
+  {
+   "pid": "bs-21495",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Srní a okolí",
+   "u": "https://bilastopa.cz/cs/srni-a-okoli-181/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-16T08:27",
+   "t": "Středa 16. prosince 8.30 hod., polojasno, teplota -1°C Výška sněhové pokrývky 0-10cm, ve vyšších polohách až 30cm. O strojové úpravě lyžařských tras vás budeme informovat. Přejeme pohodový předvánoční čas",
+   "c": [
+    13.5,
+    49.02
+   ]
+  },
+  {
+   "pid": "bs-21492",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Kvildsko",
+   "u": "https://bilastopa.cz/cs/kvildsko-685/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-16T08:06",
+   "t": "Středa 16. 12. 2026, 8:05 hod. Na Kvildě je polojasno, teplota -1°C. Celková výška sněhové pokrývky 25 cm. Včera dopoledne byly strojově upraveny trasy: Kvilda – Prameny Vltavy – pod Černou horou – Stráž – Bučina, signálka byla upravena na bruslení. Pozor: mezi signálkou a Židovskou je padlý strom! Na Bučině trasy navazují na upravené trasy do Finsterau a na Knížecí Pláně. Kvilda – Filipova Huť (pod Březovou horu), Tetřeví a spojka pod Jezerní…",
+   "c": [
+    13.58,
+    49.02
+   ]
+  },
+  {
+   "pid": "105640",
+   "src": "kzs",
+   "r": "krk",
+   "a": "Západní Krkonoše - Harrachov, Rokytnice",
+   "u": "krkonose/harrachov-rokytnice#post105640",
+   "au": "Zdeněk z Harrachova",
+   "d": "2026-12-15T20:19",
+   "t": "V sobotu a neděli Harrachov - Krakonošova Snídaně a zpět. Krásný sníh, asi půl metru. Trasa neupravena, ale v prošlapané cestičce se dá jet klasikou.",
+   "c": [
+    15.45,
+    50.76
+   ]
+  },
+  {
+   "pid": "105638",
+   "src": "kzs",
+   "r": "orl",
+   "a": "Okolí Suchého vrchu a Čenkovic",
+   "u": "orlicke-hory/cenkovice-suchy-vrch#post105638",
+   "au": "fwj",
+   "d": "2026-12-15T19:29",
+   "t": "ČVS - okolo Bukovky na pravou ruku, potom na Suchák a zpět na ČVS, cca 9:30 až 16hod, vše čerstvě projeto rolbou, dopoledne padající mlha / mrholení, později se přidala námraza ze stromů až jemný déšť ? východní strana se mi zdála lepší, celkově na podmínky slušné svezení",
+   "c": [
+    16.66,
+    50.06
+   ]
+  },
+  {
+   "pid": "105636",
+   "src": "kzs",
+   "r": "jes",
+   "a": "Nízký Jeseník",
+   "u": "jeseniky/nizky-jesenik#post105636",
+   "au": "Zbyněk",
+   "d": "2026-12-15T18:19",
+   "t": "Dnes jsem vyrážel už před osmou hodinou za slabého sněžení a teploty lehce pod nulou. Okruh na Prabábě ze 2/3 stále slušný, nahoře stopa trochu horší, ale každým projetím se to zlepšovalo. Kolem desáté to začalo trochu střílet (padala mlha), jinak ale odraz i skluz (skoro) na jedničku. Mazal jsem stejně jako včera fialový speciál. Na Prabábě se objevilo pár hroud, ale škrtl jsem jen jednou. Suma sumárum velká spokojenost. Pokud do toho nezaprší,…",
+   "c": [
+    17.35,
+    49.85
+   ]
+  },
   {
    "pid": "105630",
    "src": "kzs",
@@ -54,7 +126,7 @@
    "u": "https://bilastopa.cz/cs/aktualne-ze-zadova-churanova-a-novych-huti-264/",
    "au": "Bílá stopa Šumava",
    "d": "2026-12-15T09:38",
-   "t": "Pondělí 15. 12. 2026, 9.35 hod. Na Zadově – Churáňově je mlha, 1 °C, výška okolního sněhu: do 49 cm, nového: do 19 cm, výška sněhu v lyžařských stopách: 20 – 30 cm. 15. 12. proběhne úprava tras, o jejichž rozsahu vás budeme informovat později. Průjezd zadovské rolby podle systému GPS pro Zadov – Churáňov, Nové Hutě a Kašperské Hory můžete zatím sledovat zde: Lyžařské běžecké trasy Zadov – Churáňov. Upravenou trasou je myšlena plocha upravená…",
+   "t": "Pondělí 15. 12. 2026, 9.35 hod., aktualizace: 16.30. Na Zadově – Churáňově je mlha, 1 °C, výška okolního sněhu: do 49 cm, nového: do 19 cm, výška sněhu v lyžařských stopách: 20 – 30 cm. 15. 12. proběhla úprava těchto lyžařských tras: Zadov (U Lenců) – Pláně– s odbočkou ke skok. můstku. Zde je směrem od Zadova po levé straně (od Plání po pravé), vytvořen pruh pouze pro pěší, Churáňov – Pod churáňovským vrchem (kolem Polce) – U Mezilesní slati –…",
    "c": [
     13.5,
     49.02
