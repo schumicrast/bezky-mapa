@@ -1,7 +1,81 @@
 {
- "updated": "2026-12-17T01:47:59.093Z",
+ "updated": "2026-12-17T09:45:22.073Z",
  "source": "https://www.kamzasnehem.cz/bezky",
  "comments": [
+  {
+   "pid": "bs-21515",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Modravsko",
+   "u": "https://bilastopa.cz/cs/modravsko-911/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-17T09:47",
+   "t": "čtvrtek 17.12.2026 9:45 hod. teplota -3,7°C, oblačno, na Modravě 30 cm přemrzlého sněhu, ve vyšších polohách sněhu více pozor na případnou ledovku ve stopě zítra , v pátek 18.12. budou upravovány všechny naše trasy: Modrava – Rybárna – Tříjezerní slať – Javoří pila – Modrava – 12,5 km – naposled strojově upraveno Modrava – Březník – 7,5 km Na Ztraceném – Ptačí nádrž – Černá hora – Pramen Vltavy – 7 km Ptačí nádrž – Černohorská nádrž – Modravský…",
+   "c": [
+    13.49,
+    49.02
+   ]
+  },
+  {
+   "pid": "bs-21510",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Železnorudsko",
+   "u": "https://bilastopa.cz/cs/zeleznorudsko-791/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-17T08:26",
+   "t": "Čtvrtek 17. 12. 2026 je polojasno, teploty v 8:30 hod. jsou v rozmezí -0,8°C v Žel. Rudě a 5,3°C na vrcholu Špičáku. V oblasti leží 10–25 cm sněhu. 17.12.2026",
+   "c": [
+    13.5,
+    49.02
+   ]
+  },
+  {
+   "pid": "bs-21508",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Kvildsko",
+   "u": "https://bilastopa.cz/cs/kvildsko-686/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-17T08:04",
+   "t": "Čtvrtek 17. 12. 2026, 8:05 hod. Na Kvildě je polojasno, teplota +4°C. Celková výška sněhové pokrývky okolo 20 cm. V úterý dopoledne byly strojově upraveny trasy: Kvilda – Prameny Vltavy – pod Černou horou – Stráž – Bučina + signálka (první polovina cesty na Bučinu a signálka jsou upraveny i na bruslení). Na Bučině trasy navazují na upravené trasy do Finsterau a na Knížecí Pláně. Kvilda – Filipova Huť (pod Březovou horu), Tetřeví a spojka pod…",
+   "c": [
+    13.58,
+    49.02
+   ]
+  },
+  {
+   "pid": "bs-21506",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Horská Kvilda",
+   "u": "https://bilastopa.cz/cs/horska-kvilda-234/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-17T07:32",
+   "t": "Čtvrtek 17.12., 7:30 hod. Na Horské Kvildě je dnes jasno, teplota 4 °C, výška sněhu 25 cm. Včera večer byly upraveny trasy: Horská Kvilda – Kvilda Horská Kvilda – Danielova cesta – Zhůří – Horská Kvilda Horská Kvilda – Filipova Huť + okruhy ny loukách Stopy jsou upravovány v širokém profilu, jsou vhodné i k bruslení. Prosíme o respektování pravidel Bílé stopy, děkujeme.",
+   "c": [
+    13.5,
+    49.02
+   ]
+  },
+  {
+   "pid": "105676",
+   "src": "kzs",
+   "r": "orl",
+   "a": "Hřeben Orlických Hor",
+   "u": "orlicke-hory/destne-v-orlickych-horach#post105676",
+   "au": "MJak",
+   "d": "2026-12-17T07:17",
+   "t": "Od národního domu přes Sedloňovský vrch na Čihalku a zpět se zajížďkou na Vrchmezí. Úprava byla čerstvá, ale kvůli oblevě tratě nevymrzly. Sníh hlubší a mokrý. Střed cesty docela šel, kraje se dost bořily. Pod stromy už začíná být docela špína a rozježděný led. Až přimrzne, bude to o ústa. Většina cesty klidně na A lyže. Pozor, dole u Čihalky to trochu rozjezdila lesní technika a místy lezou kameny. Dá se zatím v klidu vymanévrovat. Na loukách…",
+   "c": [
+    16.38,
+    50.3
+   ]
+  },
   {
    "pid": "105671",
    "src": "kzs",
