@@ -1,7 +1,49 @@
 {
- "updated": "2026-12-17T17:55:21.226Z",
+ "updated": "2026-12-17T22:02:17.545Z",
  "source": "https://www.kamzasnehem.cz/bezky",
  "comments": [
+  {
+   "pid": "105696",
+   "src": "kzs",
+   "r": "sum",
+   "a": "Lipno",
+   "u": "sumava/lipno#post105696",
+   "au": "Kamča",
+   "d": "2026-12-17T22:13",
+   "t": "Sníh zůstal už jen ve vyšších polohách. Nejlepší podmínky jsou na Svatém Tomáši. Poslední úprava z neděle je pořád vidět a stopa drží. Novou úpravu teď udělat nemůžeme, protože rolba se z nižších poloh nahoru nedostane. Další úprava bude až po novém sněžení. Dá se jezdit na Medvědím okruhu (Hájovna – kostel – kasárna – Medvědí, 4 km). V nižších polohách již není sníh.",
+   "c": [
+    13.5,
+    49.02
+   ]
+  },
+  {
+   "pid": "105695",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105695",
+   "au": "Libor1968",
+   "d": "2026-12-17T21:43",
+   "t": "Odpoledne Souš (dá se jet po ledovaté silnici už od hráze) - Kůrovec - cesta pod Černým vrchem a dále po už upravené cestě směrem k Václavíkově studánce a zpět. Kolem chatky ještě pár bonusových kopečků. Večer byl tak jeden lyžař na 5 km. Paráda.",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
+  {
+   "pid": "105694",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105694",
+   "au": "RoobertG",
+   "d": "2026-12-17T20:51",
+   "t": "jel jsem v 9 z Bedřichov na NL, Kristianov , Rozmezí , Čihadla, Knajpu, U Studanky, Smedava , Paulova louka, Pod Jizerou , Knajpa, Žďárek , Tetrevi boudy, Pod Holubníkem, Krasna Máří , Točna , Hřebínek , NL, stadion. Dole snih vymrzly rychlý , od kristianov měkčí u smedavy opet zmrzlý .podmínky vsude dobré jen kolem mari uz v lese jen tenka vrstva. Počasí odpoledne pěkné tratě volné . Do ne to jeste vydrží .",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
   {
    "pid": "105691",
    "src": "kzs",
@@ -1453,34 +1495,6 @@
    "c": [
     16.38,
     50.3
-   ]
-  },
-  {
-   "pid": "105474",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105474",
-   "au": "mači",
-   "d": "2026-12-11T17:51",
-   "t": "První sklouznuti ze stadionu s trenujicimi zavodniky a pak dal po neprojete 5 a ctyrkolkou rozjetou spojkou k Buku, skvostne boruvkove knedle na Samalce a zpět v pul paté. Snezi vydatne takze Opeska jiste vi co dela když slibuje velkou upravu na zítra. Z Bedřichova je jen nutno brat ohled na FIS závody v so i ne pri nastupu.",
-   "c": [
-    15.22,
-    50.81
-   ]
-  },
-  {
-   "pid": "105473",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105473",
-   "au": "R.Svaty",
-   "d": "2026-12-11T16:30",
-   "t": "Není z čeho najet stopu, dole ne:/",
-   "c": [
-    15.22,
-    50.81
    ]
   },
   {
