@@ -1,7 +1,66 @@
 {
- "updated": "2026-12-18T05:17:47.950Z",
+ "updated": "2026-12-18T12:40:34.646Z",
  "source": "https://www.kamzasnehem.cz/bezky",
  "comments": [
+  {
+   "pid": "105700",
+   "src": "kzs",
+   "r": "orl",
+   "a": "Hřeben Orlických Hor",
+   "u": "orlicke-hory/destne-v-orlickych-horach#post105700",
+   "au": "Partyzán",
+   "d": "2026-12-18T10:45",
+   "t": "(Odpověď na dotaz uživatele Ester z 18.12.: Dnešní ranní info ze střediska Říčky (nejbližší úprava běžeckých tratí by měla proběhnout dnes v noci v rozsahu, který umožní sněhová pokrývka) mi přijde celkem k ničemu, pokud neuvidím někde na mapách rolbu a budu chtít brzo ráno vyjet třeba na Haničku - Panské Pole... ostatní nástupní místa by nejspíš měla být v pohodě ... bože, kdy konečně už někdo z vedení střediska dokoukne dál než na dolní…",
+   "c": [
+    16.38,
+    50.3
+   ]
+  },
+  {
+   "pid": "bs-21525",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Železnorudsko",
+   "u": "https://bilastopa.cz/cs/zeleznorudsko-792/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-18T10:06",
+   "t": "Pátek 18. 12. 2026 je zataženo, teploty v 10:00 hod. jsou v rozmezí 1,4°C v Žel. Rudě a 5,1°C na vrcholu Špičáku. V oblasti leží 10–25 cm sněhu. 18.12.2026",
+   "c": [
+    13.5,
+    49.02
+   ]
+  },
+  {
+   "pid": "bs-21520",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Běžky Pasečná – aktuálně",
+   "u": "https://bilastopa.cz/cs/bezky-pasecna-aktualne-27/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-18T08:44",
+   "t": "Pátek 18. 12. 2026, 8:00 Počasí: -3°C, zataženo Sníh: Sníh zůstal už jen ve vyšších polohách. Nejlepší podmínky jsou teď na Svatém Tomáši: 10-15 cm zmrzlého sněhu. Příjezd a parkování: Na běžky teď doporučujeme parkovat na Svatém Tomáši (parkoviště má omezenou kapacitu). U Resortu Pasečná je velké parkoviště se zázemím (WC, půjčovna běžek, terminál na příspěvek, restaurace a po běžkování wellness za poplatek), ale od resortu stopa teď nejede.…",
+   "c": [
+    13.5,
+    49.02
+   ]
+  },
+  {
+   "pid": "bs-21522",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Kvildsko",
+   "u": "https://bilastopa.cz/cs/kvildsko-687/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-18T08:33",
+   "t": "Pátek 18. 12. 2026, 8:30 hod. Na Kvildě je zataženo, teplota -3°C. Celková výška sněhové pokrývky okolo 20 cm. V úterý dopoledne byly strojově upraveny trasy: Kvilda – Prameny Vltavy – pod Černou horou – Stráž – Bučina + signálka (první polovina cesty na Bučinu a signálka jsou upraveny i na bruslení). Na Bučině trasy navazují na upravené trasy do Finsterau a na Knížecí Pláně. Kvilda – Filipova Huť (pod Březovou horu), Tetřeví a spojka pod…",
+   "c": [
+    13.58,
+    49.02
+   ]
+  },
   {
    "pid": "105696",
    "src": "kzs",
