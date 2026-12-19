@@ -1,7 +1,35 @@
 {
- "updated": "2026-12-18T19:45:32.999Z",
+ "updated": "2026-12-19T00:28:51.240Z",
  "source": "https://www.kamzasnehem.cz/bezky",
  "comments": [
+  {
+   "pid": "105717",
+   "src": "kzs",
+   "r": "orl",
+   "a": "Okolí Suchého vrchu a Čenkovic",
+   "u": "orlicke-hory/cenkovice-suchy-vrch#post105717",
+   "au": "fwj",
+   "d": "2026-12-18T22:48",
+   "t": "z ČVS jsem byl na obou stranách, 10 až 14 hod, kolem nuly, tvrdé ale ne ledové, padající mlha / mrholení, ke konci chvílemi déšť, vytáté potůčky ale nikde jsem nesundával, jehličí a zmrzlo místy, od 5 bratří směrem ke Hvězdě projelo něco jako traktor, naproti přes ledovatou silnici jsem si raději prošlápnul historickou spojku",
+   "c": [
+    16.66,
+    50.06
+   ]
+  },
+  {
+   "pid": "105716",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105716",
+   "au": "Pavel66",
+   "d": "2026-12-18T20:49",
+   "t": "Z Bedřichova přes NL na Hřebínek a k Tetřevím boudám,všude skvělé,jen na K,.Máří míň sněhu ,jinak ideální podmínky.",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
   {
    "pid": "105715",
    "src": "kzs",
@@ -161,11 +189,11 @@
    "src": "jops",
    "ofi": 1,
    "r": "jiz",
-   "a": "V sobotu ráno budoucí upravené tratě Jizerské magistrály!",
-   "u": "https://www.jizerskaops.cz/zimni-info/aktualni-uprava-stop/v-sobotu-rano-budouci-upravene-trate-jizerske-magistraly-852cs.html",
+   "a": "V sobotu ráno budou upravené tratě Jizerské magistrály!",
+   "u": "https://www.jizerskaops.cz/zimni-info/aktualni-uprava-stop/v-sobotu-rano-budou-upravene-trate-jizerske-magistraly-852cs.html",
    "au": "Jizerská o.p.s.",
    "d": "2026-12-18T12:00",
-   "t": "... 👉 Magentová stopa z Bedřichova:Bedřichov, stadion – Nová Louka – Hřebínek – Bílé buky – Kristiánov – Nová Louka - Bedřichov, stadion 👉 Z Bedřichova:Stadion - Nová Louka – Hřebínek - Krásná Máří – Knajpa – Smědava – Soušská silnice – Souš – Mariánská hora - Smědava – Předěl - Hraniční – Promenádní – Jizerka – Knížecí – Knajpa – Rozmezí – Kristiánov – Nová Louka – Bedřichov 👉 Z BedřichovaStadion - Valešovka - Prezidentská chata - Královka -…",
+   "t": "Za fotku ze včerejší lyžovačky děkujeme Pavlíně Krejzarové Magentová stopa z Bedřichova:Bedřichov, stadion – Nová Louka – Hřebínek – Bílé buky – Kristiánov – Nová Louka - Bedřichov, stadion Z Bedřichova:Stadion - Nová Louka – Hřebínek - Krásná Máří – Knajpa – Smědava – Soušská silnice – Souš – Mariánská hora - Smědava – Předěl - Hraniční – Promenádní – Jizerka – Knížecí – Knajpa – Rozmezí – Kristiánov – Nová Louka – Bedřichov Z BedřichovaStadion…",
    "c": [
     15.2,
     50.8
@@ -1451,20 +1479,6 @@
    "c": [
     16.38,
     50.28
-   ]
-  },
-  {
-   "pid": "105519",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105519",
-   "au": "Koblihson",
-   "d": "2026-12-12T15:42",
-   "t": "Dnes jsem jel okruh z Bedřichova. Parkoviště central v 8:30 bylo již téměř zcela plné, teplota -3°C se držela po celý den. V noci něco připadlo a na tratích byla čerstvá ranní úprava stop. Jeli jsme přes Hřebínek, Knajpu, Kristiánov. Všude je dost sněhu. Bylo to pěkné svezení.",
-   "c": [
-    15.22,
-    50.81
    ]
   },
   {
