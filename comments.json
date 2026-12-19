@@ -1,7 +1,49 @@
 {
- "updated": "2026-12-19T19:06:48.705Z",
+ "updated": "2026-12-19T23:52:12.370Z",
  "source": "https://www.kamzasnehem.cz/bezky",
  "comments": [
+  {
+   "pid": "105738",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105738",
+   "au": "Radek96",
+   "d": "2026-12-19T23:31",
+   "t": "Jezdím večer nebo velmi brzo ráno na Jizerku a viděl jsem z pá/so večer na parkovišti nad Polubným auta, takže by mohlo být. Ale když si přivstanete, najdete např. i místo v Polubném okolo kostel nebo na Jizerce a trať Jizerka-Vs-Polubný je projetá rolbou. (Odpověď na dotaz uživatele Dan z 19.12.: Je prosím otevřené parkoviště na Vaclavíkově studánce? Nebyl jste dnes někdo? Díky moc za odpověď.)",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
+  {
+   "pid": "105737",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105737",
+   "au": "Radek96",
+   "d": "2026-12-19T22:52",
+   "t": "Od Souš klasika/skate za mě velmi dobré, z Vs také, ale méněkrát projeté rolbou / lyžníky, takže to nebude tak pevné jako na hlavních tratích. (Odpověď na dotaz uživatele Roland z 19.12.: Nejel dnes nekdo od Souse nebo od Vaclavikovy studanky? Jake jsou podminky? Bude to zitra rano dobry na skate? dik moc)",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
+  {
+   "pid": "105736",
+   "src": "kzs",
+   "r": "kru",
+   "a": "Východní Krušné hory",
+   "u": "krusne-hory/lesna-kliny-bournak-telnice#post105736",
+   "au": "fotbalik",
+   "d": "2026-12-19T21:08",
+   "t": "Dnes opět na Dlouhé Louce, ani nemá cenu jezdit někam jinam... Tepleji než včera - inverze, nad mlhou a přes poledne dokonce i chvílemi sluníčko. Ze stromů pršela námraza, a to i do stop. Vyzkoušel jsem většinu, dopoledne stopy tvrdé a rychlé, po poledni trošinku povolovaly. Po silnici z většiny velice dobré, občasný led či malý flíček asfaltu se dá v pohodě objet, cesta je široká. Na Patvinách asi dvě místa, kde trochu prosvítá tráva, ale bez…",
+   "c": [
+    13.73,
+    50.71
+   ]
+  },
   {
    "pid": "105733",
    "src": "kzs",
@@ -168,6 +210,21 @@
    "c": [
     16.38,
     50.3
+   ]
+  },
+  {
+   "pid": "jops-853",
+   "src": "jops",
+   "ofi": 1,
+   "r": "jiz",
+   "a": "I na neděli upraví naše rolby pro vás trasy Jizerské magistrály!",
+   "u": "https://www.jizerskaops.cz/zimni-info/aktualni-uprava-stop/i-na-nedeli-upravi-nase-rolby-pro-vas-trasy-jizerske-magistraly-853cs.html",
+   "au": "Jizerská o.p.s.",
+   "d": "2026-12-19T12:00",
+   "t": "Nezapomeňte, že pořád běží dvacítková sobota a přispět na úpravu tratí můžete i vy! Magentová stopa z Bedřichova:Bedřichov, stadion – Nová Louka – Hřebínek – Bílé buky – Kristiánov – Nová Louka - Bedřichov, stadion Z Bedřichova:Stadion - Nová Louka – Hřebínek - Krásná Máří – Knajpa – Smědava – Soušská silnice – Souš – Mariánská hora - Smědava – Hraniční – Promenádní – Jizerka – Knížecí – Knajpa – Rozmezí – Kristiánov – Nová Louka – Bedřichov…",
+   "c": [
+    15.2,
+    50.8
    ]
   },
   {
@@ -1386,20 +1443,6 @@
    ]
   },
   {
-   "pid": "105578",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105578",
-   "au": "Aleš",
-   "d": "2026-12-13T20:49",
-   "t": "Jen drobná reakce na Pierra: \"K tomu se váže pár poznámek – nemělo by platit, že v bruslícím pásu se přednostně uskromní lyžař jedoucí dolů?\" Myslím, že základním kriteriem je bezpečnost. Proto se vždy tradovalo, že jedoucí z kopce má přednost. Pokud je kopec mírný a sjíždějící je v pohodě, je fajn, když uhne on a uleví tím stoupačům. (Nejhorší jsou ti, co koukají do země a pak nevíte, kam vám v úleku skočí...)",
-   "c": [
-    15.22,
-    50.81
-   ]
-  },
-  {
    "pid": "105576",
    "src": "kzs",
    "r": "orl",
@@ -1414,20 +1457,6 @@
    ]
   },
   {
-   "pid": "105575",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105575",
-   "au": "Libor1968",
-   "d": "2026-12-13T19:19",
-   "t": "Dnes v poledne ze Souše. Cesta od Černé říčky sice prohrnutá, ale hodně klouzavá. Bylo by v zájmu všech, co se těšíme, aby jsme už byli ve stopě, kdyby řidiči, kteří nemají k dispozici pohon všech kol, nasazovali dole řetězy. Parkoviště téměř zaplněné. Celé odpoledne připadávalo, tak úprava byla pod novou vrstvou sněhu. Jel jsem na cestu pod Černým vrchem, chtěl jsem dál k Václavíkově studánce, ale tam je to úplně zasypané. Tak uvidíme, co…",
-   "c": [
-    15.22,
-    50.81
-   ]
-  },
-  {
    "pid": "105573",
    "src": "kzs",
    "r": "sum",
@@ -1439,20 +1468,6 @@
    "c": [
     13.58,
     49.02
-   ]
-  },
-  {
-   "pid": "105572",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105572",
-   "au": "Pierre",
-   "d": "2026-12-13T18:51",
-   "t": "Dnes to bylo v Jizerkách krásné, bílé, Bedřichov-Máří-Čihadlo-Kristiánov-Bedřichov, na skate po poledni už trochu moc nového a stále přibývajícího, mokrého sněhu (ale díky za tu nadílku, snad přečká, alespoň částečně, blížící se teplejší týden). Stopa byla překvapivě docela rychlá. Lidí nemálo a není divu.. K tomu se váže pár poznámek – nemělo by platit, že v bruslícím pásu se přednostně uskromní lyžař jedoucí dolů? To jsem se několikrát (pod…",
-   "c": [
-    15.22,
-    50.81
    ]
   },
   {
