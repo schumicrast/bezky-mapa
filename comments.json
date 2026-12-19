@@ -1,7 +1,67 @@
 {
- "updated": "2026-12-19T00:28:51.240Z",
+ "updated": "2026-12-19T09:09:48.233Z",
  "source": "https://www.kamzasnehem.cz/bezky",
  "comments": [
+  {
+   "pid": "bs-21539",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Železnorudsko",
+   "u": "https://bilastopa.cz/cs/zeleznorudsko-793/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-19T09:10",
+   "t": "Sobota 19. 12. 2026 je zataženo, teploty v 9:00 hod. jsou v rozmezí 0,5°C v Žel. Rudě a 5°C na vrcholu Špičáku. V oblasti leží 10–25 cm sněhu. Podrobnosti 19.12.2026",
+   "c": [
+    13.5,
+    49.02
+   ]
+  },
+  {
+   "pid": "bs-21535",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Kvildsko",
+   "u": "https://bilastopa.cz/cs/kvildsko-688/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-19T08:14",
+   "t": "Sobota 19. 12. 2026, 8:15 hod. Na Kvildě je zataženo, teplota -4°C. Celková výška sněhové pokrývky okolo 20 cm. V úterý dopoledne byly strojově upraveny trasy: Kvilda – Prameny Vltavy – pod Černou horou – Stráž – Bučina + signálka (první polovina cesty na Bučinu a signálka jsou upraveny i na bruslení). Na Bučině trasy navazují na upravené trasy do Finsterau a na Knížecí Pláně. Kvilda – Filipova Huť (pod Březovou horu), Tetřeví a spojka pod…",
+   "c": [
+    13.58,
+    49.02
+   ]
+  },
+  {
+   "pid": "bs-21533",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Aktuálně ze Zadova, Churáňova a Nových Hutí",
+   "u": "https://bilastopa.cz/cs/aktualne-ze-zadova-churanova-a-novych-huti-265/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-19T08:13",
+   "t": "Sobota 19. 12. 2026, 8.10 hod. Na Zadově – Churáňově je oblačno, 3 °C, výška okolního sněhu: do 33 cm, nového: 0 cm, výška sněhu v lyžařských stopách: 10 – 20 cm. 18. 12. byla provedena úprava těchto lyžařských tras: Zadov (U Lenců) – Pláně– s odbočkou ke skok. můstku. Zde je směrem od Zadova po levé straně (od Plání po pravé), vytvořen pruh pouze pro pěší, Churáňov – Pod churáňovským vrchem (kolem Polce) – U Mezilesní slati – Zlatá Studna –…",
+   "c": [
+    13.5,
+    49.02
+   ]
+  },
+  {
+   "pid": "bs-21531",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Horská Kvilda",
+   "u": "https://bilastopa.cz/cs/horska-kvilda-235/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-19T07:50",
+   "t": "Sobota 19.12., 8:00 hod. Na Horské Kvildě je dnes oblačno, teplota – 6°C, výška sněhu 25 cm. Ve středu večer byly upraveny trasy: Horská Kvilda – Kvilda Horská Kvilda – Danielova cesta – Zhůří – Horská Kvilda (část trasy od Bileho potoka kolem Zhůřské slati je v horšim stavu, pouze slabá vrstva ledu – cca 300m) Horská Kvilda – Filipova Huť + okruhy ny loukách Stopy jsou upravovány v širokém profilu, jsou vhodné i k bruslení. Prosíme o…",
+   "c": [
+    13.5,
+    49.02
+   ]
+  },
   {
    "pid": "105717",
    "src": "kzs",
@@ -2213,36 +2273,6 @@
    ]
   },
   {
-   "pid": "bs-21367",
-   "src": "bs",
-   "ofi": 1,
-   "r": "sum",
-   "a": "Kvildsko",
-   "u": "https://bilastopa.cz/cs/kvildsko-673/",
-   "au": "Bílá stopa Šumava",
-   "d": "2026-12-04T08:05",
-   "t": "Pátek 4. 12. 2026, 8:10 hod. Na Kvildě je zataženo, teplota +1°C, nesouvislá sněhová pokrývka.",
-   "c": [
-    13.58,
-    49.02
-   ]
-  },
-  {
-   "pid": "bs-21365",
-   "src": "bs",
-   "ofi": 1,
-   "r": "sum",
-   "a": "Kvildsko",
-   "u": "https://bilastopa.cz/cs/kvildsko-672/",
-   "au": "Bílá stopa Šumava",
-   "d": "2026-12-03T08:09",
-   "t": "Čtvrtek 3. 12. 2026, 8:10 hod. Na Kvildě je jasno, teplota -9°C, výška sněhové pokrývky kolem 2 cm.",
-   "c": [
-    13.58,
-    49.02
-   ]
-  },
-  {
    "pid": "105234",
    "r": "jes",
    "a": "Hrubý Jeseník",
@@ -2384,34 +2414,6 @@
     17.33,
     50.04
    ]
-  },
-  {
-   "pid": "105144",
-   "r": "sum",
-   "a": "Šumavské podhůří",
-   "u": "sumava/kasperske-hory-prachatice-blansky-les#post105144",
-   "au": "Kacenicka",
-   "d": "2026-11-29T13:43",
-   "t": "Přímo v Krumlově se dá na běžky v Jelence, zahrada pod Zámkem. Na kameňačky fajn. Nahoře ve Vyšném to bude i na kvalitnější vybavení.",
-   "c": [
-    13.5,
-    49.02
-   ],
-   "src": "kzs"
-  },
-  {
-   "pid": "105107",
-   "r": "sum",
-   "a": "Šumavské podhůří",
-   "u": "sumava/kasperske-hory-prachatice-blansky-les#post105107",
-   "au": "Tomáš",
-   "d": "2026-11-28T07:49",
-   "t": "Mříčí - Křemže - hřbitov - Vackův mlýn - Stupenské jednoty - Chmelná Hezké první svezení na horších lyžích. Sněhu asi 10-15 cm, čerstvého, ale nelepil se. Celá trasa sjízdná, na trávě výborně, přes pole to trochu drhlo. Problematické místo je u Vackova mlýna, kde jde cesta přes brod. Podařilo se ho ale přejít suchou nohou. Celkově velmi pěkné.",
-   "c": [
-    13.5,
-    49.02
-   ],
-   "src": "kzs"
   }
  ]
 }
