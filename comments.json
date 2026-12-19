@@ -1,7 +1,91 @@
 {
- "updated": "2026-12-19T14:59:04.810Z",
+ "updated": "2026-12-19T19:06:48.705Z",
  "source": "https://www.kamzasnehem.cz/bezky",
  "comments": [
+  {
+   "pid": "105733",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105733",
+   "au": "Lasse",
+   "d": "2026-12-19T18:52",
+   "t": "Z Polubného po Knížecí cestě a pod Černým vrchem na Smědavu. S rostoucí výškou byla i kvalita sněhu stále lepší. Na této části cesty jelo docela málo lidí na takto hezky zasněženou sobotu, na Smědavě a dál naopak bylo velmi živo. Zpět ze Smědavy kolem Kiosku a rašeliniště na Jizerku a přes Martinské údolí do Kořenova. Všude bez problémů sjízdné a upravené trasy, sníh téměř nebyl rozbředlý, ale ani nadměrně ledový, ke konci trochu přituhoval.…",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
+  {
+   "pid": "105731",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Liberec, Jablonec a okolí",
+   "u": "jizerske-hory/jested-liberec-jablonec#post105731",
+   "au": "Raf",
+   "d": "2026-12-19T18:39",
+   "t": "Pořád výborné - ač 5 stupňů, skate vše upravené, na klasiku ve stopách občas krtinec",
+   "c": [
+    15.25,
+    50.82
+   ]
+  },
+  {
+   "pid": "105730",
+   "src": "kzs",
+   "r": "krk",
+   "a": "Západní Krkonoše - Harrachov, Rokytnice",
+   "u": "krkonose/harrachov-rokytnice#post105730",
+   "au": "Martin Sajal",
+   "d": "2026-12-19T18:22",
+   "t": "Okruh z Harrachova přes závodní tratě na Čerťák, dál přes Ručičky a Kládovku a podél Mumlavy zpátky byl velmi pěkný. Sněhu je tu z minulého víkendu dostatek a tratě jsou upravené. Podmínky mají místy kvůli odtávání znaky jarního lyžování, ale celkově je to paráda. Ze závodních okruhů má stopu na klasiku jen ten spodní, ostatní jsou uválcované na hladko. Stoupání na Čerťák už stopu má. Vyplatí se z ní vyskočit u největší skály těsně u cesty, kde…",
+   "c": [
+    15.45,
+    50.76
+   ]
+  },
+  {
+   "pid": "105729",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105729",
+   "au": "Tomáš Hnátek",
+   "d": "2026-12-19T17:45",
+   "t": "S dcerou 9let od Kralovky pres Prezidentskou chatu, pak po zelené kousek lesem k Blatnému rybníku na Šámalku a zpet....na první svezení dobrý, sněhu dost, misty namrzlé, misty měkké..., lidí málo ......uvidíme jestli to vydrží...predpoved úplně příznivá neni",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
+  {
+   "pid": "105728",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105728",
+   "au": "Soldado",
+   "d": "2026-12-19T16:39",
+   "t": "Nešli jste prosím dnes po o černé Swix rukavice na Maliníku? Chybí mě...skol",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
+  {
+   "pid": "105725",
+   "src": "kzs",
+   "r": "kru",
+   "a": "Východní Krušné hory",
+   "u": "krusne-hory/lesna-kliny-bournak-telnice#post105725",
+   "au": "Lara",
+   "d": "2026-12-19T16:01",
+   "t": "Dnes to bylo, za mě, nejlepší. Odpoledne z DL Flájský okruh s odbočkou na Jihobřežní. Z této trasy je nejhorší část dole podél přehrady… šutry, led, místa úplně bez zimního pokrytí… poměrně v rozsáhlém úseku. Jihobřežní od zatáčky, kdy je vidět hráz až k silnici, byla luxus. Téměř neposkvrněno ostatními lyžníky. Podél obory nahoru také pěkná trasa, pouze se třemi kritickými místy, která se dala objet. Přestože cesta autem na DL byla v husté…",
+   "c": [
+    13.73,
+    50.71
+   ]
+  },
   {
    "pid": "105724",
    "src": "kzs",
@@ -1372,34 +1456,6 @@
    ]
   },
   {
-   "pid": "105571",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Liberec, Jablonec a okolí",
-   "u": "jizerske-hory/jested-liberec-jablonec#post105571",
-   "au": "Jen",
-   "d": "2026-12-13T18:48",
-   "t": "Penčínská magistrála - od Křížku, nahoru k Čížkovicím, sněhu habakuk, pán bojoval se skutrem a snažil se o úpravu. Klobouk dolů. Jen na klasiku, skate šel po souběžné silnici.",
-   "c": [
-    15.25,
-    50.82
-   ]
-  },
-  {
-   "pid": "105570",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Liberec, Jablonec a okolí",
-   "u": "jizerske-hory/jested-liberec-jablonec#post105570",
-   "au": "Jen",
-   "d": "2026-12-13T18:26",
-   "t": "Nádhera na Zásadských okruzích, tentokrát z Držkova. Krásně uválcováno, široké, pohádková krása na stromech. A navíc najetá stopa jak obrazec v Nazca - je to kolibřík nebo mamut?",
-   "c": [
-    15.25,
-    50.82
-   ]
-  },
-  {
    "pid": "105569",
    "src": "kzs",
    "r": "kru",
@@ -1411,20 +1467,6 @@
    "c": [
     13.73,
     50.71
-   ]
-  },
-  {
-   "pid": "105561",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105561",
-   "au": "Honza 1949",
-   "d": "2026-12-13T15:39",
-   "t": "Nová sněhová nadílka je i v Jizerkách. Napadlo do oběda cca 25cm nového sněhu a další stále padá. Na Smědavě ve 12hod jen -2°,a chumelilo. Parkoviště zaplněné na 50%.Hospoda bude otevřená jen od pátku do neděle. Silnice na Smědavu je upluhovaná,autobus ve všední den jezdí jen 2x denně, o víkendu často. Jel jsem po Jizerské silnici ,která není upravená ke kiosku dále po upravených,ale zasněžených tratích,po Promenádní, Jezdecké a po cestě pod…",
-   "c": [
-    15.22,
-    50.81
    ]
   },
   {
@@ -1467,21 +1509,6 @@
    "c": [
     13.73,
     50.71
-   ]
-  },
-  {
-   "pid": "jops-833",
-   "src": "jops",
-   "ofi": 1,
-   "r": "jiz",
-   "a": "V pondělí ráno budou upraveny tratě Jizerské magistrály!",
-   "u": "https://www.jizerskaops.cz/zimni-info/aktualni-uprava-stop/v-pondeli-rano-budou-upraveny-trate-jizerske-magistraly-833cs.html",
-   "au": "Jizerská o.p.s.",
-   "d": "2026-12-13T12:00",
-   "t": "Nezapomeňte, že bez vaší podpory by úprava nebyla možná a budeme rádi za každý váš příspěvek. Magentová stopa z Bedřichova:Bedřichov, stadion – Nová Louka – Hřebínek – Bílé buky – Kristiánov – Nová Louka - Bedřichov, stadion Z Bedřichova:Stadion - Nová Louka – Hřebínek - Krásná Máří – Knajpa – Smědava – Soušská silnice – Souš – Mariánská hora - Smědava – Hraniční – Promenádní – Jizerka – Knížecí – Knajpa – Rozmezí – Kristiánov – Nová Louka –…",
-   "c": [
-    15.2,
-    50.8
    ]
   },
   {
