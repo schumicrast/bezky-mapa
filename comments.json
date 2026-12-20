@@ -1,7 +1,91 @@
 {
- "updated": "2026-12-20T17:19:16.278Z",
+ "updated": "2026-12-20T21:34:42.554Z",
  "source": "https://www.kamzasnehem.cz/bezky",
  "comments": [
+  {
+   "pid": "105757",
+   "src": "kzs",
+   "r": "sum",
+   "a": "Modravsko a Srní",
+   "u": "sumava/modrava-srni#post105757",
+   "au": "Jana",
+   "d": "2026-12-20T21:38",
+   "t": "Vcera a dnes na Modrave. Udoli Roklanskehio potoka na zacatku 2 km rozslapane od lidi, stopa rozbita. Dnes na Breznik neni cerstve projete a na skejtech nejde jet vubec, stopa pry je uzka, ale jezdi se takto v Jizerkach i na Novomestsku. Cesta od rozcesti pod Breznikem na Filipovu hut neni na skejty projeta take, klasika nic moc. Parkoviste na Modrave vcera i dnes plne aut, ale rolba jela naposledy v patek? Takovato starost od bezkare, kdyz…",
+   "c": [
+    13.49,
+    49.02
+   ]
+  },
+  {
+   "pid": "105756",
+   "src": "kzs",
+   "r": "kru",
+   "a": "Východní Krušné hory",
+   "u": "krusne-hory/lesna-kliny-bournak-telnice#post105756",
+   "au": "fotbalik",
+   "d": "2026-12-20T21:06",
+   "t": "Moldava-Oldřiš-Pastviny-Vilejšov-Dlouhá Louka. Mlha hustší než u Rákosníčka a do toho silný vítr. Asi ani v noci nemrzlo, stopy už nebyly tak pevné jako včera. Oldřiš nejlepší, Pastviny též fajn. Pěkné úseky jsou i na silnici do Vilejšova, dál k Žebráckému rohu slabší. Obecně zhoršení oproti včerejšku: kde na silnici byl včera led, nyní se držela voda, přibylo pár vytátých fleků a také zpomalovač v podobě jehličí. Večer začalo zase pršet...",
+   "c": [
+    13.73,
+    50.71
+   ]
+  },
+  {
+   "pid": "105755",
+   "src": "kzs",
+   "r": "sum",
+   "a": "Centrální Šumava - Zadov, Kvilda",
+   "u": "sumava/zadov-kvilda#post105755",
+   "au": "Redakce - Martin Sajal",
+   "d": "2026-12-20T20:42",
+   "t": "Na Kvildě ráno mínus 5 stupňů, přes den až plus 5. Sníh, který napadl začátkem týdne, pomalu odtává, ale pořád je ho celkem dost. Pár záběrů na upravené tratě a rozhovorů s běžkaři z Událostí ČT zde https://www.ceskatelevize.cz/porady/1097181328-udalosti/226411000101220/cast/1226966/, od času cca 1:35",
+   "c": [
+    13.58,
+    49.02
+   ]
+  },
+  {
+   "pid": "105754",
+   "src": "kzs",
+   "r": "sum",
+   "a": "Modravsko a Srní",
+   "u": "sumava/modrava-srni#post105754",
+   "au": "Mirek",
+   "d": "2026-12-20T20:13",
+   "t": "Podle GPS záznamů na zimní Mapy.cz proběhla první ! letošní úprava stop 18.12. Sněhu dostatek, ale terén je po první úpravě měkký. Na klasiku zatím slušné, skate hrůza, navíc jsme zjistili, že se skatovat na Modravsku nesmí, i když je šířka cest a stop stejná, jako na spoustě cest v Jizerkách, kde souběh obou stylů roky dobře funguje. Tak jsme Modravsko opět po 3 letech zkusili a šupky dupky příště zase zpět do Jizerek.",
+   "c": [
+    13.49,
+    49.02
+   ]
+  },
+  {
+   "pid": "105753",
+   "src": "kzs",
+   "r": "krk",
+   "a": "Úpa a Rýchory",
+   "u": "krkonose/upa-rychory#post105753",
+   "au": "Standa Sv.",
+   "d": "2026-12-20T19:54",
+   "t": "Haida - Horni Mala Upa (az k Chate Moravanka). Kolem Haidy tvrdsi snih, v useku prevazne strojove upravena stopa, snehu nekdy jiz nedostatek - vystupujici kameny,nejaka ta prekazka, jehlici (foto 1,2,3).Spise pro starsi lyze.Horni Mala Upa nicmene super, snehu dostatek, vse strojove upraveno, na klasiku i brusleni.Otazkou je,jak dlouho to vydrzi,dost se oteplilo, maji prijit nasledujici dny i nejake deste..",
+   "c": [
+    15.83,
+    50.7
+   ]
+  },
+  {
+   "pid": "105751",
+   "src": "kzs",
+   "r": "krk",
+   "a": "Západní Krkonoše - Harrachov, Rokytnice",
+   "u": "krkonose/harrachov-rokytnice#post105751",
+   "au": "Martin Sajal",
+   "d": "2026-12-20T18:40",
+   "t": "Z hřebenu mezi Čertovou horou a Ručičkami je to do Rokytnice určitě lepší ze Studenova než po té druhé upravované trase, která vychází blíž k Ručičkám. Na trase od Studenova je sněhu dost a je v pohodě sjízdná, i když nové lyže bych tam asi netahal. Ta druhá cesta je špinavější a v prudším sjezdu je jeden úsek, kde je flek bez sněhu a musí se objíždět. Stopa na klasiku není ani na jedné. Pro lidi ubytované v Rokytnici to je ale pořád na lyžích,…",
+   "c": [
+    15.45,
+    50.76
+   ]
+  },
   {
    "pid": "105750",
    "src": "kzs",
@@ -1944,21 +2028,6 @@
    ]
   },
   {
-   "pid": "bs-21407",
-   "src": "bs",
-   "ofi": 1,
-   "r": "sum",
-   "a": "Kvildsko",
-   "u": "https://bilastopa.cz/cs/kvildsko-680/",
-   "au": "Bílá stopa Šumava",
-   "d": "2026-12-11T08:08",
-   "t": "Pátek, 11. 12. 2026, 8:05 hod. Na Kvildě je zataženo, teplota -3°C, sněhová pokrývka 10 cm. Pokud budou podmínky k tomu vhodné a nezhorší se, je plánováno provedení úprav běžeckých stop v sobotu 12. prosince. Úprava proběhne minimálně finišérem, a to v rozsahu: Pramenská na Černou horu, od Černé hory přes Stráž na Bučinu.",
-   "c": [
-    13.58,
-    49.02
-   ]
-  },
-  {
    "pid": "105454",
    "src": "kzs",
    "r": "orl",
@@ -2015,21 +2084,6 @@
    ]
   },
   {
-   "pid": "bs-21405",
-   "src": "bs",
-   "ofi": 1,
-   "r": "sum",
-   "a": "Kvildsko",
-   "u": "https://bilastopa.cz/cs/kvildsko-679/",
-   "au": "Bílá stopa Šumava",
-   "d": "2026-12-10T08:24",
-   "t": "Čtvrtek 10. 12. 2026, 8:25 hod. Na Kvildě je zataženo, jemně sněží, teplota 0°C. Sněhová pokrývka okolo 10 cm, připadlo 7 cm.",
-   "c": [
-    13.58,
-    49.02
-   ]
-  },
-  {
    "pid": "105426",
    "r": "jes",
    "a": "Rychlebské hory",
@@ -2060,21 +2114,6 @@
    "c": [
     12.92,
     50.41
-   ]
-  },
-  {
-   "pid": "bs-21378",
-   "src": "bs",
-   "ofi": 1,
-   "r": "sum",
-   "a": "Kvildsko",
-   "u": "https://bilastopa.cz/cs/kvildsko-678/",
-   "au": "Bílá stopa Šumava",
-   "d": "2026-12-09T08:02",
-   "t": "Středa, 9. 12. 2026, 8:00 hod. Na Kvildě je zataženo, sněží, teplota -3°C. Čerstvá sněhová pokrývka okolo 3 cm je místy nesouvislá.",
-   "c": [
-    13.58,
-    49.02
    ]
   },
   {
