@@ -1,7 +1,91 @@
 {
- "updated": "2026-12-20T12:09:36.719Z",
+ "updated": "2026-12-20T17:19:16.278Z",
  "source": "https://www.kamzasnehem.cz/bezky",
  "comments": [
+  {
+   "pid": "105750",
+   "src": "kzs",
+   "r": "kru",
+   "a": "Východní Krušné hory",
+   "u": "krusne-hory/lesna-kliny-bournak-telnice#post105750",
+   "au": "Míla Š.",
+   "d": "2026-12-20T16:37",
+   "t": "Dnes jsem vyrazil na úsek Vitiška-Cínovec, protože mě navnadilo, že to rolba projela včera večer. Až na místě jsem zjistil, že to rozhodně není záruka dobrých sněhových podmínek. Asi v 1/3 od Vitišky je úsek, kde je z 95% čistý asfalt a vede po straně jen 1 už dost unavená stopa (takže trochu čekání, když někdo jede v protisměru). Do večera nejpozději zítra se ta stopa prodře a pak bude potřeba přenášet. Kvůli tomu jsem pak už bruslil jen mezi…",
+   "c": [
+    13.73,
+    50.71
+   ]
+  },
+  {
+   "pid": "105749",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105749",
+   "au": "Honza 1949",
+   "d": "2026-12-20T15:03",
+   "t": "Na Smědavě ve 12hod +6°,zataženo. Hospoda bude otevřená až od 26.12. Jel jsem po Jizerské silnici ke kiosku na Promenádní a dále k Pešákovně.Od kiosku k Pešákovně je sice stopa po úpravě, ale je nepravidelná a měkčí. Od Pánského domu po Jezdecké okolo bunkru ke Knížecí. Jezdecká je špinavá ve spodní části, jinak stále dobrá i sjezd ke Knížecí. Knížecí oproti včerejšku je horší, měkčí a nepravidelná. Nejlepší je cesta pod Černým vrchem zpět na…",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
+  {
+   "pid": "105748",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105748",
+   "au": "Roland",
+   "d": "2026-12-20T14:56",
+   "t": "Rano ze Souse naprosto super, tvrde zmrzle. Z Kristianova na Rozmezi mokry tezsi snih. Kolem poledne Sous mekci, ale krasne svezeni.",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
+  {
+   "pid": "105747",
+   "src": "kzs",
+   "r": "orl",
+   "a": "Hřeben Orlických Hor",
+   "u": "orlicke-hory/destne-v-orlickych-horach#post105747",
+   "au": "Lena",
+   "d": "2026-12-20T14:26",
+   "t": "Sjezd z Masarykovy chaty, Šerlich, na Bělou, Černý kříž. Ze začátku hodně jehličí, led a kluzké. Od Černý kříž do Deštné parádní sjezd, sněhu dost. Jen místy taje.",
+   "c": [
+    16.38,
+    50.3
+   ]
+  },
+  {
+   "pid": "105746",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105746",
+   "au": "Mandarinka",
+   "d": "2026-12-20T14:13",
+   "t": "Dnes stadion, Hřebínek, Žďárek, Knajpa a zpět + panelka. Okolo Máří se sice přenáší, ale dál je to už v pohodě, nahoře zatím krásné 🙏 a panelka taky v pohodě. Zpátky z Hřebínku už změklé a davy lidí 😉",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
+  {
+   "pid": "105745",
+   "src": "kzs",
+   "r": "jes",
+   "a": "Hrubý Jeseník",
+   "u": "jeseniky/hruby-jesenik#post105745",
+   "au": "Čundra",
+   "d": "2026-12-20T13:33",
+   "t": "Na Nové Vsi kolem 0 C . Sníh zmrzly od Mravencovky pravá i levá cesta na Alfredku v pohodě. Restaurace na Nové Vsi do 27.12.26 zavřená .",
+   "c": [
+    17.22,
+    50.08
+   ]
+  },
   {
    "pid": "105743",
    "src": "kzs",
@@ -1373,34 +1457,6 @@
    ]
   },
   {
-   "pid": "105601",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105601",
-   "au": "Lele",
-   "d": "2026-12-14T17:33",
-   "t": "Pozor z Martinskeho udoli kus za zeleznicnim mostem jsou popaane stromy a proto je to bez upravy.Uprava pouze k mostu.Nedoporucuji tudy zatim jezdit,je to dal o sundavani lyzi a popojeti par desitek metru a znova zouvat.Snad to bude odstraneno.",
-   "c": [
-    15.22,
-    50.81
-   ]
-  },
-  {
-   "pid": "105600",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105600",
-   "au": "Honza 1949",
-   "d": "2026-12-14T17:33",
-   "t": "Včera jsme byli na otočku na suprovým koncertě Bryan Adams v Praze v O2 aréně, tak jsme přijeli až ve 13hod na Smědavu. Dnes zatím nejlepší lyžování v této sezóně. Díky OPS za třetí úpravu v řadě. Velký rozdíl oproti stavu o víkendu.Třetí úprava již dala pevné tratě s kvalitní stopou na klasiku.Stopy bezvadně klouzaly a nebylo co jim vytknout. Na Smědavě-4°, oblačno.Na parkovišti jen 10% obsazenost,lyžníků na trati jen pár. Jeli jsme ze Smědavy…",
-   "c": [
-    15.22,
-    50.81
-   ]
-  },
-  {
    "pid": "105597",
    "src": "kzs",
    "r": "krk",
@@ -1441,20 +1497,6 @@
    "c": [
     13.5,
     49.02
-   ]
-  },
-  {
-   "pid": "105589",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105589",
-   "au": "Karel",
-   "d": "2026-12-14T10:04",
-   "t": "Vnímám to jako Aleš. Přednost ten co jede seshora a když je v poho! tak samozřejmě uhýbá též.",
-   "c": [
-    15.22,
-    50.81
    ]
   },
   {
