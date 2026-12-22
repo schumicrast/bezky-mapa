@@ -1,7 +1,63 @@
 {
- "updated": "2026-12-22T16:43:51.936Z",
+ "updated": "2026-12-22T23:02:35.145Z",
  "source": "https://www.kamzasnehem.cz/bezky",
  "comments": [
+  {
+   "pid": "105799",
+   "src": "kzs",
+   "r": "sum",
+   "a": "Lipno",
+   "u": "sumava/lipno#post105799",
+   "au": "Zykyc",
+   "d": "2026-12-22T22:00",
+   "t": "Schöneben - podminky jsou veskrze dobre, brusleni nemelo chybu. Upraveno je cca 15km. Ze stadionu po loukach 100% vcetne maleho okruhu smer Hochficht - nicmene az na Hochficht upraveno neni, upravena cesta Vas brzy vrati na stadion. Smer Moldaublick z prava super az k Moldaublick. Sjezd na zpet na stadion prudsim kopcem obcas kaminky (je tam cedule, ktera na ne primo upozornuje). Celkove lze rozhodne doporucit, zitra jedem znovu. Pokud nechcete…",
+   "c": [
+    13.5,
+    49.02
+   ]
+  },
+  {
+   "pid": "105798",
+   "src": "kzs",
+   "r": "jes",
+   "a": "Rychlebské hory",
+   "u": "jeseniky/rychlebske-hory#post105798",
+   "au": "Petr Michal",
+   "d": "2026-12-22T21:52",
+   "t": "Z Petříkova po Cervené na C. Boudu celé na lyžích, magistrála krásně sjízdná až na paprsek (i na skate ) ale mokré a boří se, po hranici na Bousek a Smrk těžce podmáčené rozdupané spíš oranica. Sjezd od Císařské boudy po Černý potok v pohodě pak už ledovka ze šutrama. Celkem najeto 22 km, docela to šlo zítra už to podle mě bude na prd",
+   "c": [
+    17.03,
+    50.19
+   ]
+  },
+  {
+   "pid": "105797",
+   "src": "kzs",
+   "r": "kru",
+   "a": "Východní Krušné hory",
+   "u": "krusne-hory/lesna-kliny-bournak-telnice#post105797",
+   "au": "fotbalik",
+   "d": "2026-12-22T21:17",
+   "t": "Další den inverze. Odpoledne až podvečer na Dlouhé Louce. Stopy zmrzlé, místy až ledovaté, ale stále ještě slušně sjízdné. Občas nutné vyhýbání, ale nesundaval jsem. Sotva 10 km a žádný sportovní výkon, důležitější bylo zmizet z té nekončící depresivní mlhy.",
+   "c": [
+    13.73,
+    50.71
+   ]
+  },
+  {
+   "pid": "105796",
+   "src": "kzs",
+   "r": "kru",
+   "a": "Východní Krušné hory",
+   "u": "krusne-hory/lesna-kliny-bournak-telnice#post105796",
+   "au": "Pepe",
+   "d": "2026-12-22T17:59",
+   "t": "Dnes ježdění nad očekávání! Klasikou až na Žebrácký roh, zpět kolem Nad Křížkem a směrem k větrníkům. 90% super podmínky na klasiku. Občas nějaké vyhýbání. Lyže jsem sundaval jen u Vilejšova v lese kousek od Pod vrchem Tří pánů. Celkem 30 km klasiky. Bylo to namrzlé a krásně to jelo. Počasí paráda.",
+   "c": [
+    13.73,
+    50.71
+   ]
+  },
   {
    "pid": "105795",
    "src": "kzs",
@@ -2120,21 +2176,6 @@
    "au": "Bílá stopa Šumava",
    "d": "2026-12-12T10:37",
    "t": "Sobota 12. 12. 2026 je zataženo, teploty v 10:30 hod. jsou v rozmezí -1,2°C v Žel. Rudě a -5,6°C na vrcholu Špičáku. V oblasti leží 0–20 cm sněhu. Na Železnorudsku napadlo přes noc do 10 cm nového sněhu. Již včera byl připraven rolbou podklad v okolí Gerlovy Hutě, ráno proběhne úprava Dálnice, okruhu Pošťák, zřejmě i Polomského okruhu. Podmínky budou nejspíš dost dobré na oba způsoby běhu. 12.12.2026",
-   "c": [
-    13.5,
-    49.02
-   ]
-  },
-  {
-   "pid": "bs-21435",
-   "src": "bs",
-   "ofi": 1,
-   "r": "sum",
-   "a": "Borovoladsko a okolí",
-   "u": "https://bilastopa.cz/cs/borovoladsko-a-okoli-22/",
-   "au": "Bílá stopa Šumava",
-   "d": "2026-12-12T09:25",
-   "t": "Sobota 12.12.2026, 9:15 hodin. Zataženo . Teplota -1°C. Výška sněhové pokrývky cca 20 cm, ve vyšších polohách více. Na loukách v okolí Borových Lad je sněhu málo, od Židovské cesty jsou podmínky velmi dobré. Dnes ráno se začala upravovat trasa: Borová Lada – Židovská cesta – Bučina – 8 km Bučina – Knížecí Pláně ( přes Furik ) – 3,5 km a zpět Borová Lada – 5 km Na okruhu kolem Chalupské slatě ( Borová Lada – Šindlov – Nové Hutě – Svinná Lada –…",
    "c": [
     13.5,
     49.02
