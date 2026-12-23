@@ -1,7 +1,63 @@
 {
- "updated": "2026-12-23T13:44:07.969Z",
+ "updated": "2026-12-23T20:39:58.804Z",
  "source": "https://www.kamzasnehem.cz/bezky",
  "comments": [
+  {
+   "pid": "105828",
+   "src": "kzs",
+   "r": "jes",
+   "a": "Hrubý Jeseník",
+   "u": "jeseniky/hruby-jesenik#post105828",
+   "au": "Libor",
+   "d": "2026-12-23T18:36",
+   "t": "Co se týká dotazu na trasu Ovčárna - Švýcárna, dá se projet, ale je to premrzly firn. Místy se musí objíždět vytata místa. Zítra možná pripadne nový sníh. (Odpověď na dotaz uživatele Jana z 23.12.: Jak to tedy teď vypadá mezi ovčarnou a švycarnou?? Pojedu 26.12 a nevim co čekat 😓)",
+   "c": [
+    17.22,
+    50.08
+   ]
+  },
+  {
+   "pid": "105822",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105822",
+   "au": "Honza 1949",
+   "d": "2026-12-23T16:10",
+   "t": "Na Smědavě ve 12.30 hod +1°,zataženo,nad Jizerkama mlha.Na parkovišti pár aut. Nad Frýdlantskem dopoledne slunečno, tak jsem zvolil opět upravenou osmičku na Paličník. Stopy oproti včerejšku pro mne mnohem lepší. Trochu změkly,ale byly stále hluboké, ostré,klouzaly hezky,ale byly trochu pomalejší na všech sjezdech,což mi vyhovovalo. Ze Smědavy bylo vidět,že Paličník má ještě slunečno a to vydrželo během mé jízdy a později se i tam zatáhlo. Na…",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
+  {
+   "pid": "105820",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105820",
+   "au": "MJak",
+   "d": "2026-12-23T15:34",
+   "t": "Z Martiňáku na osmičku k Paličníku. Hlavně dole je úprava skvěle rychlá a nerozježděná. Před týdnem se tam ale odklízely popadané stromy a nepořádek z toho zůstal, místy lezou i silnější větve. S lehkým srdcem tedy doporučuji spíš na B lyže. Pod Bukovcem u pramene je na tradičním místě zaděláno na strouhu přes cestu, ale ještě se to dá objet bez překračování. Z Jizerky osmičkou k Paličníku místy není úprava úplně rovná, nebruslilo se tam úplně…",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
+  {
+   "pid": "105818",
+   "src": "kzs",
+   "r": "krk",
+   "a": "Západní Krkonoše - Harrachov, Rokytnice",
+   "u": "krkonose/harrachov-rokytnice#post105818",
+   "au": "Lenka K.",
+   "d": "2026-12-23T14:53",
+   "t": "Na harrachovských závodních tratích starší stopa, která jela dobře, občas ale zašpiněná od jehličí a bukvic. Sjezd z Janovy cesty na Pilskou cestu bez stopy a úpravy na skate. V lehce se bořícím sněhu to jelo z kopce hůře. V dolní části už byl pevný podklad a jelo to naopak rychle.",
+   "c": [
+    15.45,
+    50.76
+   ]
+  },
   {
    "pid": "105817",
    "src": "kzs",
@@ -24,7 +80,7 @@
    "u": "krusne-hory/lesna-kliny-bournak-telnice#post105816",
    "au": "Lara",
    "d": "2026-12-23T13:33",
-   "t": "Dnes vyzkoušeno z DL přes Třípanský vrch k vrtulím a zpět. Povrch zmrzlý, místy odtátý a rychlý jako prase. Při sjezdech jsem určitě měla 💀 v 👀. Dva tvrdší pády. Celkově… nebylo to hezké. Pouze slunce vylepšilo skóre. Při odjezdu byla mlha už nahoře.",
+   "t": "Dnes vyzkoušeno z DL přes Třípanský vrch k vrtulím a zpět. Povrch zmrzlý, místy odtátý a rychlý jako prase. Při sjezdech jsem určitě měla 💀 v 👀. Celkově… nebylo to hezké. Pouze slunce vylepšilo skóre. Při odjezdu byla mlha už nahoře. Na druhou stranu, kolikrát je šance běžkovat už v prosinci.",
    "c": [
     13.73,
     50.71
@@ -42,6 +98,21 @@
    "c": [
     16.38,
     50.3
+   ]
+  },
+  {
+   "pid": "jops-857",
+   "src": "jops",
+   "ofi": 1,
+   "r": "jiz",
+   "a": "V ranních hodinách na Štědrý den upravíme Jizerskou magistrálu!",
+   "u": "https://www.jizerskaops.cz/zimni-info/aktualni-uprava-stop/v-rannich-hodinach-na-stedry-den-upravime-jizerskou-magistralu-857cs.html",
+   "au": "Jizerská o.p.s.",
+   "d": "2026-12-23T12:00",
+   "t": "Za fotku z tohoto týdne děkujeme Martinovi Fifkovi! ČEZ Jizerská 50 z Bedřichova:Stadion - Šámalova chata - Kristiánov - Rozmezí - Knajpa - Kasárenská - Souška silnice - Knížecí cesta - Vlašský hřeben - U Bunkru - Jizerka, Mořina - Jizerka, Panský dům - U Bunkru - Promenádní - Smědava - Knajpa - Čihadla - Krásná Máří (pozor vytátá místa) - Hřebínek - Gregorův kříž - Závory - Pod přehradou - Vládní - Bedřichov, stadion Magentová stopa z…",
+   "c": [
+    15.2,
+    50.8
    ]
   },
   {
@@ -1251,20 +1322,6 @@
    ]
   },
   {
-   "pid": "105714",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105714",
-   "au": "Petr 1958",
-   "d": "2026-12-18T20:34",
-   "t": "Potvrzuji info Honzy 1949, jen ještě přidávám poznatek z cesty z Knajpy (v 11 hodin skoro nikdo nikde, zítra to bude pravý opak) na krásnou Máří. Postupně z ideálních podmínek se povrch trochu horšil, od Žďárku na cestě více jehličí a na Máří jako obvykle už sněhu pomálu a prosvítá hlína. V horních partiích okolo Jizery a na Mořinu ale ideální podmínky. Ale pokud nenastane silná vánoční obleva, bude ježdění do konce roku.",
-   "c": [
-    15.22,
-    50.81
-   ]
-  },
-  {
    "pid": "105713",
    "src": "kzs",
    "r": "kru",
@@ -1304,34 +1361,6 @@
    "c": [
     16.38,
     50.3
-   ]
-  },
-  {
-   "pid": "105709",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105709",
-   "au": "bobj",
-   "d": "2026-12-18T19:05",
-   "t": "Jizerka Mořina 7:40 -3st, Promenádní - střed i stopy pevné uježděné a velmi rychlé, od Kiosku na Smědavu hrbolaté - obtížně se brzdí, Soušská, Kasárenská a Stolpišská až na Ždárek všude super a opět velmi rychlé, zpět po Hraniční, Pod Černým vrchem a přes Vlašák. Okolo Cimrmana hrbolaté a tvrdé. Sluníčko nebylo tak to nikde nepovolilo.",
-   "c": [
-    15.22,
-    50.81
-   ]
-  },
-  {
-   "pid": "105708",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Jakuszyce a okolí",
-   "u": "jizerske-hory/jakuszyce#post105708",
-   "au": "Vašek",
-   "d": "2026-12-18T18:30",
-   "t": "Všechny trasy ráno upraveny. Tratě zmrzlé, tvrdé, díky úpravě krásně sjízdné a rychlé. Na klasiku výborné, na skate uprostřed hodně tvrdé a místy zledovatělé.Kolem stadionu mlha, výše už ne.",
-   "c": [
-    15.42,
-    50.815
    ]
   },
   {
