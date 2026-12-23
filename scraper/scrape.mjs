@@ -2,7 +2,8 @@
 // Podmínky webu dovolují převzetí zpráv s viditelným zdrojem a aktivním odkazem:
 // ukládáme jen zkrácený text + odkaz na originál.
 import { load } from 'cheerio';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, readdir, writeFile } from 'node:fs/promises';
+import '../places.js'; // globalThis.Places – rozpoznání míst v textu, stejné jako v mapě
 
 const BASE = 'https://www.kamzasnehem.cz/bezky/';
 const UA = `bezky-mapa/1.0 (+https://github.com/${process.env.GITHUB_REPOSITORY || 'schumicrast/bezky-mapa'})`;
@@ -23,6 +24,7 @@ const CENTERS = {
 };
 const RC = { jiz: [15.25, 50.82], krk: [15.6, 50.73], jes: [17.12, 50.12], kru: [13.73, 50.71], orl: [16.38, 50.28], sum: [13.5, 49.02] };
 const MAX_LEN = 450, KEEP_DAYS = 120, MAX_PER_REGION = 40;
+const cut = t => (t.length > MAX_LEN ? t.slice(0, MAX_LEN).replace(/\s+\S*$/, '') + '…' : t);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function parseDate(s) {
@@ -44,9 +46,8 @@ async function scrapeRegion(r, slug) {
     const id = p.attr('id').slice(4);
     const content = p.find('.post-content').first().clone();
     content.find('.post-images-gallery, script, style').remove();
-    let t = content.text().replace(/\s+/g, ' ').trim();
+    const t = content.text().replace(/\s+/g, ' ').trim();
     if (t.length < 15) return;
-    if (t.length > MAX_LEN) t = t.slice(0, MAX_LEN).replace(/\s+\S*$/, '') + '…';
     const link = p.find('.post-links a').first();
     const href = (link.attr('href') || '/bezky/' + slug).replace(/^\/bezky\//, '');
     const d = parseDate(p.find('.post-created').text());
@@ -61,7 +62,31 @@ async function scrapeRegion(r, slug) {
 
 
 const fold = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
-const cut = t => (t.length > MAX_LEN ? t.slice(0, MAX_LEN).replace(/\s+\S*$/, '') + '…' : t);
+
+// Ukládáme jen zkrácený text, trasa se ale často dočte až za zkrácením. Proto si z celého textu
+// vypíšeme rozpoznané úseky: x = [[od, do, 'místo', 'místo', …], …]
+let NAMES = null;
+async function trailNames() {
+  const gaz = [], ways = new Set(), dir = new URL('../trails/', import.meta.url);
+  for (const f of await readdir(dir, { recursive: true })) {
+    if (!f.endsWith('.json')) continue;
+    const j = JSON.parse(await readFile(new URL(f, dir), 'utf8'));
+    for (const [n, lon, lat] of j.g || []) gaz.push({ n, p: [lon, lat] });
+    for (const w of j.w || []) if (w[1]) ways.add(w[1]);
+  }
+  return { gaz, ways };
+}
+const INDEX = {};
+async function segments(r, full) {
+  if (full.length <= MAX_LEN) return undefined;
+  try {
+    NAMES ??= await trailNames();
+    const ix = INDEX[r] ??= Places.buildIndex(r, NAMES.gaz, NAMES.ways);
+    const x = Places.extract(full, ix).map(s => [s.from, s.to, ...s.pls.flatMap(p => p.list || [p.n])]);
+    return x.length ? x : undefined;
+  } catch (e) { console.error('místa: ' + e); }
+}
+async function finish(list) { for (const c of list) { c.x = await segments(c.r, c.t); c.t = cut(c.t); } return list; }
 
 // ---------- Bílá stopa Šumava: denní hlášení správce (veřejné WordPress REST API) ----------
 async function scrapeBilaStopa() {
@@ -69,7 +94,7 @@ async function scrapeBilaStopa() {
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const posts = await res.json();
   return posts.map(p => {
-    const t = cut(load(p.content?.rendered || '').root().text().replace(/\s+/g, ' ').trim());
+    const t = load(p.content?.rendered || '').root().text().replace(/\s+/g, ' ').trim();
     const area = load(p.title?.rendered || '').root().text().trim() || 'Šumava';
     const c = fold(area).startsWith('kvild') ? [13.58, 49.02] : fold(area).includes('modrav') ? [13.49, 49.02] : RC.sum;
     return { pid: 'bs-' + p.id, src: 'bs', ofi: 1, r: 'sum', a: area, u: p.link, au: 'Bílá stopa Šumava', d: String(p.date).slice(0, 16), t, c };
@@ -103,7 +128,7 @@ async function scrapeJops() {
     if (!m) continue;
     const p = n => String(n).padStart(2, '0');
     out.push({ pid: 'jops-' + it.id, src: 'jops', ofi: 1, r: 'jiz', a: it.title, u: base + it.href, au: 'Jizerská o.p.s.',
-      d: `${m[3]}-${p(m[2])}-${p(m[1])}T12:00`, t: cut(t), c: [15.20, 50.80] });
+      d: `${m[3]}-${p(m[2])}-${p(m[1])}T12:00`, t, c: [15.20, 50.80] });
   }
   return out;
 }
@@ -116,7 +141,7 @@ const byId = new Map(old.filter(c => c.pid).map(c => [c.pid, c]));
 let ok = 0;
 for (const [r, slug] of Object.entries(REGIONS)) {
   try {
-    const list = await scrapeRegion(r, slug);
+    const list = await finish(await scrapeRegion(r, slug));
     for (const c of list) byId.set(c.pid, { ...byId.get(c.pid), ...c });
     console.log(`${slug}: ${list.length} hlášení`); ok++;
   } catch (e) { console.error(String(e)); }
@@ -124,7 +149,7 @@ for (const [r, slug] of Object.entries(REGIONS)) {
 }
 for (const [name, fn] of Object.entries(EXTRA)) {
   try {
-    const list = await fn();
+    const list = await finish(await fn());
     for (const c of list) byId.set(c.pid, { ...byId.get(c.pid), ...c });
     console.log(`${name}: ${list.length} hlášení`); ok++;
   } catch (e) { console.error(name + ': ' + e); }

@@ -42,6 +42,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .cm.a2{border-left-color:var(--warm)}.ofi{background:var(--trail);color:#fff;border-radius:4px;padding:0 5px;font-size:11px;font-weight:600}.cm.a3{border-left-color:var(--old)}
 .cm .meta{font-size:12px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
 .cm p{margin:4px 0 0;font-size:14px}
+.segs{font-size:12px;font-weight:600;margin-top:4px}mark{background:light-dark(#ffe08a,#6b4e00);color:inherit;border-radius:3px;padding:0 2px}
 .cm .st{font-size:12px;color:var(--mute);margin-top:4px}
 .grp{font-size:13px;font-weight:700;margin:16px 0 6px;color:var(--mute)}
 .stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
@@ -129,6 +130,7 @@ a{color:var(--trail)}
 </div>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="places.js"></script>
 <script>
 {
 /* ---------- DATA ---------- */
@@ -237,11 +239,11 @@ function addLayers(){
  map.addLayer({id:'trails-case',type:'line',source:'trails',paint:{'line-color':'#fff','line-width':['interpolate',['linear'],['zoom'],9,1.5,14,6],'line-opacity':.8},layout:{'line-cap':'round','line-join':'round'}});
  map.addLayer({id:'trails',type:'line',source:'trails',paint:{'line-color':'#1f6fd1','line-width':['interpolate',['linear'],['zoom'],9,0.8,14,3.5]},layout:{'line-cap':'round','line-join':'round'}});
  const ccol=['match',['get','a'],1,'#d6372b',2,'#e88a1a','#8a97a3'];
- map.addLayer({id:'com',type:'line',source:'com',paint:{'line-color':ccol,'line-width':['interpolate',['linear'],['zoom'],9,3,14,9],'line-opacity':.85},layout:{'line-cap':'round','line-join':'round'}});
- map.addLayer({id:'compt',type:'circle',source:'compt',paint:{'circle-radius':['interpolate',['linear'],['zoom'],7,5,13,8],'circle-color':ccol,'circle-stroke-color':'#fff','circle-stroke-width':2}});
+ map.addLayer({id:'com',type:'line',source:'com',paint:{'line-color':ccol,'line-width':['interpolate',['linear'],['zoom'],9,3,14,9],'line-opacity':.85},layout:{'line-cap':'round','line-join':'round','line-sort-key':['-',0,['get','a']]}});
+ map.addLayer({id:'compt',type:'circle',source:'compt',layout:{'circle-sort-key':['-',0,['get','a']]},paint:{'circle-radius':['interpolate',['linear'],['zoom'],7,5,13,8],'circle-color':ccol,'circle-stroke-color':'#fff','circle-stroke-width':2}});
  map.addLayer({id:'route',type:'line',source:'route',paint:{'line-color':'#b0127f','line-width':['interpolate',['linear'],['zoom'],9,3,14,7]},layout:{'line-cap':'round','line-join':'round'}});
  applyBase();
- for(const id of ['com','compt'])map.on('click',id,e=>{if(planning)return;e.preventDefault();const ids=[...new Set(e.features.map(f=>f.properties.cid))];showComments(ids,e.lngLat)});
+ for(const id of ['com','compt'])map.on('click',id,e=>{if(planning)return;e.preventDefault();const hit=new Map();for(const {properties:{cid,s}} of e.features){if(!hit.has(cid))hit.set(cid,new Set());if(s!=null)hit.get(cid).add(s)}showComments([...hit.keys()],e.lngLat,hit)});
  map.on('click','trails',e=>{if(planning||e.defaultPrevented)return;const f=e.features[0];trailPopup(f.properties,e.lngLat)});
  for(const id of ['com','compt','trails']){map.on('mouseenter',id,()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave',id,()=>map.getCanvas().style.cursor='')}
  refreshCom();
@@ -354,46 +356,27 @@ function dijkstra(src,dst,limit=Infinity){
  return {D,P};
 }
 function path(src,dst){if(src===dst)return [src];const {D,P}=dijkstra(src,dst);if(!D.has(dst))return null;const out=[dst];let u=dst;while(u!==src){u=P.get(u);out.push(u)}return out.reverse()}
-function around(src,r=600){const {D,P}=dijkstra(src,-1,r);const segs=[];for(const [v,u] of P)if(D.get(u)<r)segs.push([u,v]);return segs}
 
 /* ---------- match comments to trail segments ---------- */
-function geocode(name,hint){
- const k=norm(name);let c=gaz.filter(g=>g.k===k);
- if(!c.length)c=gaz.filter(g=>g.k.startsWith(k)||k.startsWith(g.k)&&g.k.length>4);
- if(!c.length)c=gaz.filter(g=>g.k.includes(k));
- if(!c.length)return null;
- c.sort((a,b)=>dist(a.p,hint)-dist(b.p,hint));return dist(c[0].p,hint)<15000?c[0].p:null;
-}
-function autoNames(c){/* pro nová hlášení bez ručně zadaných míst: najdi názvy z mapy v textu */
- const t=norm(c.t),seen=new Set(),hits=[];const b=REGIONS[c.r].b;
- for(const g of gaz){if(g.k.length<5||seen.has(g.k))continue;if(g.p[1]<b[0]||g.p[1]>b[2]||g.p[0]<b[1]||g.p[0]>b[3])continue;
-  const i=t.indexOf(g.k.slice(0,Math.max(5,g.k.length-2)));if(i>=0){seen.add(g.k);hits.push([i,g.n])}}
- return hits.sort((a,b)=>a[0]-b[0]).slice(0,5).map(h=>h[1]);
-}
+/* rozpoznání míst a úseků je v places.js; c.segs = [{from,to,names,lines,at}] – úryvek textu ↔ úsek na mapě */
 function matchRegion(r){
- for(const c of COMMENTS.filter(c=>c.r===r)){
-  const names=c.w?.length?c.w:autoNames(c);
-  const pts=names.map(n=>geocode(n,c.c)).filter(Boolean);
-  const nodes=pts.map(p=>nearestNode(p)).filter(i=>i>=0);
-  c.lines=[];c.nodes=new Set();
-  const uniq=nodes.filter((v,i)=>v!==nodes[i-1]);
-  if(uniq.length>=2){
-   for(let i=1;i<uniq.length;i++){const p=path(uniq[i-1],uniq[i]);
-    if(p){const L=p.reduce((s,v,j)=>j?s+dist([G.lon[p[j-1]],G.lat[p[j-1]]],[G.lon[v],G.lat[v]]):0,0);
-     const straight=dist([G.lon[uniq[i-1]],G.lat[uniq[i-1]]],[G.lon[uniq[i]],G.lat[uniq[i]]]);
-     if(L<straight*3+3000){c.lines.push(p.map(v=>[G.lon[v],G.lat[v]]));p.forEach(v=>c.nodes.add(v));continue}}
-    for(const n of [uniq[i-1],uniq[i]])for(const [u,v] of around(n,500)){c.lines.push([[G.lon[u],G.lat[u]],[G.lon[v],G.lat[v]]]);c.nodes.add(u);c.nodes.add(v)}}
-  }else if(uniq.length===1){for(const [u,v] of around(uniq[0],700)){c.lines.push([[G.lon[u],G.lat[u]],[G.lon[v],G.lat[v]]]);c.nodes.add(u);c.nodes.add(v)}}
-  c.at=c.lines.length?c.lines[0][Math.floor(c.lines[0].length/2)]:(pts[0]||c.c);
+ for(const c of COMMENTS)if(c.r===r){
+  const m=Places.match(c,r,{G,gaz,dist});
+  c.segs=m.segs;c.lines=m.segs.flatMap(s=>s.lines);c.nodes=new Set(m.segs.flatMap(s=>[...s.nodes]));
   c.matched=c.lines.length>0;
+  /* bod hlášení: nejdelší projetá trasa, jinak první místo, které leží na stopě */
+  const len=s=>s.lines.reduce((x,l)=>x+l.length,0);
+  const best=m.segs.filter(s=>s.routed).sort((a,b)=>len(b)-len(a))[0]||m.segs.find(s=>s.lines.length)||m.segs[0];
+  c.at=best?best.at:c.c;
  }
  refreshCom();renderList();
 }
+const segList=c=>{const o=[];for(const s of c.segs||[]){const t=s.names.join(' → ');if(!o.some(x=>x===t||x.includes(t)))o.push(t)}return o.filter((t,i)=>!o.some((x,j)=>j!==i&&x!==t&&x.includes(t)))};
 function refreshCom(){
  if(!map.getSource('com'))return;
  comFeat=[];comPts=[];
  for(const c of COMMENTS){const a=ageCls(c.d);
-  if(c.lines?.length)comFeat.push({type:'Feature',properties:{cid:c.id,a},geometry:{type:'MultiLineString',coordinates:c.lines}});
+  (c.segs||[]).forEach((s,i)=>{if(s.lines.length)comFeat.push({type:'Feature',properties:{cid:c.id,a,s:i},geometry:{type:'MultiLineString',coordinates:s.lines}})});
   comPts.push({type:'Feature',properties:{cid:c.id,a},geometry:{type:'Point',coordinates:c.at||c.c}});}
  map.getSource('com').setData({type:'FeatureCollection',features:comFeat});
  map.getSource('compt').setData({type:'FeatureCollection',features:comPts});
@@ -402,18 +385,27 @@ function refreshCom(){
 /* ---------- popups ---------- */
 let pop;
 function mapyLink(p){return `https://mapy.cz/zimni?x=${p[0].toFixed(5)}&y=${p[1].toFixed(5)}&z=14`}
-function comHTML(c){return `<div class="meta">${esc(c.au)} · ${esc(fmtD(c.d))} · ${esc(ago(c.d))}</div><p>${esc(c.t)}</p><div class="meta">${esc(REGIONS[c.r].n)} – ${esc(c.a)}${c.matched?'':' · úsek jen přibližně'}<br><a href="${esc(href(c))}" target="_blank" rel="noopener">${c.ofi?'Oznámení správce stop':'Celé hlášení'} na ${esc(srcName(c))}</a></div>`}
-function showComments(ids,ll){
+/* text hlášení; část, která popisuje kliknutý úsek, je zvýrazněná */
+function comText(c,on){if(!on?.size||!c.segs)return esc(c.t);
+ const rs=[...on].map(i=>c.segs[i]).filter(s=>s&&s.to>s.from&&s.to-s.from<c.t.length*.9).sort((a,b)=>a.from-b.from);let o='',p=0;
+ for(const s of rs){if(s.to<=p)continue;const f=Math.max(p,s.from);o+=esc(c.t.slice(p,f))+'<mark>'+esc(c.t.slice(f,s.to))+'</mark>';p=s.to}
+ return o+esc(c.t.slice(p))}
+function comHTML(c,on){const sl=segList(c);return `<div class="meta">${esc(c.au)} · ${esc(fmtD(c.d))} · ${esc(ago(c.d))}</div><p>${comText(c,on)}</p>${sl.length?`<div class="segs">${sl.map(esc).join('<br>')}</div>`:''}<div class="meta">${esc(REGIONS[c.r].n)} – ${esc(c.a)}${c.matched?'':c.segs?.length?' · mimo načtené stopy, jen bod':' · místo se z textu nepodařilo určit, bod je jen střed oblasti'}<br><a href="${esc(href(c))}" target="_blank" rel="noopener">${c.ofi?'Oznámení správce stop':'Celé hlášení'} na ${esc(srcName(c))}</a></div>`}
+/* otevřené hlášení: jeho úseky zůstanou výrazné, ostatní ustoupí */
+function focusCom(ids){if(!map.getLayer('com'))return;const e=(a,b)=>ids?['case',['in',['get','cid'],['literal',ids]],a,b]:a;
+ map.setPaintProperty('com','line-opacity',ids?e(.95,.15):.85);map.setPaintProperty('compt','circle-opacity',e(1,.3));map.setPaintProperty('compt','circle-stroke-opacity',e(1,.3))}
+function showComments(ids,ll,hit){
  const cs=ids.map(i=>COMMENTS[i]).sort((a,b)=>new Date(b.d)-new Date(a.d));
  pop?.remove();
- pop=new maplibregl.Popup({maxWidth:'340px'}).setLngLat(ll).setHTML(`<div class="pp"><h3>${cs.length>1?cs.length+' hlášení k tomuto úseku':'Hlášení běžkaře'}</h3>${cs.map(comHTML).join('<hr>')}<hr><a href="${mapyLink([ll.lng,ll.lat])}" target="_blank" rel="noopener">Kdy se tu upravovalo: Mapy.cz zimní</a></div>`).addTo(map);
+ pop=new maplibregl.Popup({maxWidth:'340px'}).setLngLat(ll).setHTML(`<div class="pp"><h3>${cs.length>1?cs.length+' hlášení k tomuto úseku':'Hlášení běžkaře'}</h3>${cs.map(c=>comHTML(c,hit?.get(c.id))).join('<hr>')}<hr><a href="${mapyLink([ll.lng,ll.lat])}" target="_blank" rel="noopener">Kdy se tu upravovalo: Mapy.cz zimní</a></div>`).addTo(map);
+ focusCom(ids);const me=pop;pop.on('close',()=>{if(pop===me)focusCom(null)});
 }
 function trailPopup(p,ll){
  const g={classic:'klasika','classic+skating':'klasika + bruslení',skating:'bruslení',scooter:'skútr',backcountry:'neupravovaná',mixed:'smíšená'}[p.groom]||(p.groom?p.groom:'neuvedeno');
  const n=nearestNode([ll.lng,ll.lat],80);
  const near=n>=0?COMMENTS.filter(c=>c.nodes?.has(n)):[];
  pop?.remove();
- pop=new maplibregl.Popup({maxWidth:'340px'}).setLngLat(ll).setHTML(`<div class="pp"><h3>${esc(p.name)}</h3><div class="meta">Úprava: ${esc(g)}${p.op?' · správce: '+esc(p.op):''}</div>${near.length?'<hr>'+near.map(comHTML).join('<hr>'):''}<hr><a href="${mapyLink([ll.lng,ll.lat])}" target="_blank" rel="noopener">Kdy se tu naposledy jela rolba: Mapy.cz zimní</a></div>`).addTo(map);
+ pop=new maplibregl.Popup({maxWidth:'340px'}).setLngLat(ll).setHTML(`<div class="pp"><h3>${esc(p.name)}</h3><div class="meta">Úprava: ${esc(g)}${p.op?' · správce: '+esc(p.op):''}</div>${near.length?'<hr>'+near.map(c=>comHTML(c)).join('<hr>'):''}<hr><a href="${mapyLink([ll.lng,ll.lat])}" target="_blank" rel="noopener">Kdy se tu naposledy jela rolba: Mapy.cz zimní</a></div>`).addTo(map);
 }
 
 /* ---------- sidebar ---------- */
@@ -424,7 +416,7 @@ function renderRegions(){
 function renderList(){
  const list=COMMENTS.filter(c=>!curR||c.r===curR).sort((a,b)=>new Date(b.d)-new Date(a.d));
  const groups={};for(const c of list)(groups[c.r]??=[]).push(c);
- $('clist').innerHTML=Object.entries(groups).map(([r,cs])=>`<div class="grp">${esc(REGIONS[r].n)}</div>`+cs.map(c=>`<div class="cm a${ageCls(c.d)}" data-c="${c.id}" tabindex="0"><div class="meta"><span>${c.ofi?'<b class="ofi">Správce stop</b> ':''}${esc(c.au)}</span><span>${esc(ago(c.d))}</span></div><p>${esc(c.t)}</p><div class="st">${esc(srcName(c))} · ${esc(c.a)}${loaded[r]?(c.matched?' · úsek na mapě':' · úsek nenalezen, bod přibližně'):''}</div></div>`).join('')).join('');
+ $('clist').innerHTML=Object.entries(groups).map(([r,cs])=>`<div class="grp">${esc(REGIONS[r].n)}</div>`+cs.map(c=>`<div class="cm a${ageCls(c.d)}" data-c="${c.id}" tabindex="0"><div class="meta"><span>${c.ofi?'<b class="ofi">Správce stop</b> ':''}${esc(c.au)}</span><span>${esc(ago(c.d))}</span></div><p>${esc(c.t)}</p><div class="st">${esc(srcName(c))} · ${esc(c.a)}${c.segs&&!c.segs.length?' · místo neurčeno':''}</div>${segList(c).length?`<div class="segs">${segList(c).map(esc).join('<br>')}</div>`:''}</div>`).join('')).join('');
 }
 $('regions').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;curR=curR===b.dataset.r?null:b.dataset.r;renderRegions();renderList();
  if(curR){const r=REGIONS[curR];map.flyTo({center:r.c,zoom:r.z,pitch:60,duration:2200});loadRegion(curR)}};
@@ -503,8 +495,10 @@ async function computeRoute(){
 renderRegions();renderList();
 // pokud stránka běží na webu vedle souboru comments.json (automatická aktualizace), načti novější hlášení
 fetch('comments.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j?.comments?.length)return;
- const seed=COMMENTS;COMMENTS=j.comments.map((c,i)=>{const m=seed.find(x=>x.au===c.au&&x.d.slice(0,10)===c.d.slice(0,10)&&x.r===c.r);return {...c,w:c.w||m?.w,id:i}});$('dstamp').textContent='Hlášení aktualizována: '+fmtD(j.updated);
- renderRegions();renderList();Object.keys(loaded).forEach(r=>matchRegion(r))}).catch(()=>{});
+ COMMENTS=j.comments.map((c,i)=>({...c,id:i}));$('dstamp').textContent='Hlášení aktualizována: '+fmtD(j.updated);
+ renderRegions();renderList();Object.keys(loaded).forEach(r=>matchRegion(r));
+ /* trasy vedou i přes hranici oblastí (Harrachov, Orle) – po načtení všech stop přepočítej */
+ Promise.all(Object.values(loaded)).then(()=>Object.keys(loaded).forEach(r=>matchRegion(r)))}).catch(()=>{});
 }
 </script>
 </body>
