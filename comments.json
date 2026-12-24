@@ -1,7 +1,37 @@
 {
- "updated": "2026-12-24T01:27:31.780Z",
+ "updated": "2026-12-24T10:17:05.052Z",
  "source": "https://www.kamzasnehem.cz/bezky",
  "comments": [
+  {
+   "pid": "bs-21576",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Aktuálně ze Zadova, Churáňova a Nových Hutí",
+   "u": "https://bilastopa.cz/cs/aktualne-ze-zadova-churanova-a-novych-huti-267/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-24T09:14",
+   "t": "Čtvrtek 24. 12. 2026, 9.05 hod. přejeme vám krásné a pohodové prožití vánočních svátků… Na Zadově – Churáňově je zataženo se sněžením, 1 °C, výška okolního sněhu: do 30 cm, nového: poprašek, výška sněhu v lyžařských stopách: 10 – 20 cm. 18. 12. odp. byla provedena úprava těchto lyžařských tras: Zadov (U Lenců) – Pláně– s odbočkou ke skok. můstku. Zde je směrem od Zadova po levé straně (od Plání po pravé), vytvořen pruh pouze pro pěší, Churáňov –…",
+   "c": [
+    13.5,
+    49.02
+   ]
+  },
+  {
+   "pid": "bs-21577",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Kvildsko",
+   "u": "https://bilastopa.cz/cs/kvildsko-693/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-24T08:39",
+   "t": "Čtvrtek 24. 12. 2026, 8:40 hod. Na Kvildě je zataženo, teplota 0°C, fouká čerstvý vítr. Celková výška sněhové pokrývky okolo 25 cm, připadly 3 cm nového, mokrého sněhu. V sobotu 19. 12. odpoledne byly strojově upraveny trasy: Tetřeví a spojka pod Jezerní slatí. Kvilda – Prameny Vltavy – pod Černou horou – Stráž – Bučina a signálka. Na Bučině trasy navazují na upravené trasy do Finsterau a na Knížecí Pláně. Trasa Kvilda – Horská Kvilda byla…",
+   "c": [
+    13.58,
+    49.02
+   ]
+  },
   {
    "pid": "105828",
    "src": "kzs",
@@ -2107,36 +2137,6 @@
    "c": [
     13.73,
     50.71
-   ]
-  },
-  {
-   "pid": "bs-21458",
-   "src": "bs",
-   "ofi": 1,
-   "r": "sum",
-   "a": "Železnorudsko",
-   "u": "https://bilastopa.cz/cs/21458-2/",
-   "au": "Bílá stopa Šumava",
-   "d": "2026-12-13T09:02",
-   "t": "Neděle 13. 12. 2026 je zataženo se sněžením, teploty v 9:00 hod. jsou v rozmezí -1,5°C v Žel. Rudě a -4,5°C na vrcholu Špičáku. V oblasti leží 15–25 cm sněhu. 13.12.2026",
-   "c": [
-    13.5,
-    49.02
-   ]
-  },
-  {
-   "pid": "bs-21453",
-   "src": "bs",
-   "ofi": 1,
-   "r": "sum",
-   "a": "Kvildsko",
-   "u": "https://bilastopa.cz/cs/kvildsko-682/",
-   "au": "Bílá stopa Šumava",
-   "d": "2026-12-13T08:19",
-   "t": "Neděle 13. 12. 2026, 8:15 hod. Na Kvildě je zataženo, teplota -4°C, fouká čerstvý vítr. Připadly 4 cm nového sněhu, celkem 15 cm (Černá hora okolo 60 cm.) V sobotu byly strojově upraveny trasy: Kvilda – Prameny Vltavy – Černá hora – Stráž – Bučina – Kvilda (opatrně na Bučinské cestě ve sjezdech méně sněhu) Tetřeví cesta + spojka pod Jezerní slatí ( s jedním stopařem) Na Bučině trasy navazují na upravené trasy do Finsterau a na Knížecí Pláně.",
-   "c": [
-    13.58,
-    49.02
    ]
   },
   {
