@@ -1,7 +1,63 @@
 {
- "updated": "2026-12-24T10:17:05.052Z",
+ "updated": "2026-12-24T18:43:52.960Z",
  "source": "https://www.kamzasnehem.cz/bezky",
  "comments": [
+  {
+   "pid": "105846",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105846",
+   "au": "Martin",
+   "d": "2026-12-24T19:05",
+   "t": "Kolem 15:00 skate po silnici od Souse ke Kurovci a dal na Knajpu, zpet pres Smědavu. Cerstvy mokry snih vubec neklouzal, projeto pouze lyzari, kousicek Kasarenske skutrem. Docela drina, dvojnasobek casu oproti jindy, ale krasne nadychani cerstveho vzduchu pred štědrovečerní večeři 👍",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
+  {
+   "pid": "105845",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Jakuszyce a okolí",
+   "u": "jizerske-hory/jakuszyce#post105845",
+   "au": "Lukas B.",
+   "d": "2026-12-24T16:52",
+   "t": "Od deviti do jedenacti skatem. Rolba hezdila mezi sestou a osmou, ale twzce kydalo a v jwdenact bylo na uorave pres 10 cm cerstveho mokreho bileho svinstva. Ale krasna vanocni hancovina a vyrazne zlepseni na umrzlem podkladu, ktwry vcera na dolnimduktu neprijemne ustreloval",
+   "c": [
+    15.42,
+    50.815
+   ]
+  },
+  {
+   "pid": "105844",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105844",
+   "au": "Kitt",
+   "d": "2026-12-24T14:41",
+   "t": "Bis Mittag feuchter Neuschnee 10cm danach ging es in Regen über. Klassik ist die bessere Wahl. Trotzdem schöne weiße Weihnacht nicht so traurig wie im Tal. Kiosk war offen. K poledni napadlo 10 cm vlhkého čerstvého sněhu, který se poté změnil v déšť. Pro běžecké lyžování je vhodnější klasický styl. I tak jsou to krásné bílé Vánoce – ne tak ponuré jako dole v údolí. Kiosek byl otevřený.",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
+  {
+   "pid": "105843",
+   "src": "kzs",
+   "r": "orl",
+   "a": "Hřeben Orlických Hor",
+   "u": "orlicke-hory/destne-v-orlickych-horach#post105843",
+   "au": "Igor",
+   "d": "2026-12-24T12:09",
+   "t": "Šerlich - okruh okolo Velké Deštné, napadl čerstvý sníh 5-7 cm, klasická místa vyfoukaná na podklad. Nebylo projeto, místy se to dost bořilo, ale vzhledem k podmínkám celkem fajn svezení.",
+   "c": [
+    16.38,
+    50.3
+   ]
+  },
   {
    "pid": "bs-21576",
    "src": "bs",
@@ -1220,21 +1276,6 @@
    ]
   },
   {
-   "pid": "jops-853",
-   "src": "jops",
-   "ofi": 1,
-   "r": "jiz",
-   "a": "I na neděli upraví naše rolby pro vás trasy Jizerské magistrály!",
-   "u": "https://www.jizerskaops.cz/zimni-info/aktualni-uprava-stop/i-na-nedeli-upravi-nase-rolby-pro-vas-trasy-jizerske-magistraly-853cs.html",
-   "au": "Jizerská o.p.s.",
-   "d": "2026-12-19T12:00",
-   "t": "Nezapomeňte, že pořád běží dvacítková sobota a přispět na úpravu tratí můžete i vy! Magentová stopa z Bedřichova:Bedřichov, stadion – Nová Louka – Hřebínek – Bílé buky – Kristiánov – Nová Louka - Bedřichov, stadion Z Bedřichova:Stadion - Nová Louka – Hřebínek - Krásná Máří – Knajpa – Smědava – Soušská silnice – Souš – Mariánská hora - Smědava – Hraniční – Promenádní – Jizerka – Knížecí – Knajpa – Rozmezí – Kristiánov – Nová Louka – Bedřichov…",
-   "c": [
-    15.2,
-    50.8
-   ]
-  },
-  {
    "pid": "bs-21542",
    "src": "bs",
    "ofi": 1,
@@ -1321,34 +1362,6 @@
    "c": [
     16.66,
     50.06
-   ]
-  },
-  {
-   "pid": "105716",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105716",
-   "au": "Pavel66",
-   "d": "2026-12-18T20:49",
-   "t": "Z Bedřichova přes NL na Hřebínek a k Tetřevím boudám,všude skvělé,jen na K,.Máří míň sněhu ,jinak ideální podmínky.",
-   "c": [
-    15.22,
-    50.81
-   ]
-  },
-  {
-   "pid": "105715",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105715",
-   "au": "Petr 1958",
-   "d": "2026-12-18T20:42",
-   "t": "Ještě přidávám dnešní foto s Honzou 1949. PS: Pomníček schvaluji!",
-   "c": [
-    15.22,
-    50.81
    ]
   },
   {
@@ -2798,20 +2811,6 @@
    "c": [
     16.38,
     50.3
-   ],
-   "src": "kzs"
-  },
-  {
-   "pid": "105221",
-   "r": "orl",
-   "a": "Okolí Suchého vrchu a Čenkovic",
-   "u": "orlicke-hory/cenkovice-suchy-vrch#post105221",
-   "au": "Španěl",
-   "d": "2026-12-02T08:30",
-   "t": "Bukovka v poho. Z parkoviště na Hvězdu oraniště od ťapalú přímo ve stopě ... hovádka",
-   "c": [
-    16.66,
-    50.06
    ],
    "src": "kzs"
   },
