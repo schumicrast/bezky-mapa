@@ -1,7 +1,66 @@
 {
- "updated": "2026-12-25T01:19:09.597Z",
+ "updated": "2026-12-25T10:26:35.169Z",
  "source": "https://www.kamzasnehem.cz/bezky",
  "comments": [
+  {
+   "pid": "bs-21586",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Kvildsko",
+   "u": "https://bilastopa.cz/cs/21586-2/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-25T09:30",
+   "t": "Pátek 25. 12. 2026, 9:25 hod. Na Kvildě je zataženo s deštěm, teplota +2°C. Celková výška sněhové pokrývky okolo 20 cm, nový sníh který padal, roztál. Ve vyšších polohách např. jako Černá hora sněží, na Stráži výška sněhu 60 cm. Právě probíhá úprava trasy: Kvilda – Prameny Vltavy – pod Černou horou – Stráž – Bučina a signálka zpět do Kvildy. Na Bučině trasy navazují na upravené trasy do Finsterau a na Knížecí Pláně. Tetřeví a spojka pod Jezerní…",
+   "c": [
+    13.58,
+    49.02
+   ]
+  },
+  {
+   "pid": "bs-21584",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Železnorudsko",
+   "u": "https://bilastopa.cz/cs/zeleznorudsko-797/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-25T09:00",
+   "t": "V pátek 25. 12. 2026 na Železnorudsku prší. Teploty v 9:00 hod. jsou v rozmezí 3,3 °C v Železné Rudě a +1,4 °C na vrcholu Špičáku. V naší oblasti leží do 25 cm sněhu. Vlivem vysokých teplot a deště v posledních dnech se podmínky pro běžecké lyžování na Železnorudsku zásadně zhoršily. Tratě jsou dnes 24.12. sjízdné jen s opatrností. Povrch je ledový nebo rozměklý, na mnohých místech špinavý. Stopa nekvalitní, mnohde chybí. Strojová úprava už není…",
+   "c": [
+    13.5,
+    49.02
+   ]
+  },
+  {
+   "pid": "bs-21581",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Horská Kvilda",
+   "u": "https://bilastopa.cz/cs/horska-kvilda-236/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-25T08:21",
+   "t": "Pátek 25.12., 8:15 hod. Na Horské Kvildě je dnes zataženo, mlhavo, vytrvalý děšť, teplota 2°C, do 20 cm mokrého sněhu. Stopy jsou v lesnich úsecích ve špatném stavu. Trasa Horská Kvilda – Kvilda je sjízdná.",
+   "c": [
+    13.5,
+    49.02
+   ]
+  },
+  {
+   "pid": "105847",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105847",
+   "au": "Vítek",
+   "d": "2026-12-25T07:36",
+   "t": "Po 13:00 Mořina - kiosek - sv. Kryštof - pod Černým vrchem - bunkr - Mořina. Soupaž. Čerstvý těžký mokrý a málo uježděný sníh. Přesto, že jsem namazal a zažehlil skluzný, tak to zoufale nejelo, píchat jsem musel i z kopce, navíc se do čerstvého sněhu bořily hole.13km se pak zdálo jako 30. Bylo liduprázdno, na trati všehovšudy nějakých 10 lidí, ale kiosek otevřený. Občasný déšť nevadil a nádhera okolo všechno vynahradila.",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
   {
    "pid": "105846",
    "src": "kzs",
@@ -1249,20 +1308,6 @@
    ]
   },
   {
-   "pid": "105721",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105721",
-   "au": "Look",
-   "d": "2026-12-19T13:23",
-   "t": "To je zase věc to zdražení parkingu, co? Hlavně dojet s plechovým miláčkem před stoupu a mít to skoro zadáčo, což? 350 za celý den (do 8hod) na to aby se člověk svezl kde chce po magistrále to je drahý, ale na cigára, chlast a telku se prachy najdou vždycky co?",
-   "c": [
-    15.22,
-    50.81
-   ]
-  },
-  {
    "pid": "105719",
    "src": "kzs",
    "r": "orl",
@@ -2026,36 +2071,6 @@
    ]
   },
   {
-   "pid": "bs-21464",
-   "src": "bs",
-   "ofi": 1,
-   "r": "sum",
-   "a": "Železnorudsko",
-   "u": "https://bilastopa.cz/cs/zeleznorudsko-788/",
-   "au": "Bílá stopa Šumava",
-   "d": "2026-12-14T09:32",
-   "t": "Pondělí 14. 12. 2026 je zataženo s deštěm, od 1.000 m se sněžením, teploty v 9:00 hod. jsou v rozmezí 1,1°C v Žel. Rudě a -0,6°C na vrcholu Špičáku. V oblasti leží 15–25 cm sněhu. Podrobnosti – 14. 12. 2026",
-   "c": [
-    13.5,
-    49.02
-   ]
-  },
-  {
-   "pid": "bs-21462",
-   "src": "bs",
-   "ofi": 1,
-   "r": "sum",
-   "a": "Kvildsko",
-   "u": "https://bilastopa.cz/cs/kvildsko-683/",
-   "au": "Bílá stopa Šumava",
-   "d": "2026-12-14T08:20",
-   "t": "Pondělí 14. 12. 2026, 8:20 hod. Na Kvildě je zataženo, sněží, teplota 0°C. Připadl0 10 cm vlhkého sněhu, celkem 25 cm. V sobotu byly strojově upraveny trasy: Kvilda – Prameny Vltavy – Černá hora – Stráž – Bučina – Kvilda (opatrně na Bučinské cestě ve sjezdech méně sněhu) Tetřeví cesta + spojka pod Jezerní slatí ( s jedním stopařem) Na Bučině trasy navazují na upravené trasy do Finsterau a na Knížecí Pláně.",
-   "c": [
-    13.58,
-    49.02
-   ]
-  },
-  {
    "pid": "105581",
    "src": "kzs",
    "r": "krk",
@@ -2081,20 +2096,6 @@
    "c": [
     16.38,
     50.28
-   ]
-  },
-  {
-   "pid": "105573",
-   "src": "kzs",
-   "r": "sum",
-   "a": "Centrální Šumava - Zadov, Kvilda",
-   "u": "sumava/zadov-kvilda#post105573",
-   "au": "Name",
-   "d": "2026-12-13T18:53",
-   "t": "Kvilda-Prameny-Bučina- Finsterau- tam okruh 5 km a zpět Kvilda. Stopy upraveny v sobotu, dnes celou cestu sněžilo, takže zapadáno, prošlápnuto lyžaři. Na německé straně lepší, upraveno i dnes. Na zpáteční cestě na Kvildu se lepilo...Ale celkem pěkné letošní první svezení...uvidíme, jak sníh vydrží...",
-   "c": [
-    13.58,
-    49.02
    ]
   },
   {
