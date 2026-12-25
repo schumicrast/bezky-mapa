@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T18:43:52.960Z",
+ "updated": "2026-12-25T01:19:09.597Z",
  "source": "https://www.kamzasnehem.cz/bezky",
  "comments": [
   {
@@ -56,6 +56,21 @@
    "c": [
     16.38,
     50.3
+   ]
+  },
+  {
+   "pid": "jops-858",
+   "src": "jops",
+   "ofi": 1,
+   "r": "jiz",
+   "a": "V pátek ráno upravíme tratě!",
+   "u": "https://www.jizerskaops.cz/zimni-info/aktualni-uprava-stop/v-patek-rano-upravime-trate-858cs.html",
+   "au": "Jizerská o.p.s.",
+   "d": "2026-12-24T12:00",
+   "t": "Za fotku z tohoto týdne děkujeme Robertovi Havlíkovi! ČEZ Jizerská 50 z Bedřichova:Stadion - Šámalova chata - Kristiánov - Rozmezí - Knajpa - Kasárenská - Souška silnice - Knížecí cesta - Vlašský hřeben - U Bunkru - Jizerka, Mořina - Jizerka, Panský dům - U Bunkru - Promenádní - Smědava - Knajpa - Čihadla - Krásná Máří (pozor vytátá místa) - Hřebínek - Gregorův kříž - Závory - Pod přehradou - Vládní - Bedřichov, stadion Magentová stopa z…",
+   "c": [
+    15.2,
+    50.8
    ]
   },
   {
@@ -1242,20 +1257,6 @@
    "au": "Look",
    "d": "2026-12-19T13:23",
    "t": "To je zase věc to zdražení parkingu, co? Hlavně dojet s plechovým miláčkem před stoupu a mít to skoro zadáčo, což? 350 za celý den (do 8hod) na to aby se člověk svezl kde chce po magistrále to je drahý, ale na cigára, chlast a telku se prachy najdou vždycky co?",
-   "c": [
-    15.22,
-    50.81
-   ]
-  },
-  {
-   "pid": "105720",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105720",
-   "au": "ehmmm",
-   "d": "2026-12-19T13:16",
-   "t": "Kdyz jsem vcera vecer pred spanim na mapach videl, ze rolbar uz skoro finisuje, tak jsem si rikal, ze jestli to do rana zmrzne tak to na skejt bude superluxusni. Bohuzel, uprava luxusni, ale nezrmzlo. Brzno rano od Kaplicky, louka ke Kralovce ve vybornem stavu, pres nektere cesty k chalupam nebo potucek dle uvazeni a lasky k lyzim prenest. Pod Prezidentskou na stadion do Bedrichova a pak standard Nova Louka, Kristianov, Rozmezi, Kasarenska,…",
    "c": [
     15.22,
     50.81
