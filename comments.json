@@ -1,7 +1,63 @@
 {
- "updated": "2026-12-25T18:42:44.127Z",
+ "updated": "2026-12-26T01:09:56.380Z",
  "source": "https://www.kamzasnehem.cz/bezky",
  "comments": [
+  {
+   "pid": "105858",
+   "src": "kzs",
+   "r": "orl",
+   "a": "Hřeben Orlických Hor",
+   "u": "orlicke-hory/destne-v-orlickych-horach#post105858",
+   "au": "Honza1994",
+   "d": "2026-12-25T21:46",
+   "t": "Serlissky mlýn- Polomske Sedlo- Bukacka-Serlich-VD- horní stanice lanovky ze Záhoří a zpět. Dopo (10h) s čerstvým sněhem cca 5-10 cm náročnější, odpo postupně upravováno rolbou, tak to bylo velmi dobré, ale samozřejmě pořád poměrně pomalé. Slabší místa jsou jen kolem Bukacky několik potůčku a sem tam leze špína či kamínek ale vše lze bezpečně projet. S trochou šikovnosti i na dobrých lyžích. Mohu doporučit vyrazit, než to zase obleva zhorší.…",
+   "c": [
+    16.38,
+    50.3
+   ]
+  },
+  {
+   "pid": "105857",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105857",
+   "au": "tonyro",
+   "d": "2026-12-25T20:21",
+   "t": "doobeda chata jizerka, smedava, knajpa, jezdecka, knížecí, jizerka, až na ten humid, pekne upravené stopy, škoda že nefungovalo parkovisko Horní Polubný, no poobede cestou nazad som si všimol, že prebieha jeho úprava ratrakom,...zajtra skúsim Jakuszyce, kde to sypalo aj dnes...",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
+  {
+   "pid": "105856",
+   "src": "kzs",
+   "r": "krk",
+   "a": "Centrální Krkonoše - Mísečky, Benecko",
+   "u": "krkonose/misecky-spindleruv-mlyn#post105856",
+   "au": "patapufa",
+   "d": "2026-12-25T20:09",
+   "t": "Skol lyžníci! Z Benecka na Rovinka dále na Mísečky a zpět. Sněhu dostatek. Perfektní úprava včetně stopy na klasiku. Ve stínu rychlý sníh, na slunci to trochu taje a brzdí. Na pár exponovaných místech na slunci je třeba se vyhnout kousku asfaltu. Dá se jet i na božíhodových lyžích. Celkově paradní lyžovačka.",
+   "c": [
+    15.56,
+    50.74
+   ]
+  },
+  {
+   "pid": "105855",
+   "src": "kzs",
+   "r": "jes",
+   "a": "Rychlebské hory",
+   "u": "jeseniky/rychlebske-hory#post105855",
+   "au": "switters",
+   "d": "2026-12-25T20:09",
+   "t": "Paprsek, 10-12 cm čerstvého sněhu, těžký mokrý. Ve stopě to ale jelo dobře. Přes Císařskou boudu, Kuncův chodník a dál stopa projeta.",
+   "c": [
+    17.03,
+    50.19
+   ]
+  },
   {
    "pid": "105853",
    "src": "kzs",
@@ -56,6 +112,21 @@
    "c": [
     17.12,
     50.12
+   ]
+  },
+  {
+   "pid": "jops-859",
+   "src": "jops",
+   "ofi": 1,
+   "r": "jiz",
+   "a": "Naskočte ráno do upravené stopy!",
+   "u": "https://www.jizerskaops.cz/zimni-info/aktualni-uprava-stop/naskocte-rano-do-upravene-stopy-859cs.html",
+   "au": "Jizerská o.p.s.",
+   "d": "2026-12-25T12:00",
+   "t": "Rolby dnes večer pro vás upravily trasy Jizerské magistrály Magentová stopa z Bedřichova:Stadion – Nová Louka – Hřebínek – Bílé buky – Kristiánov – Nová Louka - Bedřichov, stadion Z Bedřichova:Stadion - Šamalova chata - Kristiánov - Rozmezí - Knajpa - Kasárenská - Soušská silnice - Knížecí cesta - Vlašský hřeben - U bunkru - Promenádní - Smědava - Knajpa - Čihadla - Rozmezí - Bedřichov, stadion ‼ Upozornění: V okolí Krásné Máří se objevují…",
+   "c": [
+    15.2,
+    50.8
    ]
   },
   {
@@ -1277,34 +1348,6 @@
    "c": [
     15.45,
     50.76
-   ]
-  },
-  {
-   "pid": "105729",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105729",
-   "au": "Tomáš Hnátek",
-   "d": "2026-12-19T17:45",
-   "t": "S dcerou 9let od Kralovky pres Prezidentskou chatu, pak po zelené kousek lesem k Blatnému rybníku na Šámalku a zpet....na první svezení dobrý, sněhu dost, misty namrzlé, misty měkké..., lidí málo ......uvidíme jestli to vydrží...predpoved úplně příznivá neni",
-   "c": [
-    15.22,
-    50.81
-   ]
-  },
-  {
-   "pid": "105728",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105728",
-   "au": "Soldado",
-   "d": "2026-12-19T16:39",
-   "t": "Nešli jste prosím dnes po o černé Swix rukavice na Maliníku? Chybí mě...skol",
-   "c": [
-    15.22,
-    50.81
    ]
   },
   {
@@ -2841,20 +2884,6 @@
    "c": [
     17.22,
     50.08
-   ],
-   "src": "kzs"
-  },
-  {
-   "pid": "105227",
-   "r": "orl",
-   "a": "Hřeben Orlických Hor",
-   "u": "orlicke-hory/destne-v-orlickych-horach#post105227",
-   "au": "DS",
-   "d": "2026-12-02T17:12",
-   "t": "Super běžkování Šerlich-Mezivrší (z Pod Homole Bunkrovkou). V pár místech jsou kamínky, takže pořád lepší na B lyže. Dokonce to vypadá, že je z Pěticestí projeta stopa do Zdobnice. Na parkovišťi na Šerlichu už montují závory, takže bude brzy zpoplatněno.",
-   "c": [
-    16.38,
-    50.3
    ],
    "src": "kzs"
   },
