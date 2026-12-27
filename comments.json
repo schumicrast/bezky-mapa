@@ -1,7 +1,21 @@
 {
- "updated": "2026-12-26T21:46:50.217Z",
+ "updated": "2026-12-27T05:40:35.582Z",
  "source": "https://www.kamzasnehem.cz/bezky",
  "comments": [
+  {
+   "pid": "105887",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105887",
+   "au": "Martin",
+   "d": "2026-12-26T23:06",
+   "t": "Mrknul jsem tam na celovku a neni to dobre. Ledove plotny v okoli Nove louky davaly tusit a na Tocne uz vylozene asfaltove fleky, takze hura zpet na Kristianov. Jinak ale paradni rychle svezeni - Promenadni, Kasarenska, pod Cernym vrchem,.... (Na Knajpe i Jizerka ukazovalo v 9 vecer 5 stupnu) (Odpověď na dotaz uživatele Martin z 26.12.: Ahoj, nejel dnes (2.svatek vanocni) nekdo pres Krasnou Mari? Lze nejak slusne projet? Dekuji.)",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
   {
    "pid": "105886",
    "src": "kzs",
@@ -1191,21 +1205,6 @@
    "c": [
     15.25,
     50.82
-   ]
-  },
-  {
-   "pid": "jops-854",
-   "src": "jops",
-   "ofi": 1,
-   "r": "jiz",
-   "a": "Během dopoledne vyjede rolba na úpravu trati ČEZ Jizerská 50",
-   "u": "https://www.jizerskaops.cz/zimni-info/aktualni-uprava-stop/behem-dopoledne-vyjede-rolba-na-upravu-trati-cez-jizerska-50-854cs.html",
-   "au": "Jizerská o.p.s.",
-   "d": "2026-12-21T12:00",
-   "t": "Další úprava Jizerské magistrály proběhne na úterý - bližší informace zveřejníme, sledujte nás! Za fotku sobotního stadionu děkujeme Pavlu Vojtovi",
-   "c": [
-    15.2,
-    50.8
    ]
   },
   {
