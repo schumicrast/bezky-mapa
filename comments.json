@@ -1,7 +1,218 @@
 {
- "updated": "2026-12-28T11:23:30.145Z",
+ "updated": "2026-12-28T22:24:48.731Z",
  "source": "https://www.kamzasnehem.cz/bezky",
  "comments": [
+  {
+   "pid": "105955",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105955",
+   "au": "Běžkař",
+   "d": "2026-12-28T22:40",
+   "t": "Jezdím v Jizerkách 15 let a dnes jedno z nejhorších počasí, jaké pamatuji. Ráno trochu sněžilo, ale pak pršelo i v nejvyšších partiích. Už i na Kasárenské se objevují ve stopě místa s nedostatkem sněhu.",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
+  {
+   "pid": "105952",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105952",
+   "au": "Ladiczech",
+   "d": "2026-12-28T20:04",
+   "t": "8h ze Souše. Přes noc to trochu ztvrdlo a něco mála napadlo. Jel jsem za mírného sněžení ke konci už mrholení a měklo to. Celkově ale zimní idyla. Sněhu hodně, lidí málo. Soušská, pod Černým vrchem, Jezdecká, Promenádní na Smědavu, pak vrchem na Knajpu a Kasárenskou z5. Všude ok, po urolbování to bude úplně top.",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
+  {
+   "pid": "105951",
+   "src": "kzs",
+   "r": "sum",
+   "a": "Centrální Šumava - Zadov, Kvilda",
+   "u": "sumava/zadov-kvilda#post105951",
+   "au": "Vitr",
+   "d": "2026-12-28T19:48",
+   "t": "Jeli jsme z Borové Lady Židovskou cestou na Bučinu, Finsterau a zpět. Až k Židovské cestě (3,5km) už jen na superkameňačkách, ale od Žc zatim vcelku dobré. Německá strana také zatím s přivřenýma očima na A lyže. Celý den dole spíš pršelo, nahoře padal mokrý sníh, lidí málo, v Německu víc.",
+   "c": [
+    13.58,
+    49.02
+   ]
+  },
+  {
+   "pid": "105950",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105950",
+   "au": "Lanča",
+   "d": "2026-12-28T19:44",
+   "t": "Bacha na Mari, pod novym snehem je asfalt, dneska jsem potkal zrakveneho lyznika.",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
+  {
+   "pid": "105948",
+   "src": "kzs",
+   "r": "orl",
+   "a": "Hřeben Orlických Hor",
+   "u": "orlicke-hory/destne-v-orlickych-horach#post105948",
+   "au": "Lenka Bu",
+   "d": "2026-12-28T18:56",
+   "t": "Šerlich - Velka Destná - Pod Homolí bunkrovkou na Pěticestí a zpět druhou stranou a po hrebeni zase na Šerlich. Ráno sněžilo a modry swix drzel, postupně to preslo v desť a prselo celou cestu zpet. Jela jsem klasicky, k rozcestí Pod Homolí celkem slušná stopa, bunkrovka spise rozježděná nebo bez stopy, druha strana zase lepší. Odpoledne už to meklo a jelo to pomalu, davala jsem fialový swix, ale ten se moc nechytal, chtělo to asi klistr. Snehu…",
+   "c": [
+    16.38,
+    50.3
+   ]
+  },
+  {
+   "pid": "105947",
+   "src": "kzs",
+   "r": "jes",
+   "a": "Rychlebské hory",
+   "u": "jeseniky/rychlebske-hory#post105947",
+   "au": "MonikaK",
+   "d": "2026-12-28T18:23",
+   "t": "V noci z neděle na pondělí trochu nasněžilo. Jela jsem z Petříkova levé údolí. Bylo to narozdíl od pravého údolí bez kamínků. Ani těžba neprobíhá. Pod Hřebeňakem jsem jela první, všechny stopy zasypané, jinak magistrála s vyjetými stopami pro klasiku. Takže na Paprsek paráda. K Růžové boudě opět moje stopy první. Zpátky Pohadkou na Travnou horu, taky dobré, jen za Kuncovtm chodníkem kamínky u potoka. Po hranici by to asi moc dobře nešlo, je tam…",
+   "c": [
+    17.03,
+    50.19
+   ]
+  },
+  {
+   "pid": "105945",
+   "src": "kzs",
+   "r": "krk",
+   "a": "Centrální Krkonoše - Mísečky, Benecko",
+   "u": "krkonose/misecky-spindleruv-mlyn#post105945",
+   "au": "Oli",
+   "d": "2026-12-28T17:09",
+   "t": "Misecky-Rovinka-Misecky, snehu dost, bohuzel prsosnezilo do toho cely den a bylo to mokre. Svezeni docela fajn, ale snehu za dnesek urcite nepribylo.",
+   "c": [
+    15.56,
+    50.74
+   ]
+  },
+  {
+   "pid": "bs-21629",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Aktuálně ze Zadova, Churáňova a Nových Hutí",
+   "u": "https://bilastopa.cz/cs/aktualne-ze-zadova-churanova-a-novych-huti-268/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-28T16:46",
+   "t": "Pondělí 28. 12. 2026, 16.35 hod. Přejeme vám krásné a pohodové prožití vánočních prázdnin… Na Zadově – Churáňově je zataženo s přeháňkami deště se sněhem, 2 °C, výška okolního sněhu: do 23 cm, nového: 1 cm, výška sněhu v lyžařských stopách: 0 – 20 cm. 18. 12. odp. byla provedena úprava těchto lyžařských tras: Zadov (U Lenců) – Pláně– s odbočkou ke skok. můstku. Zde je směrem od Zadova po levé straně (od Plání po pravé straně), vytvořen pruh…",
+   "c": [
+    13.5,
+    49.02
+   ]
+  },
+  {
+   "pid": "105944",
+   "src": "kzs",
+   "r": "jes",
+   "a": "Králický Sněžník",
+   "u": "jeseniky/kralicky-sneznik#post105944",
+   "au": "Martin Sajal",
+   "d": "2026-12-28T16:15",
+   "t": "Na Dolní Moravě jsou aktuálně nejlepší podmínky pro delší výlety na celé Moravě. Najel jsem 49 km, sundával jsem lyže jen při překračování jednoho potoka. Od rána a po celé dopoledne sněžilo, nahoře v některých otevřených místech se k tomu přidal i vítr a tam jsou stopy ze sobotní úpravy komplet zapadané (ale není to žádné brodění hlubším sněhem). Na většině míst však stopy na klasiku zůstávají nadále kvalitní, i díky lyžařům, co jimi…",
+   "c": [
+    17.12,
+    50.12
+   ]
+  },
+  {
+   "pid": "105942",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105942",
+   "au": "Samorost",
+   "d": "2026-12-28T15:48",
+   "t": "Super Honzo 1949 chtěl bych na tebe kontakt seš kabrňák S pozdravem Samorost (Petr)",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
+  {
+   "pid": "105940",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105940",
+   "au": "Mike 82",
+   "d": "2026-12-28T15:29",
+   "t": "Dnes před 9ráno start stadion-pod kristiánovem-točna-hřebínek-stadion. Ráno padal mokrý sníh pak i déšť, chvílema i krupky:)",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
+  {
+   "pid": "105939",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105939",
+   "au": "David",
+   "d": "2026-12-28T15:24",
+   "t": "Z Hrabětic přes hráz bez sundání lyží, pak hezké svezení, Studené údolí pěkné, cca 3 cm nového sněhu, spíš na klasiku. Postupně pršavo.... Bohužel jsme ztratili ve Studeném údolí brýle. Pokud je někdo našel, budeme vděčni za zprávu na 72O755197.",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
+  {
+   "pid": "105938",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105938",
+   "au": "Honza 1949",
+   "d": "2026-12-28T15:07",
+   "t": "Do rána napadlo asi 5cm sněhu a před obědem se objevily jak smíšené, tak I dešťové přeháňky. Na Smědavě ve 12hod pršelo a bylo větrno,na parkovišti jen 30% obsazenost.Hospoda je otevřená. Vyrazil jsem v dešti po upravené trati po Jizerské silnici ke kiosku, kde už přestalo pršet a jel jsem v pohodě po Promenádní. Odbočil jsem okolo Cimrmana, tam je jen starší úprava.Na Jezdecké jsem potkal rolbu,což mně potěšilo a jel jsem po cestě pod Černým…",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
+  {
+   "pid": "105937",
+   "src": "kzs",
+   "r": "orl",
+   "a": "Hřeben Orlických Hor",
+   "u": "orlicke-hory/destne-v-orlickych-horach#post105937",
+   "au": "Pavel Jakl",
+   "d": "2026-12-28T14:14",
+   "t": "Mezivrší - Pěticestí a zpět Přijeli jsme okolo 10:00, sněžilo, parkovali jsme na Mezivrší (150 Kč). Cesta na Pěticestí v pohodě, vše bílé. Na klasiku stopa je, ale moc nedrží běžky, na bruslení v poho.",
+   "c": [
+    16.38,
+    50.3
+   ]
+  },
+  {
+   "pid": "105936",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Hranice Jizerských hor a Krkonoš",
+   "u": "jizerske-hory/jizerske-hory-vychod#post105936",
+   "au": "Lukas B.",
+   "d": "2026-12-28T13:24",
+   "t": "Vyjizdka na prehistorickych sirokych skinech. 5-10cm cerstveho mokreho skrylo spinu a jehlici, snehu krome obvyklych vytatych mist vsude dost. Pomale, zimni pohadka stridave s destem a snezenim.",
+   "c": [
+    15.25,
+    50.82
+   ]
+  },
   {
    "pid": "jops-861",
    "src": "jops",
@@ -986,21 +1197,6 @@
    ]
   },
   {
-   "pid": "jops-858",
-   "src": "jops",
-   "ofi": 1,
-   "r": "jiz",
-   "a": "V pátek ráno upravíme tratě!",
-   "u": "https://www.jizerskaops.cz/zimni-info/aktualni-uprava-stop/v-patek-rano-upravime-trate-858cs.html",
-   "au": "Jizerská o.p.s.",
-   "d": "2026-12-24T12:00",
-   "t": "Za fotku z tohoto týdne děkujeme Robertovi Havlíkovi! ČEZ Jizerská 50 z Bedřichova:Stadion - Šámalova chata - Kristiánov - Rozmezí - Knajpa - Kasárenská - Souška silnice - Knížecí cesta - Vlašský hřeben - U Bunkru - Jizerka, Mořina - Jizerka, Panský dům - U Bunkru - Promenádní - Smědava - Knajpa - Čihadla - Krásná Máří (pozor vytátá místa) - Hřebínek - Gregorův kříž - Závory - Pod přehradou - Vládní - Bedřichov, stadion Magentová stopa z…",
-   "c": [
-    15.2,
-    50.8
-   ]
-  },
-  {
    "pid": "bs-21576",
    "src": "bs",
    "ofi": 1,
@@ -1042,34 +1238,6 @@
    "c": [
     17.22,
     50.08
-   ]
-  },
-  {
-   "pid": "105822",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105822",
-   "au": "Honza 1949",
-   "d": "2026-12-23T16:10",
-   "t": "Na Smědavě ve 12.30 hod +1°,zataženo,nad Jizerkama mlha.Na parkovišti pár aut. Nad Frýdlantskem dopoledne slunečno, tak jsem zvolil opět upravenou osmičku na Paličník. Stopy oproti včerejšku pro mne mnohem lepší. Trochu změkly,ale byly stále hluboké, ostré,klouzaly hezky,ale byly trochu pomalejší na všech sjezdech,což mi vyhovovalo. Ze Smědavy bylo vidět,že Paličník má ještě slunečno a to vydrželo během mé jízdy a později se i tam zatáhlo. Na…",
-   "c": [
-    15.22,
-    50.81
-   ]
-  },
-  {
-   "pid": "105820",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105820",
-   "au": "MJak",
-   "d": "2026-12-23T15:34",
-   "t": "Z Martiňáku na osmičku k Paličníku. Hlavně dole je úprava skvěle rychlá a nerozježděná. Před týdnem se tam ale odklízely popadané stromy a nepořádek z toho zůstal, místy lezou i silnější větve. S lehkým srdcem tedy doporučuji spíš na B lyže. Pod Bukovcem u pramene je na tradičním místě zaděláno na strouhu přes cestu, ale ještě se to dá objet bez překračování. Z Jizerky osmičkou k Paličníku místy není úprava úplně rovná, nebruslilo se tam úplně…",
-   "c": [
-    15.22,
-    50.81
    ]
   },
   {
@@ -1126,63 +1294,6 @@
    "c": [
     16.38,
     50.3
-   ]
-  },
-  {
-   "pid": "jops-857",
-   "src": "jops",
-   "ofi": 1,
-   "r": "jiz",
-   "a": "V ranních hodinách na Štědrý den upravíme Jizerskou magistrálu!",
-   "u": "https://www.jizerskaops.cz/zimni-info/aktualni-uprava-stop/v-rannich-hodinach-na-stedry-den-upravime-jizerskou-magistralu-857cs.html",
-   "au": "Jizerská o.p.s.",
-   "d": "2026-12-23T12:00",
-   "t": "Za fotku z tohoto týdne děkujeme Martinovi Fifkovi! ČEZ Jizerská 50 z Bedřichova:Stadion - Šámalova chata - Kristiánov - Rozmezí - Knajpa - Kasárenská - Souška silnice - Knížecí cesta - Vlašský hřeben - U Bunkru - Jizerka, Mořina - Jizerka, Panský dům - U Bunkru - Promenádní - Smědava - Knajpa - Čihadla - Krásná Máří (pozor vytátá místa) - Hřebínek - Gregorův kříž - Závory - Pod přehradou - Vládní - Bedřichov, stadion Magentová stopa z…",
-   "c": [
-    15.2,
-    50.8
-   ]
-  },
-  {
-   "pid": "105812",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105812",
-   "au": "ehmmm",
-   "d": "2026-12-23T11:28",
-   "t": "Dnes brzo rano skejt z Bedrichova, od telegrafu k Buku i dal na Vladni je videt, ze nekdo doplnoval snih. U Blataku trochu ledovate, dal pres Rozmezi bila pohadka. Stopa sice dva dny stara, ale v noci zrejme nekdo projel prostredek skutrem, takze to zase tolik neustrelovalo. Od Blataku dal k Palicniku superluxus. Zpatky jsem jel pres Mari a tam velky spatny. Nekolik useku se musi prenaset a ani v lese mi neprijde, ze by bylo dost snehu to tam…",
-   "c": [
-    15.22,
-    50.81
-   ]
-  },
-  {
-   "pid": "105811",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105811",
-   "au": "Martin",
-   "d": "2026-12-23T11:04",
-   "t": "ZTRÁTA BOTY SALOMON SKATE. Prosim kdo našel včera 22.12 v Polubném na parkovišti po za kostelem po 15h boty salomon skate vel . 40 ať se mi ozve na tel 776835837 , odměna ho nemine. Velice Děkuji . Jinak podmínky uplně super všude mezi Václavíkovou studánkou, Smědavou a Jizerkou, jen ve sjezdech kde se brzdí místy hodně zmrzlý až led.",
-   "c": [
-    15.22,
-    50.81
-   ]
-  },
-  {
-   "pid": "105808",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105808",
-   "au": "Martin Sajal",
-   "d": "2026-12-23T08:41",
-   "t": "Se svítáním kolečko na Jizerce. Sněhu dost, včerejší úprava stále kvalitní. Zejména ve sjezdu od bunkru na Jizerku se hlásí o slovo potůčky křížící trať, ale zatím pomalu. Na parkovišti okolo 8 h pouze 15 aut Potom zpátky z Jizerky do Martinského údolí. Úprava z noci na úterý je stále ve výborném stavu. Jedna stopa na klasiku a dost prostoru na bruslení. Nenechat se odradit pár horšími místy nahoře u studánky, kde je potřeba dávat pozor, zbytek…",
-   "c": [
-    15.22,
-    50.81
    ]
   },
   {
@@ -1268,20 +1379,6 @@
    "c": [
     13.73,
     50.71
-   ]
-  },
-  {
-   "pid": "105795",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105795",
-   "au": "Mandarinka",
-   "d": "2026-12-22T17:17",
-   "t": "Dnes skate malý okruh Magenta, super upraveno 👌 panelka projeta několikrát, jak se mi nechtělo pryč 😃 zpátky ještě “nakouknutí “ od Gregorova kříže k závorám a taky moc pěkný 👌 akorát od přítoku k Vládní nahoře dva potůčky, které se zatím dají překročit. Velké díky OPS 🙏 známka koupena 😉",
-   "c": [
-    15.22,
-    50.81
    ]
   },
   {
@@ -2013,35 +2110,6 @@
    ]
   },
   {
-   "pid": "bs-21522",
-   "src": "bs",
-   "ofi": 1,
-   "r": "sum",
-   "a": "Kvildsko",
-   "u": "https://bilastopa.cz/cs/kvildsko-687/",
-   "au": "Bílá stopa Šumava",
-   "d": "2026-12-18T08:33",
-   "t": "Pátek 18. 12. 2026, 8:30 hod. Na Kvildě je zataženo, teplota -3°C. Celková výška sněhové pokrývky okolo 20 cm. V úterý dopoledne byly strojově upraveny trasy: Kvilda – Prameny Vltavy – pod Černou horou – Stráž – Bučina + signálka (první polovina cesty na Bučinu a signálka jsou upraveny i na bruslení). Na Bučině trasy navazují na upravené trasy do Finsterau a na Knížecí Pláně. Kvilda – Filipova Huť (pod Březovou horu), Tetřeví a spojka pod…",
-   "c": [
-    13.58,
-    49.02
-   ]
-  },
-  {
-   "pid": "105696",
-   "src": "kzs",
-   "r": "sum",
-   "a": "Lipno",
-   "u": "sumava/lipno#post105696",
-   "au": "Kamča",
-   "d": "2026-12-17T22:13",
-   "t": "Sníh zůstal už jen ve vyšších polohách. Nejlepší podmínky jsou na Svatém Tomáši. Poslední úprava z neděle je pořád vidět a stopa drží. Novou úpravu teď udělat nemůžeme, protože rolba se z nižších poloh nahoru nedostane. Další úprava bude až po novém sněžení. Dá se jezdit na Medvědím okruhu (Hájovna – kostel – kasárna – Medvědí, 4 km). V nižších polohách již není sníh.",
-   "c": [
-    13.5,
-    49.02
-   ]
-  },
-  {
    "pid": "105691",
    "src": "kzs",
    "r": "jes",
@@ -2588,34 +2656,6 @@
    ]
   },
   {
-   "pid": "105476",
-   "src": "kzs",
-   "r": "orl",
-   "a": "Hřeben Orlických Hor",
-   "u": "orlicke-hory/destne-v-orlickych-horach#post105476",
-   "au": "Aleš Sokol",
-   "d": "2026-12-11T18:39",
-   "t": "Od parkoviště, kolem Vd vcelku slušný, lepší má skate...přijetí skútrem 2 metry manšestru, na Jelence odbočil doleva k Bedřichovce a konec... hodně měkký, chce to těžší stroj...na srubu -3",
-   "c": [
-    16.38,
-    50.3
-   ]
-  },
-  {
-   "pid": "105454",
-   "src": "kzs",
-   "r": "orl",
-   "a": "Hřeben Orlických Hor",
-   "u": "orlicke-hory/destne-v-orlickych-horach#post105454",
-   "au": "RadekS",
-   "d": "2026-12-10T21:00",
-   "t": "Od parkoviště pod Šerlichem byla ušlápnutá jedna stopa pro klasiky v lehce mokrém prašanu, kterého přibylo asi 10 cm. Stopa vedla po hřebenu až na Velkou Deštnou a odtud dál směrem pod Homoly. Otáčel jsem se u Valinova pramene, pac se rychle stmívalo. Za tmy jsem narazil u bufetu na ujetou stopu pro bruslení, kterou si najeli Skuhrovaci pro trénink své soutěživé omladiny. Po 16.hodině začalo foukat a padala hustá přemrzlá krupice.",
-   "c": [
-    16.38,
-    50.3
-   ]
-  },
-  {
    "pid": "105452",
    "src": "kzs",
    "r": "jes",
@@ -3032,42 +3072,6 @@
    "c": [
     16.8,
     50.13
-   ]
-  },
-  {
-   "src": "fb",
-   "pid": "fb-2353231198774139",
-   "r": "jes",
-   "a": "Ovčárna – Švýcárna",
-   "u": "https://www.facebook.com/groups/870312997065974/posts/2353231198774139/",
-   "au": "Člen skupiny Běžky Jeseníky",
-   "d": "2026-12-01T14:23",
-   "t": "Ovčárna – Švýcárna sjízdné, ráno skoro nikdo, od rozcestí na Švýcárnu občas kámen nebo větev. Týž den hlášen i přejezd celého hřebene ze Skřítku přes Ovčárnu a Praděd do Koutů.",
-   "w": [
-    "Ovčárna",
-    "Švýcárna"
-   ],
-   "c": [
-    17.23,
-    50.08
-   ]
-  },
-  {
-   "src": "fb",
-   "pid": "fb-jes-novaves-3011",
-   "r": "jes",
-   "a": "Nová Ves – Alfrédka",
-   "u": "https://www.facebook.com/groups/870312997065974",
-   "au": "Člen skupiny Běžky Jeseníky",
-   "d": "2026-11-30T12:00",
-   "t": "Nová Ves – Mravencovka – Malý kotel – Alfrédka – Pod Zelenými kameny a zpět sjízdné na klasiku pro nenáročné, stopa bez údržby, ale bez kamenů.",
-   "w": [
-    "Nová Ves",
-    "Alfrédka"
-   ],
-   "c": [
-    17.33,
-    50.04
    ]
   }
  ]
