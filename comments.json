@@ -1,7 +1,137 @@
 {
- "updated": "2026-12-31T06:14:47.246Z",
+ "updated": "2026-12-31T14:32:42.085Z",
  "source": "https://www.kamzasnehem.cz/bezky",
  "comments": [
+  {
+   "pid": "106036",
+   "src": "kzs",
+   "r": "jes",
+   "a": "Králický Sněžník",
+   "u": "jeseniky/kralicky-sneznik#post106036",
+   "au": "RaK",
+   "d": "2026-12-31T15:23",
+   "t": "Paprsek - sníh je, stopy také, nad 1000mnm do toho nepršelo, padal sníh hodně mokrý. Na klasiku dobré. Okruh Pohádka a Pralinka celé úpně v pohodě, po hlavní na Císařskou hodně pěších. Vjezd autem nahoru jen pro ubytované, jinak to pokutují, třeba parkovat dole u sjezdovky.",
+   "c": [
+    17.12,
+    50.12
+   ]
+  },
+  {
+   "pid": "106035",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Hranice Jizerských hor a Krkonoš",
+   "u": "jizerske-hory/jizerske-hory-vychod#post106035",
+   "au": "Lukas B.",
+   "d": "2026-12-31T13:45",
+   "t": "Predvcerejsi uprava umrzla a prikryly ji 1cm (na bosne) az 3 cm ( na vnitrnim okruhu) cerstveho snehu. Prekvapive skvele podminky a muhu i falkenstein na turnovske jeste lepsi",
+   "c": [
+    15.25,
+    50.82
+   ]
+  },
+  {
+   "pid": "106034",
+   "src": "kzs",
+   "r": "krk",
+   "a": "Centrální Krkonoše - Mísečky, Benecko",
+   "u": "krkonose/misecky-spindleruv-mlyn#post106034",
+   "au": "Pavel Červený",
+   "d": "2026-12-31T13:27",
+   "t": "Benecko-Rovinka-Janova hora-Horní Mísečky-Labská sjezdovka-Rovina-Benecko. Sněhové podmínky až na pár vyjímek dobré. Sníh do 900 m.n.m. mokrý, nad 900 m.n.m. už výborný. Všude stopa na klasiku vyježděná od lyřařů. Parkoviště Benecko P3 v 9:30 poloprázdné.",
+   "c": [
+    15.56,
+    50.74
+   ]
+  },
+  {
+   "pid": "106032",
+   "src": "kzs",
+   "r": "sum",
+   "a": "Centrální Šumava - Zadov, Kvilda",
+   "u": "sumava/zadov-kvilda#post106032",
+   "au": "Josef",
+   "d": "2026-12-31T12:11",
+   "t": "Ahoj z Kvildy na Filipovu prekvapive to celkem de,to ledovka Kvilda na križovatku teple vltavy je horší.",
+   "c": [
+    13.58,
+    49.02
+   ]
+  },
+  {
+   "pid": "106028",
+   "src": "kzs",
+   "r": "krk",
+   "a": "Východní Krkonoše - od Špindlu po Janské Lázně",
+   "u": "krkonose/pec-pod-snezkou-janske-lazne#post106028",
+   "au": "OiOiPiratoi",
+   "d": "2026-12-31T09:40",
+   "t": "Z Černé po magistrále až na vodovod a kolem Světlé do Jánek. Nahoře na černé sněhové podmínky supr, překvapivě to nebylo ani tolik mokré. Magistrála střídavě se stopou a bez stopy, stred po bruslení klasicky podupaný. Od Václavaku kolem Světlé bez úpravy prošlápnuto jen na klasiku. Dá se sjet cca ještě 800 m pod Krausovy boudy, pak už bez sněhu.",
+   "c": [
+    15.75,
+    50.67
+   ]
+  },
+  {
+   "pid": "bs-21665",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Horská Kvilda",
+   "u": "https://bilastopa.cz/cs/horska-kvilda-239/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-31T09:10",
+   "t": "Čtvrtek 31.12., 9:00 hod. Na Horské Kvildě je dnes zataženo, déšť, teplota +1,5 °C, výška sněhu do 20 cm. Stopy jsou vlivem deště a oblevy ve špatném stavu, některe lesni úseky nesjizdné. Trasa Horská Kvilda – Kvilda je s opatrnosti sjízdná, ale stopa je nekvalitní, misty bez stopotvaru, rozšlapaná. Další úprava bude možná až po zlepšení snèhových podmínek.",
+   "c": [
+    13.5,
+    49.02
+   ]
+  },
+  {
+   "pid": "bs-21659",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Modravsko",
+   "u": "https://bilastopa.cz/cs/modravsko-916/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-31T08:55",
+   "t": "8:45 hod. teplota +2,2°C, zataženo, déšť, který by měl přecházet ve slabší sněžení až později odpoledne, na Modravě 26 cm sněhu, ve vyšších polohách cca 50-60 cm v úterý 29.12. byly upraveny všechny naše trasy, další úprava proběhne zítra, v pátek 1.1.: Modrava – Rybárna – Tříjezerní slať – Javoří pila – Modrava – 12,5 km Modrava – Březník – 7,5 km Na Ztraceném – Ptačí nádrž – Černá hora – Pramen Vltavy – 7 km Ptačí nádrž – Černohorská nádrž –…",
+   "c": [
+    13.49,
+    49.02
+   ]
+  },
+  {
+   "pid": "bs-21658",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Železnorudsko",
+   "u": "https://bilastopa.cz/cs/zeleznorudsko-802/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-31T08:47",
+   "t": "Čtvrtek 31. 12. 2026 – zataženo s deštěm, teploty v 8:45 hod. jsou v rozmezí 3,7°C v Žel. Rudě a 0,8°C na vrcholu Špičáku. V oblasti leží 5–20 cm sněhu. Poslední úprava proběhla 19. 12. 2026. Vlivem vysokých teplot a deště v posledních dnech se podmínky pro běžecké lyžování na Železnorudsku zásadně zhoršily. Povrch je ledový nebo rozměklý, na mnohých místech špinavý. Stopa nekvalitní, mnohde chybí. Strojová úprava už není možná. Předpovídaný…",
+   "c": [
+    13.5,
+    49.02
+   ]
+  },
+  {
+   "pid": "bs-21656",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Kvildsko",
+   "u": "https://bilastopa.cz/cs/kvildsko-699/",
+   "au": "Bílá stopa Šumava",
+   "d": "2026-12-31T08:35",
+   "t": "Čtvrtek 31. 12. 2026, 9:40 hod. Na Kvildě je zataženo, drobný déšť, teplota +1°C. Celková výška sněhové pokrývky do 20 cm. Ve vyšších polohách (Černá hora, Stráž) výška sněhu okolo 60 cm. Rolba právě upravuje trasu Kvilda – Prameny Vltavy – Bučina V úterý dopoledne proběhla úprava tras: Kvilda – Prameny Vltavy – pod Černou horou – Stráž – Bučina a signálka zpět do Kvildy. Signálka je upravena na bruslení. Na Bučině trasy navazují na upravené…",
+   "c": [
+    13.58,
+    49.02
+   ]
+  },
   {
    "pid": "106024",
    "src": "kzs",
@@ -1209,20 +1339,6 @@
    ]
   },
   {
-   "pid": "105900",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Jakuszyce a okolí",
-   "u": "jizerske-hory/jakuszyce#post105900",
-   "au": "tonyro",
-   "d": "2026-12-27T13:57",
-   "t": "ráno 7.45 na stadione v Jakuszyciach sme 45 min čakali, kým sa hmla rozplynie...tak dzial izerski,mytiny,orle, pod cicha rownia,na kopalnie, stadion..pomalé, vlhké, mrholenie, mokré sneženie, ale lepšie ako nič...zajtra tam robia nejaký český pohár, ostanem na jizerkách cz...",
-   "c": [
-    15.42,
-    50.815
-   ]
-  },
-  {
    "pid": "105897",
    "src": "kzs",
    "r": "orl",
@@ -2010,20 +2126,6 @@
    ]
   },
   {
-   "pid": "105757",
-   "src": "kzs",
-   "r": "sum",
-   "a": "Modravsko a Srní",
-   "u": "sumava/modrava-srni#post105757",
-   "au": "Jana",
-   "d": "2026-12-20T21:38",
-   "t": "Vcera a dnes na Modrave. Udoli Roklanskehio potoka na zacatku 2 km rozslapane od lidi, stopa rozbita. Dnes na Breznik neni cerstve projete a na skejtech nejde jet vubec, stopa pry je uzka, ale jezdi se takto v Jizerkach i na Novomestsku. Cesta od rozcesti pod Breznikem na Filipovu hut neni na skejty projeta take, klasika nic moc. Parkoviste na Modrave vcera i dnes plne aut, ale rolba jela naposledy v patek? Takovato starost od bezkare, kdyz…",
-   "c": [
-    13.49,
-    49.02
-   ]
-  },
-  {
    "pid": "105756",
    "src": "kzs",
    "r": "kru",
@@ -2035,34 +2137,6 @@
    "c": [
     13.73,
     50.71
-   ]
-  },
-  {
-   "pid": "105755",
-   "src": "kzs",
-   "r": "sum",
-   "a": "Centrální Šumava - Zadov, Kvilda",
-   "u": "sumava/zadov-kvilda#post105755",
-   "au": "Redakce - Martin Sajal",
-   "d": "2026-12-20T20:42",
-   "t": "Na Kvildě ráno mínus 5 stupňů, přes den až plus 5. Sníh, který napadl začátkem týdne, pomalu odtává, ale pořád je ho celkem dost. Pár záběrů na upravené tratě a rozhovorů s běžkaři z Událostí ČT zde https://www.ceskatelevize.cz/porady/1097181328-udalosti/226411000101220/cast/1226966/, od času cca 1:35",
-   "c": [
-    13.58,
-    49.02
-   ]
-  },
-  {
-   "pid": "105754",
-   "src": "kzs",
-   "r": "sum",
-   "a": "Modravsko a Srní",
-   "u": "sumava/modrava-srni#post105754",
-   "au": "Mirek",
-   "d": "2026-12-20T20:13",
-   "t": "Podle GPS záznamů na zimní Mapy.cz proběhla první ! letošní úprava stop 18.12. Sněhu dostatek, ale terén je po první úpravě měkký. Na klasiku zatím slušné, skate hrůza, navíc jsme zjistili, že se skatovat na Modravsku nesmí, i když je šířka cest a stop stejná, jako na spoustě cest v Jizerkách, kde souběh obou stylů roky dobře funguje. Tak jsme Modravsko opět po 3 letech zkusili a šupky dupky příště zase zpět do Jizerek.",
-   "c": [
-    13.49,
-    49.02
    ]
   },
   {
@@ -2150,21 +2224,6 @@
    ]
   },
   {
-   "pid": "bs-21557",
-   "src": "bs",
-   "ofi": 1,
-   "r": "sum",
-   "a": "Železnorudsko",
-   "u": "https://bilastopa.cz/cs/zeleznorudsko-794/",
-   "au": "Bílá stopa Šumava",
-   "d": "2026-12-20T08:32",
-   "t": "Neděle 20. 12. 2026 – zataženo, teploty v 8:00 hod. jsou v rozmezí 2,6°C v Žel. Rudě a 5,9°C na vrcholu Špičáku. V oblasti leží 10–25 cm sněhu. Podrobnosti 20.12.2026",
-   "c": [
-    13.5,
-    49.02
-   ]
-  },
-  {
    "pid": "105739",
    "src": "kzs",
    "r": "krk",
@@ -2176,21 +2235,6 @@
    "c": [
     15.83,
     50.7
-   ]
-  },
-  {
-   "pid": "bs-21555",
-   "src": "bs",
-   "ofi": 1,
-   "r": "sum",
-   "a": "Aktuálně ze Zadova, Churáňova a Nových Hutí",
-   "u": "https://bilastopa.cz/cs/aktualne-ze-zadova-churanova-a-novych-huti-266/",
-   "au": "Bílá stopa Šumava",
-   "d": "2026-12-20T08:14",
-   "t": "Neděle 20. 12. 2026, 8.10 hod. Na Zadově – Churáňově je zataženo, 6 °C, výška okolního sněhu: do 33 cm, nového: 0 cm, výška sněhu v lyžařských stopách: 10 – 20 cm. 18. 12. odp. byla provedena úprava těchto lyžařských tras: Zadov (U Lenců) – Pláně– s odbočkou ke skok. můstku. Zde je směrem od Zadova po levé straně (od Plání po pravé), vytvořen pruh pouze pro pěší, Churáňov – Pod churáňovským vrchem (kolem Polce) – U Mezilesní slati – Zlatá Studna…",
-   "c": [
-    13.5,
-    49.02
    ]
   },
   {
@@ -3148,24 +3192,6 @@
     50.7
    ],
    "src": "kzs"
-  },
-  {
-   "src": "fb",
-   "pid": "fb-2353314155432510",
-   "r": "jes",
-   "a": "Paprsek a Petříkov",
-   "u": "https://www.facebook.com/groups/870312997065974/posts/2353314155432510/",
-   "au": "Člen skupiny Běžky Jeseníky",
-   "d": "2026-12-01T15:49",
-   "t": "Z diskuse: Malý Šengen prošlápnutý, okruhy Pohádka a po hranici také. Levé údolí z Petříkova skoro bez kamenů, ale spíš na starší lyže.",
-   "w": [
-    "Paprsek",
-    "Petříkov"
-   ],
-   "c": [
-    17.02,
-    50.19
-   ]
   }
  ]
 }
