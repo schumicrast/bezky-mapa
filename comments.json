@@ -1,7 +1,50 @@
 {
- "updated": "2026-12-31T21:23:42.169Z",
+ "updated": "2027-01-01T06:49:07.765Z",
  "source": "https://www.kamzasnehem.cz/bezky",
  "comments": [
+  {
+   "pid": "bs-21669",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Kvildsko",
+   "u": "https://bilastopa.cz/cs/kvildsko-700/",
+   "au": "Bílá stopa Šumava",
+   "d": "2027-01-01T07:45",
+   "t": "Pátek 1. 1. 2027, 7:45 hod. Na Kvildě je zataženo, fouká čerstvý vítr, teplota -3°C. Celková výška sněhové pokrývky okolo 20 cm, připadly 3 cm nového. Ve vyšších polohách (Černá hora, Stráž) výška sněhu okolo 65 cm. Včera rolba upravila trasu: Kvilda – Prameny Vltavy – Bučina – Kvilda Na Bučině trasy navazují na upravené trasy do Finsterau V úterý 29. 12. dopoledne proběhla úprava tras: Signálka (je upravena i na bruslení) Spojka pod Jezerní…",
+   "c": [
+    13.58,
+    49.02
+   ]
+  },
+  {
+   "pid": "106049",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post106049",
+   "au": "Petr",
+   "d": "2027-01-01T00:27",
+   "t": "Musí se tam přenášet přes potoky. Rolbou neupraveno už více jak týden. (Odpověď na dotaz uživatele Koblihson z 31.12.: Sjížděl teď někdy někdo Darskou cestou k Souši? Je tam dost sněhu pro sjezd?)",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
+  {
+   "pid": "106048",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post106048",
+   "au": "Petr",
+   "d": "2027-01-01T00:26",
+   "t": "Tam rolby nejezdí a i na kole je to poměrně prudký sjezd. Na běžkách bych to jet nechtěl. (Odpověď na dotaz uživatele Otakar z 31.12.: Ahoj, sjížděl dnes někdo od Hřebínku do Ferdinandova? Je to projeté - je tam sníh?)",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
   {
    "pid": "106044",
    "src": "kzs",
@@ -1298,34 +1341,6 @@
    ]
   },
   {
-   "pid": "105919",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105919",
-   "au": "Pavel",
-   "d": "2026-12-27T21:28",
-   "t": "Skatem po východních Jizerkách. Přes Vánoce jsem nejezdil, takže jsem byl v pozitivním šoku, v jakém stavu po vedrech a deštích tratě jsou. Sněhu všude dostatek a v rámci možností tvrdý povrch. Další milé překvapení bylo absolutní minimum lidí. Vyrazil jsem hned po dopoledním dešti. Odpoledne bylo hezky. Ve dvě přišel povánoční dárek v podobně tří stupňů dolů. Najednou jsem jel rychleji nahoru než v poledne dolů. Radostí jsem zpanikařil a…",
-   "c": [
-    15.22,
-    50.81
-   ]
-  },
-  {
-   "pid": "105916",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105916",
-   "au": "Mandarinka",
-   "d": "2026-12-27T19:45",
-   "t": "Dnes dopoledne skate okruh Magenta, trať měkká, ale celkem sjízdná 👍 drobně pršelo. Směrem od stadionu k Buku se musí objet vytátá místa asi 100m v protisměru a u Točny se už jedno místo přenáší, panelka v pohodě 🙂",
-   "c": [
-    15.22,
-    50.81
-   ]
-  },
-  {
    "pid": "105915",
    "src": "kzs",
    "r": "orl",
@@ -2150,21 +2165,6 @@
    "c": [
     16.38,
     50.3
-   ]
-  },
-  {
-   "pid": "bs-21566",
-   "src": "bs",
-   "ofi": 1,
-   "r": "sum",
-   "a": "Železnorudsko",
-   "u": "https://bilastopa.cz/cs/zeleznorudsko-795/",
-   "au": "Bílá stopa Šumava",
-   "d": "2026-12-21T09:17",
-   "t": "Pondělí 21. 12. 2026 – polojasno, teploty v 9:00 hod. jsou v rozmezí -0,7°C v Žel. Rudě a 0°C na vrcholu Špičáku. V oblasti leží 10–25 cm sněhu. 21.12.2026",
-   "c": [
-    13.5,
-    49.02
    ]
   },
   {
