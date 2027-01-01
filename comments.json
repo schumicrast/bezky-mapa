@@ -1,7 +1,77 @@
 {
- "updated": "2027-01-01T17:22:21.635Z",
+ "updated": "2027-01-01T23:35:07.097Z",
  "source": "https://www.kamzasnehem.cz/bezky",
  "comments": [
+  {
+   "pid": "106078",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post106078",
+   "au": "David",
+   "d": "2027-01-01T23:38",
+   "t": "Dnes skate Peklo- Knejpa-kasárenská-pod černým vrchem-jizerská magistrála k promenádní-smedava-knejpa-peklo. Start 20.00, od 21 lehké sněžení, od 22 chumelenice jak blázen. Nahoře i dost foukalo a bylo tam cca 5cm nového sněhu. Přibývalo to před očima a má padat celou noc. Jediné slabší místo u Smedavy pod kopcem z Knejpy, kde je to podmáčené a rozjeté rolbou. Ale v pohodě šlo opatrně přejít. Jinak nikde větvičky, kamínky apod. Moc hezké…",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
+  {
+   "pid": "106075",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post106075",
+   "au": "Martina",
+   "d": "2027-01-01T20:30",
+   "t": "Dnes v 8:45 ze Smědavy na Černou Smědou, nápojkou na Jizerskou silnici, na Mořinu, po Promenádní ke kiosku, zpět na Smědavu a znovu na Černou Smědou, na Předěl a zpět. Na Černou Smědou a na Předěl dobré stopy na klasiku, na skate neupraveno, hodně pěšáků. Zbytek krásné svezení!!! Tvrdé, ostré stopy na klasiku a pohodový skate. Díky moc OPSce🙏Jen kolem Jizerky tvrdé, přemrzlé zbytky sněhu, opatrnost je na místě.",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
+  {
+   "pid": "106073",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Bedřichov a Jizerská magistrála",
+   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post106073",
+   "au": "Mandarinka",
+   "d": "2027-01-01T20:15",
+   "t": "Dnes ráno skate okruh Magenta. Noční mráz hodně pomohl, krásně to jelo, na ledových plotnách to trochu ustřelovalo. Ty byly jen v úseku od Buku k Nové louce a pak ještě pár mezi Gregorovým křížem a Hřebínkem. Panelka luxusní projeli jsme ji několikrát 😁 velké díky OPS 🙏 Cestou zpět na stadion už davy lidí, ale to k tomu patří 😉",
+   "c": [
+    15.22,
+    50.81
+   ]
+  },
+  {
+   "pid": "106072",
+   "src": "kzs",
+   "r": "krk",
+   "a": "Východní Krkonoše - od Špindlu po Janské Lázně",
+   "u": "krkonose/pec-pod-snezkou-janske-lazne#post106072",
+   "au": "Jarda",
+   "d": "2027-01-01T19:56",
+   "t": "Napsal bych to samé co Hanc. Úprava nula a to se chlubí x km upravených tras. Jinak od Hoffmanek led, s opatrností sjízdné, od křižovatky na Zrcadla po svážnici v pohodě. Kolem Černé hory cross beze stopy. Vodovod docela hezký, protože tam je hodně lidí a ti to sešlapou. Ale že by tam jela rolba, no nevím.",
+   "c": [
+    15.75,
+    50.67
+   ]
+  },
+  {
+   "pid": "106071",
+   "src": "kzs",
+   "r": "krk",
+   "a": "Východní Krkonoše - od Špindlu po Janské Lázně",
+   "u": "krkonose/pec-pod-snezkou-janske-lazne#post106071",
+   "au": "Hanc",
+   "d": "2027-01-01T19:11",
+   "t": "Sněhové podmínky supr, úprava šílená. Kolem černé hory a na černé hoře nasněžilo par čísel a bez úpravy z toho byl rozhamtaný sníh - ani na klasiku ani na skejt. Cca od pražský až cely vodovod urolbováno čerstvé na skejt. Naprosto nechápu že se vykašlali na stopu pro klasiku, kterou si horkotezko lyžaři museli prošlápnout připadne tam kde byla slušná tak ji zničili. V kontextu takového (ne)upravovaní běžeckých tras vůbec nechápu ty kilometry…",
+   "c": [
+    15.75,
+    50.67
+   ]
+  },
   {
    "pid": "106069",
    "src": "kzs",
@@ -154,6 +224,21 @@
    "c": [
     15.22,
     50.81
+   ]
+  },
+  {
+   "pid": "jops-867",
+   "src": "jops",
+   "ofi": 1,
+   "r": "jiz",
+   "a": "V sobotu ráno rolby budou upravovat Jizerskou magistrálu!",
+   "u": "https://www.jizerskaops.cz/zimni-info/aktualni-uprava-stop/v-sobotu-rano-rolby-budou-upravovat-jizerskou-magistralu-867cs.html",
+   "au": "Jizerská o.p.s.",
+   "d": "2027-01-01T12:00",
+   "t": "Dbejte, prosím, zvýšené opatrnosti při pohybu na tratích a umožněte hladký průjezd našich strojů na magistrále. ČEZ JIZERSKÁ 50:Bedřichov - Šamalova chata - Kristiánov - Rozmezí - Knajpa - Kasárenská - Soušská silnice - Knížecí cesta - Vlašský hřeben - U bunkru - Jizerka, Mořina - Jizerka Panský dům - U bunkru - Promenádní - Smědava - Knajpa - Čihadla - Žďárek - Rozmezí - Bedřichov (bez úpravy Krásná Máří, Závory, Pod přehradou) Magentová…",
+   "c": [
+    15.2,
+    50.8
    ]
   },
   {
@@ -1211,20 +1296,6 @@
    ]
   },
   {
-   "pid": "105952",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105952",
-   "au": "Ladiczech",
-   "d": "2026-12-28T20:04",
-   "t": "8h ze Souše. Přes noc to trochu ztvrdlo a něco mála napadlo. Jel jsem za mírného sněžení ke konci už mrholení a měklo to. Celkově ale zimní idyla. Sněhu hodně, lidí málo. Soušská, pod Černým vrchem, Jezdecká, Promenádní na Smědavu, pak vrchem na Knajpu a Kasárenskou z5. Všude ok, po urolbování to bude úplně top.",
-   "c": [
-    15.22,
-    50.81
-   ]
-  },
-  {
    "pid": "105951",
    "src": "kzs",
    "r": "sum",
@@ -1236,20 +1307,6 @@
    "c": [
     13.58,
     49.02
-   ]
-  },
-  {
-   "pid": "105950",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105950",
-   "au": "Lanča",
-   "d": "2026-12-28T19:44",
-   "t": "Bacha na Mari, pod novym snehem je asfalt, dneska jsem potkal zrakveneho lyznika.",
-   "c": [
-    15.22,
-    50.81
    ]
   },
   {
@@ -1321,34 +1378,6 @@
    "c": [
     17.12,
     50.12
-   ]
-  },
-  {
-   "pid": "105942",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105942",
-   "au": "Samorost",
-   "d": "2026-12-28T15:48",
-   "t": "Super Honzo 1949 chtěl bych na tebe kontakt seš kabrňák S pozdravem Samorost (Petr)",
-   "c": [
-    15.22,
-    50.81
-   ]
-  },
-  {
-   "pid": "105940",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105940",
-   "au": "Mike 82",
-   "d": "2026-12-28T15:29",
-   "t": "Dnes před 9ráno start stadion-pod kristiánovem-točna-hřebínek-stadion. Ráno padal mokrý sníh pak i déšť, chvílema i krupky:)",
-   "c": [
-    15.22,
-    50.81
    ]
   },
   {
