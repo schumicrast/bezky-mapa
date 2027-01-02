@@ -1,7 +1,94 @@
 {
- "updated": "2027-01-02T06:04:14.391Z",
+ "updated": "2027-01-02T13:38:58.318Z",
  "source": "https://www.kamzasnehem.cz/bezky",
  "comments": [
+  {
+   "pid": "bs-21686",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Železnorudsko",
+   "u": "https://bilastopa.cz/cs/zeleznorudsko-804/",
+   "au": "Bílá stopa Šumava",
+   "d": "2027-01-02T14:28",
+   "t": "Sobota 2. 1. 2027 – zataženo se sněžením, teploty v 14:30 hod. jsou v rozmezí 2,2°C v Žel. Rudě a -4°C na vrcholu Špičáku. V oblasti leží 10–30 cm sněhu. podrobnosti 2.1.2027 (1)",
+   "c": [
+    13.5,
+    49.02
+   ]
+  },
+  {
+   "pid": "106088",
+   "src": "kzs",
+   "r": "jiz",
+   "a": "Hranice Jizerských hor a Krkonoš",
+   "u": "jizerske-hory/jizerske-hory-vychod#post106088",
+   "au": "Lukas B.",
+   "d": "2027-01-02T13:19",
+   "t": "Rano upraveno uplne vse ale trochu to zapadalo, uvalcovanych 20-30 cm prasanu pri skate trochu prokrupovalo. Nejdriv v nizsich polohach pomale a lepive, ale jak behem dne teplota spadla spolehlive pod nulu, tak se to zlepsilo. Zase diskuse s partou rozslapavacu, co jen rict na jejich \"a kam teda mame chodit na prochazku pesky?\"",
+   "c": [
+    15.25,
+    50.82
+   ]
+  },
+  {
+   "pid": "106087",
+   "src": "kzs",
+   "r": "kru",
+   "a": "Východní Krušné hory",
+   "u": "krusne-hory/lesna-kliny-bournak-telnice#post106087",
+   "au": "Miro",
+   "d": "2027-01-02T13:16",
+   "t": "Od trafa až na Cínovec utaženo skútrem. Čerstvý sníh trochu měkčí a malinko lepivý, ale po svátečním běžkařském \"absťáku\" návrat v plné parádě. Do zítřka to trochu ztuhne a zrychlí a budou ideální podmínky. Kluci jezdí skůtrem sem a tam a utahují to, aby to jelo.",
+   "c": [
+    13.73,
+    50.71
+   ]
+  },
+  {
+   "pid": "106085",
+   "src": "kzs",
+   "r": "orl",
+   "a": "Hřeben Orlických Hor",
+   "u": "orlicke-hory/destne-v-orlickych-horach#post106085",
+   "au": "Martin",
+   "d": "2027-01-02T11:30",
+   "t": "Parkování po zavedení placení není problém, cca 200 míst, pokud by vsichni správně parkovali. (Odpověď na dotaz uživatele Ondřej M. z 2.1.: Bývá na Šerlichu na novém parkovišti místo o víkendu i po 10. hodině nebo je to beznadějné?)",
+   "c": [
+    16.38,
+    50.3
+   ]
+  },
+  {
+   "pid": "bs-21683",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Železnorudsko",
+   "u": "https://bilastopa.cz/cs/zeleznorudsko-803/",
+   "au": "Bílá stopa Šumava",
+   "d": "2027-01-02T11:11",
+   "t": "Sobota 2. 1. 2027 – zataženo se sněžením, teploty v 11:00 hod. jsou v rozmezí 2,9°C v Žel. Rudě a -1°C na vrcholu Špičáku. V oblasti leží 10–30 cm sněhu. podrobnosti 2.1.2026",
+   "c": [
+    13.5,
+    49.02
+   ]
+  },
+  {
+   "pid": "bs-21679",
+   "src": "bs",
+   "ofi": 1,
+   "r": "sum",
+   "a": "Kvildsko",
+   "u": "https://bilastopa.cz/cs/kvildsko-701/",
+   "au": "Bílá stopa Šumava",
+   "d": "2027-01-02T08:23",
+   "t": "Sobota 2. 1. 2027, 8:20 hod. Na Kvildě je zataženo, sněží, fouká čerstvý vítr, teplota -2°C. Celková výška sněhové pokrývky okolo 25 cm, připadly 4 cm nového. Ve vyšších polohách (Černá hora, Stráž) výška sněhu okolo 70 cm. Včera byly upraveny trasy: Signálka (je upravena i na bruslení) Spojka pod Jezerní slatí a Tetřeví cesta Kvilda – Horská Kvilda Ve čtvrtek rolba upravila trasu: Kvilda – Prameny Vltavy – Bučina – Kvilda Na Bučině trasy…",
+   "c": [
+    13.58,
+    49.02
+   ]
+  },
   {
    "pid": "106078",
    "src": "kzs",
@@ -94,7 +181,7 @@
    "u": "orlicke-hory/destne-v-orlickych-horach#post106068",
    "au": "Mech",
    "d": "2027-01-01T17:10",
-   "t": "Šerlich - VD - Luisino údolí - Pod Jelenkou - Pod Homolí. Celodenní mráz, tratě bez úpravy, tvrdé. Začátek z Luisina údolí nepříjemně ledovatý a hrbatý, od zatáčky pod Maruší už OK. Nástup ze Šerlichu také zledovatělý, ale sjízdný. Zbytek, tedy většina trasy, pokrytý uježděným novým zmrzlým sněhem. Na skate parádní svezení!",
+   "t": "Šerlich - VD - Luisino údolí - Pod Jelenkou - Pod Homolí. Celodenní mráz, tratě bez čerstvé úpravy, tvrdé. Začátek z Luisina údolí nepříjemně ledovatý a hrbatý, od zatáčky pod Maruší už OK. Nástup ze Šerlichu také zledovatělý, ale sjízdný. Zbytek, tedy většina trasy, pokrytý uježděným novým zmrzlým sněhem. Na skate parádní svezení!",
    "c": [
     16.38,
     50.3
@@ -1282,20 +1369,6 @@
    ]
   },
   {
-   "pid": "105955",
-   "src": "kzs",
-   "r": "jiz",
-   "a": "Bedřichov a Jizerská magistrála",
-   "u": "jizerske-hory/bedrichov-jizerska-magistrala#post105955",
-   "au": "Běžkař",
-   "d": "2026-12-28T22:40",
-   "t": "Jezdím v Jizerkách 15 let a dnes jedno z nejhorších počasí, jaké pamatuji. Ráno trochu sněžilo, ale pak pršelo i v nejvyšších partiích. Už i na Kasárenské se objevují ve stopě místa s nedostatkem sněhu.",
-   "c": [
-    15.22,
-    50.81
-   ]
-  },
-  {
    "pid": "105951",
    "src": "kzs",
    "r": "sum",
@@ -1927,36 +2000,6 @@
    ]
   },
   {
-   "pid": "bs-21576",
-   "src": "bs",
-   "ofi": 1,
-   "r": "sum",
-   "a": "Aktuálně ze Zadova, Churáňova a Nových Hutí",
-   "u": "https://bilastopa.cz/cs/aktualne-ze-zadova-churanova-a-novych-huti-267/",
-   "au": "Bílá stopa Šumava",
-   "d": "2026-12-24T09:14",
-   "t": "Čtvrtek 24. 12. 2026, 9.05 hod. přejeme vám krásné a pohodové prožití vánočních svátků… Na Zadově – Churáňově je zataženo se sněžením, 1 °C, výška okolního sněhu: do 30 cm, nového: poprašek, výška sněhu v lyžařských stopách: 10 – 20 cm. 18. 12. odp. byla provedena úprava těchto lyžařských tras: Zadov (U Lenců) – Pláně– s odbočkou ke skok. můstku. Zde je směrem od Zadova po levé straně (od Plání po pravé), vytvořen pruh pouze pro pěší, Churáňov –…",
-   "c": [
-    13.5,
-    49.02
-   ]
-  },
-  {
-   "pid": "bs-21577",
-   "src": "bs",
-   "ofi": 1,
-   "r": "sum",
-   "a": "Kvildsko",
-   "u": "https://bilastopa.cz/cs/kvildsko-693/",
-   "au": "Bílá stopa Šumava",
-   "d": "2026-12-24T08:39",
-   "t": "Čtvrtek 24. 12. 2026, 8:40 hod. Na Kvildě je zataženo, teplota 0°C, fouká čerstvý vítr. Celková výška sněhové pokrývky okolo 25 cm, připadly 3 cm nového, mokrého sněhu. V sobotu 19. 12. odpoledne byly strojově upraveny trasy: Tetřeví a spojka pod Jezerní slatí. Kvilda – Prameny Vltavy – pod Černou horou – Stráž – Bučina a signálka. Na Bučině trasy navazují na upravené trasy do Finsterau a na Knížecí Pláně. Trasa Kvilda – Horská Kvilda byla…",
-   "c": [
-    13.58,
-    49.02
-   ]
-  },
-  {
    "pid": "105828",
    "src": "kzs",
    "r": "jes",
@@ -2024,21 +2067,6 @@
    "c": [
     16.38,
     50.3
-   ]
-  },
-  {
-   "pid": "bs-21574",
-   "src": "bs",
-   "ofi": 1,
-   "r": "sum",
-   "a": "Kvildsko",
-   "u": "https://bilastopa.cz/cs/kvildsko-692/",
-   "au": "Bílá stopa Šumava",
-   "d": "2026-12-23T08:16",
-   "t": "Středa 23. 12. 2026, 8:15 hod. Na Kvildě je zataženo, teplota -1°C. Celková výška sněhové pokrývky okolo 20 cm, ve vyšších polohách až 50 cm. Sníh je přemrzlý, stopy místy zledovatělé a v lesních úsecích místy znečištěné. V sobotu odpoledne byly strojově upraveny trasy: Tetřeví a spojka pod Jezerní slatí. Kvilda – Prameny Vltavy – pod Černou horou – Stráž – Bučina. Signálka s poslední úpravou v úterý 15. 12. je dobře sjízdná. Na Bučině trasy…",
-   "c": [
-    13.58,
-    49.02
    ]
   },
   {
@@ -2529,20 +2557,6 @@
    "c": [
     17.22,
     50.08
-   ]
-  },
-  {
-   "pid": "105706",
-   "src": "kzs",
-   "r": "orl",
-   "a": "Hřeben Orlických Hor",
-   "u": "orlicke-hory/destne-v-orlickych-horach#post105706",
-   "au": "Dr. Michal",
-   "d": "2026-12-18T17:14",
-   "t": "Deštné od kostela, bunkrovka, Vrchmezí - projeto rolbou asi ve středu. Podmínky velmi dobré, sněhu dost, povrch umrzlý a tvrdý..",
-   "c": [
-    16.38,
-    50.3
    ]
   },
   {
